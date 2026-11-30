@@ -1,7 +1,7 @@
 # Baseline 1 Final Acceptance & Developer Handover
 
-> Status: **conditional** — technical checks pass; required PRs are unmerged.
-> `BASELINE 1 COMPLETE: NO`. `DEPLOYMENT READY: NO`.
+> Status: **COMPLETE** — the ratified record (#40) is merged.
+> `BASELINE 1 COMPLETE: YES` (offline integration scope). `DEPLOYMENT READY: NO`.
 
 ## Deliverables
 
@@ -30,14 +30,14 @@
 |---|---|
 | DEVELOPMENT READY | **YES** |
 | OFFLINE INTEGRATION READY | **YES** |
-| BASELINE 1 COMPLETE | **NO — conditional on review/merge** |
+| BASELINE 1 COMPLETE | **YES** — offline integration scope |
 | DEPLOYMENT READY | **NO** |
 
 ## Evidence roots
 
-- `/tmp/b1-evidence/main-b1e0706/` — pristine main CLI integration.
-- `~/jcheng/phase2/baseline1-acceptance-20261128/` — candidate artifacts,
-  reference, 8-case mock task and benchmark reports.
-- `/tmp/b1-reg/` — clean main worktrees used for regression.
+The acceptance evidence was produced in local scratch worktrees and the
+workspace phase2 directory; those paths are environment-specific and are not
+reproduced here. The tracked evidence and the fixed-main SHAs are in the
+ratification record.
 
 No release or tag was created. Real deployment remains NOT READY.

@@ -147,13 +147,13 @@ end. The freeze record records this explicitly.
 ## 6. Ecosystem Baseline 1 — offline integration
 
 Baseline 1 is the offline integration of the new repositories. It is **not** the
-frozen baseline and **not** a hardware acceptance. As of 2026-11-28:
+frozen baseline and **not** a hardware acceptance. As of 2026-11-30:
 
 | Status | Result |
 |---|---|
 | **DEVELOPMENT READY** | **YES** |
 | **OFFLINE INTEGRATION READY** | **YES** |
-| **BASELINE 1 COMPLETE** | **NO — technical PASS; formal COMPLETE after #40** |
+| **BASELINE 1 COMPLETE** | **YES — record #40 merged; offline scope only** |
 | **DEPLOYMENT READY** | **NO** |
 
 ### 6.1 What passed on the candidate tree
@@ -182,17 +182,20 @@ The 2026-11-28 record listed these items:
 4. After merge, rerun fixed-main regression and independent QA on the final SHAs;
    only then could the status change to `COMPLETE`.
 
-**Final status (2026-11-28, #41):** #8, #5, #21 and applications #20 have
-merged. The ecosystem pages record **technical acceptance PASS** and an
-independent QA result of **PASS WITH FINDINGS, P2 fixed**. Formal completion
-awaits record **#40** (Board approval/merge); until then the status remains
-`BASELINE 1 COMPLETE: NO` and `DEPLOYMENT READY: NO`.
+**Final status (2026-11-30):** #8, #5, #21, applications #20 and the ratified
+record #40 have merged. The ecosystem pages record **Baseline 1 COMPLETE** for
+the offline integration scope, with independent QA **PASS WITH FINDINGS, P2
+fixed**. `DEPLOYMENT READY: NO` is unchanged.
 
 ### 6.3 Explicitly recorded limits
 
 - ArmPi reach, payload, gripper aperture and camera resolution are unverified.
-- AR5 is vendor-public and locally unverified; no SDK, URDF, calibration or unit.
-- PiPER X has no motion adapter; P2 is read-only.
+- AR5 is vendor-public and locally unverified; the AR5/AR5L/AR5R profiles carry
+  official URDF data with `data_status: partial`, but there is no SDK,
+  calibration, backend or unit.
+- PiPER X P2 is read-only; P3 has only one supervised trajectory and one Studio
+  replay (partial). No pick-place, gripper, stop-latency or domain-41 acceptance
+  exists, and the hold-at-measured stop fix awaits hardware validation.
 - Real perception, IK, grasp success, AMR and LeRobot integration are out of scope
   and unimplemented.
 - Gazebo runtime is unavailable; simulation is offline asset validation.
@@ -204,29 +207,30 @@ created for Baseline 1.
 
 **Contract note.** Baseline 1 was recorded against `jcheng-interfaces` v0.2.0
 (`afca22…`). v0.3.0 was released later on 2026-11-28 with robot-profile v2,
-`chain_id` and gripper units (`8bc92d18…`). v0.2.0 remains the signed pin for the
-current runtime consumers; v0.3.0 migration is in progress. Baseline 1's
-contract-related rows are therefore historical and are not a v0.3.0 acceptance.
+`chain_id` and gripper units (`8bc92d18…`); eight consumers now pin it. v0.4.0
+was released on 2026-11-30 with the `intent_source` class (`476e5560…`; no IDL
+change), and no consumer has re-pinned it yet. Baseline 1's contract-related
+rows are historical and are not a v0.3.0 or v0.4.0 acceptance.
 
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|
 | `jcheng-manipulation` | 1.0.0 | L5 full G8; paired trials; frozen | Frozen baseline |
-| `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only | Experimental; scoped hardware |
-| `jcheng-interfaces` | 0.3.0 | v0.3.0 released; v0.2.0 signed pin still deployed by 7 consumers | Verified contract; migration |
+| `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + first supervised trajectory/replay (partial) | Experimental; scoped hardware |
+| `jcheng-interfaces` | 0.4.0 | v0.4.0 released; v0.3.0 consumer pin; v0.2.0 signed ArmPi pin | Verified contract; migration |
 | `jcheng-perception` | 0.1.0 | One dual-view run; S1 offline synthetic + public | Experimental; partial |
 | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | Experimental; dormant |
 | `jcheng-learning` | 0.2.0 | M1 dataset contract and LeRobot round-trip | Experimental; offline |
 | `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3 | Experimental; offline |
 | `jcheng-devices` | 0.1.0 | 10 profiles / 7 capabilities; validator | Experimental; offline |
-| `jcheng-scenarios` | 0.1.0 | 8 schemas; `ore_sorting` reference | Experimental; offline |
+| `jcheng-scenarios` | 0.1.0 | 3 scenarios; 8 schemas; offline validation | Experimental; offline |
 | `jcheng-simulation` | 0.1.0 | Domain 43; mock verified, Gazebo partial | Experimental; offline |
-| `jcheng-studio` | 0.8.0 | Read-only REST/WS, sessions, replay | Experimental; no hardware |
-| `jcheng-applications` | 0.1.0 | M3 mock run; 181 tests | Experimental; no hardware |
+| `jcheng-studio` | 0.10.0 | Device-first workspaces; PiPER replay relay; first supervised replay partial | Experimental; partial hardware |
+| `jcheng-applications` | 0.1.0 | v0.3.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
 | `jcheng-benchmark` | 0.1.0 | Synthetic self-test; one migrated host snapshot | Inconclusive |
 | `jcheng-ops` | 0.1.0 | Guards installed; watchdog never fired | Deployed; legacy |
-| `jcheng-research` | 0.1.0 | Draft reports; unreviewed experiments | Experimental; no product claim |
+| `jcheng-research` | 0.1.0 | 13 draft reports; 9 experiment records; none reviewed | Experimental; no product claim |
 
 ## 8. Evidence index
 

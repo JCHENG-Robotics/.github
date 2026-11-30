@@ -8,13 +8,34 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 生态进展（2026-11-30）
+
+- **Baseline 1 已完成（COMPLETE）**，范围是离线集成基线。记录 #40 已合并；
+  这不是 v1.0 发布、部署授权或硬件验收。
+- **契约：** `jcheng-interfaces` **v0.4.0** 于 2026-11-30 发布（`intent_source`
+  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。各消费仓仍固定
+  **v0.3.0**（`sha256:8bc92d18…`），重固定待完成；ArmPi 部署仍使用已签名的
+  **v0.2.0** pin（`sha256:afca22…`）。
+- **平台：** ArmPi Ultra 为 `Frozen`。PiPER X 处于 P2 只读，并有早期 P3 证据：
+  离线轨迹/网关/DDS 栈、首次系统层受监督轨迹与首次 Studio 回放，均发生于
+  2026-11-29，且均为**部分验证**。AR5 仍受身份门禁约束，AR5L/AR5R profile
+  已登记，但没有后端、标定或实机会话。
+- **新仓库：** `jcheng-devices` v0.1.0（10 个设备 profile / 7 个能力 profile，
+  PiPER X 与 AR5 官方数据拉取，仅离线）与 `jcheng-scenarios` v0.1.0（3 个已准入
+  场景、8 个 schema，仅离线）。
+- **近期版本：** `jcheng-studio` v0.10.0、`jcheng-system` 0.3.0-dev0、
+  `jcheng-applications` v0.1.0、`jcheng-research` v0.1.0。
+- **调研：** 已有 13 份带日期草案报告和 9 份实验记录；均未经独立评审，也不支持
+  任何产品或硬件结论。
+- **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
+
 ## Baseline 1（2026-11-28）
 
 生态已完成第一个**离线集成基线**：
 
 - **DEVELOPMENT READY：YES**
 - **OFFLINE INTEGRATION READY：YES**
-- **BASELINE 1 COMPLETE：技术条件已满足；最终记录 #40 待 Board 批准/合并**
+- **BASELINE 1 COMPLETE：YES** — 记录 #40 已合并，状态在 ratified main 上生效
 - **DEPLOYMENT READY：NO**
 
 | Baseline 1 结果 | 证据 |
@@ -36,17 +57,22 @@
 
 - **ArmPi Ultra：`Frozen`。** 只读演示、部署文件、镜像摘要与回滚路径保留；
   运动权威撤销待操作员执行。不要重启厂商容器。
-- **后继为固定单元 PiPER X。** P2 只读进行中（两路 CAN；leader 只读；
-  follower 未下发）。生产执行 P3，计划中。
+- **后继为固定单元 PiPER X。** P2 只读进行中（两路 CAN；leader 只读）。P3
+  已有早期证据：离线轨迹/网关/DDS 栈、首次系统层受监督轨迹（joint2 0 →
+  +0.02 → 0 rad，2.0 s，`bus_verified`）与首次 Studio 回放，均发生于
+  2026-11-29。follower 仅在该受监督会话中被下发指令；尚无抓放、夹爪、
+  停止时延或 domain-41 验收。
 - **AR5 需通过六项身份门禁**（厂商/型号、控制器拓扑、SDK 与许可、
-  EtherCAT/实时性、URDF/关节符号/限位、夹爪接口）。
+  EtherCAT/实时性、URDF/关节符号/限位、夹爪接口）。AR5/AR5L/AR5R profile
+  已带官方 URDF 限位，`data_status: partial`；没有后端、标定或实机会话。
 - **移动化 P7 推迟。** `jcheng-mobile` 保持休眠。
 - **M6 S14 与生态 G8 复验随平台退役**，不是推迟；S13/S17 仍是有效的
   ArmPi 证据。
-- **契约：** `jcheng-interfaces` v0.3.0 于 2026-11-28 发布（robot-profile v2、
-  `chain_id`、夹爪单位；`8bc92d18…`）。已签名的 v0.2.0（`afca22…`）仍是当前
-  运行时的部署 pin，迁移进行中。设备库现有 10 个设备 profile / 7 个能力
-  profile。
+- **契约：** `jcheng-interfaces` v0.4.0 于 2026-11-30 发布（`intent_source`
+  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。v0.3.0
+  （`sha256:8bc92d18…`）仍是消费仓 pin，重固定待完成；已签名的 v0.2.0
+  （`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有 10 个设备 profile /
+  7 个能力 profile；场景目录有 3 个已准入场景。
 
 公开摘要见 [`docs/platform-transition.md`](docs/platform-transition.md)；架构见
 [`docs/architecture.md`](docs/architecture.md)。不承诺日期。
@@ -97,9 +123,9 @@
 | [ROADMAP.md](ROADMAP.md) | 生态里程碑 M0–M8、Baseline 1 与当前状态 |
 | [CHANGELOG.md](CHANGELOG.md) | 生态级变更记录 |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | 生态级验收状态与证据 |
-| [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | 当前机器可读验收（schema v1；reviewer pending） |
-| [acceptance/ecosystem-2026-11-25.json](acceptance/ecosystem-2026-11-25.json) | 上一版机器可读验收（历史） |
-| [acceptance/ecosystem-2026-11-24.json](acceptance/ecosystem-2026-11-24.json) | 更早的机器可读验收（历史） |
+| [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | 上一版机器可读验收（历史） |
+| [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | 更早的机器可读验收（历史） |
 | [docs/documentation-standard.md](docs/documentation-standard.md) | 文档标准与状态词汇 |
 | [docs/repo-taxonomy.md](docs/repo-taxonomy.md) | 仓库分层、依赖方向与准入检查 |
 | [docs/templates/](docs/templates/) | README / ROADMAP / CHANGELOG / ACCEPTANCE 模板 |

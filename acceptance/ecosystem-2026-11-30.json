@@ -1,0 +1,375 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-30",
+ "operator": "JerichoCheng",
+ "reviewer": "pending",
+ "lockfile": "jcheng-system/locks/ecosystem.lock.yaml",
+ "scenarios": [
+  {
+   "id": "M1-org-init",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-ecosystem-bootstrap/M1-VERIFICATION.json",
+   "notes": "111/111 API checks; three repositories and branch protection."
+  },
+  {
+   "id": "M2-contracts",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-interfaces (tag v0.1.0)",
+   "notes": "Historical v0.1.0 record. The current contract is v0.4.0 (2026-11-30); consumers still pin v0.3.0 and the ArmPi runtime remains on the signed v0.2.0 pin."
+  },
+  {
+   "id": "M3-mock-system",
+   "level": "L3",
+   "result": "pass",
+   "evidence": "jcheng-system e2e/reports/m3-mock.json",
+   "notes": "15 scenarios passed, 2 skipped, 0 required failures; 16 pytest."
+  },
+  {
+   "id": "M4-readonly",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-manipulation/docs/ecosystem/evidence/m4-readonly-20261123",
+   "notes": "30 minutes; 1799/1799 measured; writes=0."
+  },
+  {
+   "id": "M5.1-mock-transport",
+   "level": "L3",
+   "result": "pass",
+   "evidence": "jcheng-system tests_ros",
+   "notes": "5 ROS tests; CI m5-mock."
+  },
+  {
+   "id": "M5.2-hardware-core",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-manipulation/docs/ecosystem/evidence/m52-final-20261124",
+   "notes": "Joint, gripper, stop and lease/limit rejection pass; S7 and S9 not run."
+  },
+  {
+   "id": "M6-s13-replay",
+   "level": "L4",
+   "result": "pass",
+   "evidence": "jcheng-manipulation/docs/ecosystem/evidence/m6-s13-20261124",
+   "notes": "21/21 decisions match; validation mean 0.0166 ms, p95 <=0.0352 ms; no motion."
+  },
+  {
+   "id": "M6-s17-plan-only",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-system/tests/test_moveit_plan_only.py",
+   "notes": "Construction and rejection tests."
+  },
+  {
+   "id": "M6-s17-real",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-manipulation/docs/ecosystem/evidence/m6-s17-20261125",
+   "notes": "MoveIt 2.5.10 SUCCESS; 8-point plan; 0 controller servers; no command topics."
+  },
+  {
+   "id": "system-image",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-system/deploy/armpi-ultra/docs/ACCEPTANCE-20261125.md",
+   "notes": "7.1 GB arm64 image; 20 nodes / 60 topics preserved; reboot persistent."
+  },
+  {
+   "id": "M6-hardware",
+   "level": "L5",
+   "result": "inconclusive",
+   "notes": "S14 base, full G8 re-run and landing evidence were retired with the ArmPi platform; not deferred."
+  },
+  {
+   "id": "baseline-v1.0.0",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-manipulation/ACCEPTANCE.md",
+   "notes": "Frozen baseline; full G8 pass. Error-budget bounds fail and are limitations."
+  },
+  {
+   "id": "mobile-offline",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-mobile/ACCEPTANCE.md",
+   "notes": "50 tests at the Baseline 1 snapshot; build, xacro and launch description pass."
+  },
+  {
+   "id": "mobile-static",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-mobile/evidence/20261125_static_bringup/README.md",
+   "notes": "Static /scan, /odom and /map pass; no motion."
+  },
+  {
+   "id": "mobile-motion",
+   "level": "L5",
+   "result": "inconclusive",
+   "notes": "Mount pose and footprint provisional; navigation and lease/deadman motion not run."
+  },
+  {
+   "id": "perception-synthetic",
+   "level": "L3",
+   "result": "pass",
+   "evidence": "jcheng-perception/docs/EVIDENCE.md",
+   "notes": "107 tests at the Baseline 1 snapshot; synthetic 10 Hz; 99%+ match."
+  },
+  {
+   "id": "perception-aligned-depth",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-perception/docs/DEPLOYMENT.md",
+   "notes": "ADR 0004 executed; colour ~6.5 Hz / aligned depth ~3.9 Hz on the 2026-11-25 image."
+  },
+  {
+   "id": "perception-dual-view",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-perception/evidence/hardware_20261124_dualview",
+   "notes": "Single 60 s run: cross-view 3.37 mm; fused p95 3.78 mm; final 1.19 mm."
+  },
+  {
+   "id": "perception-repeatability",
+   "level": "L5",
+   "result": "inconclusive",
+   "notes": "Run 10 wrist depth reader wedged at 7.5 s; full dual-view window not repeatable."
+  },
+  {
+   "id": "perception-multi-pose-motion",
+   "level": "L5",
+   "result": "inconclusive",
+   "notes": "Multi-pose accuracy and motion TF not measured; poses are advisory only."
+  },
+  {
+   "id": "ops-deployed",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-ops/docs/VERIFICATION.md",
+   "notes": "Guards installed and verified; watchdog trigger and reboot drill not run."
+  },
+  {
+   "id": "documentation-standard",
+   "level": "L0",
+   "result": "pass",
+   "evidence": ".github/docs/documentation-standard.md",
+   "notes": "All product repositories carry README, README.zh-CN, ROADMAP, CHANGELOG and ACCEPTANCE; links resolve."
+  },
+  {
+   "id": "learning-scaffold",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-learning/ACCEPTANCE.md",
+   "notes": "v0.2.0 M1 offline dataset infrastructure and LeRobot round-trip; no runtime node, policy or hardware."
+  },
+  {
+   "id": "simulation-offline",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-simulation/ACCEPTANCE.md",
+   "notes": "Offline only; deterministic mock verified, Gazebo Harmonic partially verified."
+  },
+  {
+   "id": "studio-console",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-studio/ACCEPTANCE.md",
+   "notes": "v0.10.0 device-first workspaces and PiPER replay relay; first supervised replay partially verified; no hardware acceptance; physical stop unverified."
+  },
+  {
+   "id": "applications-orchestration",
+   "level": "L2",
+   "result": "pass",
+   "evidence": "jcheng-applications/ACCEPTANCE.md",
+   "notes": "v0.3.0 contract; 218 passed + 5 skipped; offline ArmPi x ore_sorting reference and eight-case mock task; no hardware."
+  },
+  {
+   "id": "benchmark-harness",
+   "level": "L2",
+   "result": "inconclusive",
+   "evidence": "jcheng-benchmark/ACCEPTANCE.md",
+   "notes": "Synthetic self-test only; no recorded or hardware suite result."
+  },
+  {
+   "id": "research-workspace",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-research/ACCEPTANCE.md",
+   "notes": "Structure/gate only; 13 dated draft reports and 9 experiment records, none independently reviewed; no product or hardware claim."
+  },
+  {
+   "id": "readme-language-switch",
+   "level": "L0",
+   "result": "pass",
+   "evidence": ".github/docs/documentation-standard.md",
+   "notes": "All product and profile READMEs use the same first-line switch and canonical status sentence."
+  },
+  {
+   "id": "org-merge-queue",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "break-glass/2026-11-27-merge-queue-bootstrap.md (workspace root); GitHub API",
+   "notes": "11 repositories merged the merge_group CI change and have an active merge-queue ruleset (squash, all-green, 5 entries); delete_branch_on_merge is set on all 14 organization repositories. The review requirement was relaxed only during the recorded break-glass."
+  },
+  {
+   "id": "org-ci-reuse",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-interfaces main a64369e; org-contract-check / contract-check success",
+   "notes": "jcheng-interfaces merged PR #15 and calls reusable-contract-check.yml@v1. The push run on main a64369e passed m1-gate, m2-contract and org-contract-check / contract-check. Only contract-check is adopted; security, release and the other five reusable workflows are not in use."
+  },
+  {
+   "id": "workspace-path-consistency",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "workspace root",
+   "notes": "The compatibility symlink resolves to the canonical workspace root; documented paths and git_preflight.sh work. The absolute host path is omitted."
+  },
+  {
+   "id": "lockfile-modules",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-system/locks/ecosystem.lock.yaml; PR #37; PR #39",
+   "notes": "release 2026.11.1 pins jcheng-teleop 0.3.0 (eca8223), jcheng-applications 0.1.0 (0bd57de) and jcheng-studio 0.7.0 (1eade61). verify_lock --module-root checks the pinned commits, VERSION, capability.yaml contract_hash/ranges and the system_api range against configs/api.yaml api_version 0.1.0."
+  },
+  {
+   "id": "baseline1-complete",
+   "level": "L0",
+   "result": "pass",
+   "evidence": ".github docs/baseline1/ratification/README.md",
+   "notes": "Record #40 merged; BASELINE 1 COMPLETE: YES for the offline integration scope; no release/tag; deployment NOT READY."
+  },
+  {
+   "id": "contract-v0.2.0-pin",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-interfaces tag v0.2.0 (commit b03a054, hash afca22)",
+   "notes": "Signed ArmPi deployment pin; not the current consumer contract."
+  },
+  {
+   "id": "contract-v0.3.0-rollout",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-interfaces v0.3.0 (hash 8bc92d18); per-repo capability.yaml",
+   "notes": "Eight consumers declare >=0.3,<0.4 and the 8bc92d18 hash: system, mobile, learning, simulation, teleop, studio, applications, devices. Perception remains waived."
+  },
+  {
+   "id": "contract-v0.4.0-release",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-interfaces tag v0.4.0; interface_manifest.json",
+   "notes": "Released 2026-11-30; adds the intent_source capability class; manifest 476e5560; no IDL or message change; no consumer re-pinned yet."
+  },
+  {
+   "id": "piper-p2-readonly",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-system deploy/piper-cell; docs/platform-transition.md",
+   "notes": "Two CAN channels; leader read-only; follower not commanded; read-only decoder has no send path; tx_packets unchanged; writes=0."
+  },
+  {
+   "id": "piper-p3-supervised-trajectory",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-system deploy/piper-cell/evidence/20261129_system_trajectory",
+   "notes": "Partial: joint2 0 to +0.02 to 0 rad over 2.0 s, COMPLETED, bus_verified, follower tx changed and leader unchanged. No pick-place, gripper, stop-latency or domain-41 acceptance."
+  },
+  {
+   "id": "piper-studio-replay",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-system e2e/reports/20261129_piper_replay; jcheng-studio backend/tests/test_piper_replay.py",
+   "notes": "Studio replay relay is mock-verified L2; first supervised replay is partially verified. Physical stop unverified; post-stop j2/j3 outside the firmware envelope; hold-at-measured stop fix awaits hardware validation."
+  },
+  {
+   "id": "ar5-identity-gate",
+   "level": "L0",
+   "result": "inconclusive",
+   "evidence": "jcheng-devices/registry; jcheng-studio configs/devices/catalog.yaml",
+   "notes": "AR5/AR5L/AR5R profiles carry official URDF data with data_status partial. No backend, calibration, unit or dual-arm claim; six-fact identity gate remains open."
+  },
+  {
+   "id": "devices-registry",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-devices/ACCEPTANCE.md",
+   "notes": "10 device profiles / 7 capability profiles; offline validator and CI; no device opened and no profile hardware-verified."
+  },
+  {
+   "id": "scenarios-catalog",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-scenarios/ACCEPTANCE.md",
+   "notes": "Three admitted scenarios (ore_sorting, reagent_transfer, merchandise_organizing); eight local schemas; offline validation only; no device match, consumer or evaluation."
+  }
+ ],
+ "metrics": {
+  "m1_api_checks": "111/111",
+  "m2_contract_tests": 15,
+  "m3_scenarios_passed": 15,
+  "m3_scenarios_skipped": 2,
+  "m4_samples": "1799/1799 measured",
+  "m4_writes": 0,
+  "m5_2_joint1_bus_pulses": "505 vs 512",
+  "m5_2_gripper_close_pulses": "183 to 645",
+  "m5_2_gripper_open_pulses": "647 to 183",
+  "m5_2_stop_hold_ms": 0.266,
+  "m6_s13_decisions": "21/21",
+  "m6_s13_validate_mean_ms": 0.0166,
+  "system_image_size": "7.1 GB",
+  "system_image_nodes": 20,
+  "system_image_topics": 60,
+  "mobile_tests": 10,
+  "perception_tests": 107,
+  "perception_dual_view_cross_mm": 3.37,
+  "perception_dual_view_p95_mm": 3.78,
+  "perception_dual_view_final_mm": 1.19,
+  "ops_tests": 9,
+  "applications_tests": "218 passed, 5 skipped",
+  "applications_contract": "0.3.0",
+  "studio_version": "0.10.0",
+  "devices_version": "0.1.0",
+  "device_profiles": 10,
+  "capability_profiles": 7,
+  "scenarios_version": "0.1.0",
+  "scenario_count": 3,
+  "scenario_schemas": 8,
+  "research_reports": 13,
+  "research_experiments": 9,
+  "org_repos": 16,
+  "interfaces_version": "0.4.0",
+  "interfaces_contract_hash": "sha256:476e5560a885217526648b6ecba10f5ba22b2f77d220f6c65170710e6ad34d8e",
+  "interfaces_consumer_pin": "0.3.0",
+  "interfaces_consumer_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+  "armpi_deployment_pin": "0.2.0",
+  "contract_consumers_on_v030": 8,
+  "contract_consumers_on_v040": 0,
+  "piper_first_supervised_trajectory": "partial 2026-11-29",
+  "merge_queue_repos": 11,
+  "reusable_workflows": 7,
+  "reusable_workflows_skeleton": 3,
+  "repos_using_reusable_ci": "1/12",
+  "lockfile_modules": 3,
+  "api_version": "0.1.0"
+ },
+ "result": "inconclusive",
+ "limitations": [
+  "Ecosystem v1.0 acceptance has not been attempted; no release or tag exists.",
+  "Baseline 1 is an offline integration baseline; it is not a deployment authorization or a hardware acceptance.",
+  "Contract v0.4.0 is released but no consumer has re-pinned; v0.3.0 remains the consumer pin and v0.2.0 the ArmPi deployment pin.",
+  "M5.2 S7 stale-state injection and S9 runtime publisher detection are not verified on hardware.",
+  "M6 S14 base, full G8 re-run and landing evidence were retired with the ArmPi platform, not deferred.",
+  "PiPER X P3 is partial: one supervised trajectory and one Studio replay; no pick-place, gripper, stop-latency or domain-41 acceptance. The hold-at-measured stop fix awaits hardware validation and physical stop is unverified.",
+  "AR5 has registry profiles only; no backend, calibration, unit or dual-arm claim.",
+  "Mobile motion, mount pose and navigation are not verified; static /scan, /odom and /map pass.",
+  "Perception has one dual-view run and a wrist depth reader that can wedge; repeatability and multi-pose accuracy are not verified.",
+  "Operations failure drills are not run; the watchdog has never fired in a real wedge.",
+  "No hardware e-stop, brake, independent encoder or self-collision model exists; the platform is not safety-certified.",
+  "License status is not uniform: jcheng-mobile carries an MIT LICENSE retained pending review; the other new repositories have none.",
+  "Devices and scenarios are declaration-only; no device opened, device match or evaluation exists. Learning, simulation, studio, applications, benchmark and research carry no hardware or motion acceptance.",
+  "Research has 13 draft reports and 9 experiment records; none is independently reviewed and none supports a product or hardware claim.",
+  "Reviewer sign-off is pending; this report is a status record, not a signed acceptance.",
+  "jcheng-perception has not adopted the v0.3/v0.4 contract; its capability.yaml has no contract block and an explicit waiver is recorded.",
+  "Only jcheng-interfaces uses a reusable workflow (contract-check); security and release are implemented but not adopted, and three workflows remain skeletons."
+ ]
+}

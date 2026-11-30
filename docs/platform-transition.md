@@ -1,9 +1,20 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; publication in progress.** English canonical.  
+> Status: **approved 2026-11-28; progress note 2026-11-30.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
+>
+> **Progress note (2026-11-30).** `jcheng-interfaces` v0.4.0 was released on
+> 2026-11-30 (`intent_source` class; manifest `sha256:476e5560…`; no IDL
+> change). Consumers still pin v0.3.0 (`sha256:8bc92d18…`) and the ArmPi runtime
+> remains on the signed v0.2.0 pin (`sha256:afca22…`); the contract release note
+> in §5 is retained as the 2026-11-28 decision snapshot. PiPER X P3 now has
+> partial evidence: the first system-layer supervised trajectory and the first
+> Studio replay, both 2026-11-29. AR5/AR5L/AR5R profiles carry official URDF
+> data with `data_status: partial`, but the six-fact identity gate remains open
+> and there is no backend or calibration. No pick-place, gripper, stop-latency
+> or domain-41 acceptance exists.
 
 ## 1. Decision summary
 

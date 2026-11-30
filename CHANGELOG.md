@@ -12,6 +12,34 @@ versioned.
 
 ### Added
 
+- Baseline 1 formal completion: `.github` #40 merged, so the ratified record is
+  on `main` and `BASELINE 1 COMPLETE: YES` applies to the offline integration
+  scope. No release or tag was created; deployment remains NOT READY.
+- `jcheng-interfaces` **v0.4.0** (2026-11-30): additive `capability-manifest`
+  release adding the `intent_source` class; manifest `sha256:476e5560…`; no IDL
+  or message change. Eight consumers still pin v0.3.0 (`8bc92d18…`) and must
+  re-pin; the signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment
+  contract.
+- PiPER X early P3 evidence (2026-11-29): the first system-layer supervised
+  trajectory (`joint2` 0 → +0.02 → 0 rad over 2.0 s, `COMPLETED`,
+  `bus_verified`, follower tx changed, leader unchanged) and the first Studio
+  replay relay. Both are partially verified; no pick-place, gripper,
+  stop-latency or domain-41 acceptance, and the hold-at-measured stop fix
+  awaits hardware validation.
+- `jcheng-studio` v0.10.0: device-first workspaces for ArmPi Ultra, PiPER X and
+  AR5, the PiPER capture surface and replay relay, and a one-command capture
+  stack.
+- `jcheng-research` progress: 13 dated draft reports and 9 experiment records,
+  including Contact Harness, Mibot-RUA / RoboDojo, Eden, RoboUniverse-10K and
+  SmolVLA TensorRT. All remain drafts; none supports a product or hardware
+  claim.
+- `jcheng-scenarios` v0.1.0 now admits three scenarios (`ore_sorting`,
+  `reagent_transfer`, `merchandise_organizing`) with eight local schemas and
+  offline validation. Every value is a declaration; no device match, consumer
+  or evaluation exists.
+- `jcheng-devices` official data pull: PiPER X and AR5/AR5L/AR5R profiles now
+  carry vendor/URDF facts with `data_status: partial`; the registry remains
+  offline-only and no profile is hardware-verified.
 - Organization profile redesign: a 12-section bilingual portal with a hero
   banner, architecture, dependency graph, single motion path, capability matrix,
   hardware/demonstration gallery, frozen-baseline evidence, learning workflow

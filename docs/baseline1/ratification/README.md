@@ -2,8 +2,8 @@
 
 > Status: **COMPLETE**. Contract Accepted, vocabulary contracted, AR5L/R
 > registered, freeze record merged, and the ratified-main acceptance/review
-> passes. The final publication step is PR #40. No release or tag was created;
-> deployment remains NOT READY.
+> passes. PR #40 is merged. No release or tag was created; deployment remains
+> NOT READY.
 
 ## Deliverables
 
@@ -32,5 +32,6 @@
 
 ## Required human actions
 
-Only the final publication PR #40 remains to be approved/merged. No code or
-artifact change is involved. No self-approval, no force-push, no release.
+No publication action remains: PR #40 is merged and the record is on `main`.
+The Board may separately decide whether to create a release or tag; none exists
+today. No self-approval, no force-push.

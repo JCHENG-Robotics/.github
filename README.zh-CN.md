@@ -12,21 +12,40 @@
 
 - **Baseline 1 已完成（COMPLETE）**，范围是离线集成基线。记录 #40 已合并；
   这不是 v1.0 发布、部署授权或硬件验收。
-- **契约：** `jcheng-interfaces` **v0.4.0** 于 2026-11-30 发布（`intent_source`
-  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。各消费仓仍固定
-  **v0.3.0**（`sha256:8bc92d18…`），重固定待完成；ArmPi 部署仍使用已签名的
+- **契约：** `jcheng-interfaces` **v0.5.0** 于 2026-11-30 发布（新增
+  `SkillIntent` 消息；manifest `sha256:d2185f40…`）。v0.4.0 的 `intent_source`
+  变更在打 tag 前即被 v0.5.0 取代，因此 v0.5.0 是 v0.3.0 之后第一个打 tag 的
+  版本。5 个消费仓已重固定到 **v0.5.0**（system、studio、learning、teleop、
+  applications）；mobile、simulation 与 devices 仍固定 **v0.3.0**
+  （`sha256:8bc92d18…`），perception 保留豁免。ArmPi 部署仍使用已签名的
   **v0.2.0** pin（`sha256:afca22…`）。
 - **平台：** ArmPi Ultra 为 `Frozen`。PiPER X 处于 P2 只读，并有早期 P3 证据：
   离线轨迹/网关/DDS 栈、首次系统层受监督轨迹与首次 Studio 回放，均发生于
   2026-11-29，且均为**部分验证**。AR5 仍受身份门禁约束，AR5L/AR5R profile
   已登记，但没有后端、标定或实机会话。
+- **第二波（2026-11-30，post-sync）：**
+  - `jcheng-system`：ROS-free `SkillIntake` 与域 42 技能意图运行时（mock/仿真）、
+    域 42 状态中继（本机 Jazzy 测试）、cell-target transport MVE 客户端与
+    `JOINT_STEP` 支持。一次真实 3.0 s 步进被 Studio 当时的 2 s 超时中止，机械臂
+    越出包络，任何后续 CAN 运动前必须先做物理恢复。无生产部署。
+  - `jcheng-studio`：replay 与 intent 每次调用自动申请/释放租约，并通过一次
+    受监督的 8 s 真网关烟测（validate/execute/release，末端 bus verified）；
+    execute 超时已按命令时长放大。
+  - `jcheng-perception`：实测 PiPER X 单元世界系、TCP、顶视外参/内参、腕部内参
+    与手眼（**部分验证**；世界系 5 mm 留出门限未通过，实测 8.83 mm）、顶视平面
+    cell-target 求解器（相对独立 PnP 1.5 mm）与本机域 42 上行中继。
+  - `jcheng-learning`：正式 M2 训练与 `inconclusive` benchmark；`piper_x` 1.1.0
+    profile 标定修复；M3 core、`SkillIntent` 映射、Jazzy 节点与单帧运行时适配器
+    烟测。
+  - `jcheng-benchmark`：预注册 `m2-action-error-v2`（首步 MAE ≤1°），尚未运行。
+    `jcheng-teleop` 与 `jcheng-applications` 仅重固定 v0.5.0，无运行时变更。
 - **新仓库：** `jcheng-devices` v0.1.0（10 个设备 profile / 7 个能力 profile，
   PiPER X 与 AR5 官方数据拉取，仅离线）与 `jcheng-scenarios` v0.1.0（3 个已准入
   场景、8 个 schema，仅离线）。
 - **近期版本：** `jcheng-studio` v0.10.0、`jcheng-system` 0.3.0-dev0、
   `jcheng-applications` v0.1.0、`jcheng-research` v0.1.0。
-- **调研：** 已有 13 份带日期草案报告和 9 份实验记录；均未经独立评审，也不支持
-  任何产品或硬件结论。
+- **调研：** 已有 14 份带日期草案报告（含 Manifold AI WorldScape 评估）和 9 份
+  实验记录；均未经独立评审，也不支持任何产品或硬件结论。
 - **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
 
 ## Baseline 1（2026-11-28）
@@ -68,11 +87,11 @@
 - **移动化 P7 推迟。** `jcheng-mobile` 保持休眠。
 - **M6 S14 与生态 G8 复验随平台退役**，不是推迟；S13/S17 仍是有效的
   ArmPi 证据。
-- **契约：** `jcheng-interfaces` v0.4.0 于 2026-11-30 发布（`intent_source`
-  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。v0.3.0
-  （`sha256:8bc92d18…`）仍是消费仓 pin，重固定待完成；已签名的 v0.2.0
-  （`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有 10 个设备 profile /
-  7 个能力 profile；场景目录有 3 个已准入场景。
+- **契约：** `jcheng-interfaces` v0.5.0 于 2026-11-30 发布（新增 `SkillIntent`
+  消息；manifest `sha256:d2185f40…`）。5 个消费仓已重固定到 v0.5.0；mobile、
+  simulation 与 devices 仍固定 v0.3.0（`sha256:8bc92d18…`），perception 保留
+  豁免；已签名的 v0.2.0（`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有
+  10 个设备 profile / 7 个能力 profile；场景目录有 3 个已准入场景。
 
 公开摘要见 [`docs/platform-transition.md`](docs/platform-transition.md)；架构见
 [`docs/architecture.md`](docs/architecture.md)。不承诺日期。

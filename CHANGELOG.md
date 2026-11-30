@@ -15,6 +15,39 @@ versioned.
 - Baseline 1 formal completion: `.github` #40 merged, so the ratified record is
   on `main` and `BASELINE 1 COMPLETE: YES` applies to the offline integration
   scope. No release or tag was created; deployment remains NOT READY.
+- Second-wave ecosystem sync (2026-11-30, post-#43):
+  - `jcheng-interfaces` **v0.5.0** is the tagged release at `ffc2272` (additive
+    `SkillIntent` message; manifest `sha256:d2185f40…`). The v0.4.0
+    `intent_source` change was superseded before tagging and has no tag. Five
+    consumers re-pin `>=0.5,<0.6` (system, studio, learning, teleop,
+    applications); mobile, simulation and devices remain on v0.3.0; perception
+    keeps its waiver; the signed v0.2.0 pin remains the ArmPi deployment
+    contract.
+  - `jcheng-system`: ROS-free `SkillIntake` (17 tests), the domain-42
+    skill-intent runtime, a domain-42 `RobotState` relay (6 config + 3 local
+    Jazzy two-context tests), a cell-target transport MVE client and
+    `JOINT_STEP` support. The runtime path is mock/simulation; the production
+    relays are not deployed. A real 3.0 s `JOINT_STEP` was aborted by the
+    Studio's then-2 s timeout, the lease released mid-motion and the arm left
+    the envelope; physical recovery/repositioning is required.
+  - `jcheng-studio`: per-call auto-lease for replay and intent, verified in one
+    supervised 8 s real-gateway smoke (validate/execute/release, final target
+    bus-verified). The execute timeout now scales with the command duration.
+  - `jcheng-perception`: measured PiPER X cell frame, TCP, top-camera
+    extrinsic/intrinsics and wrist intrinsics/hand-eye, all **partially
+    verified**; the cell frame misses its proposed 5 mm hold-out gate at
+    8.83 mm leave-one-out max. A top-camera planar cell-target solver agrees to
+    1.5 mm with an independent top-camera PnP. A domain-42 uplink relay passes
+    local two-context tests and is not deployed.
+  - `jcheng-learning`: the formal M2 run, seed-0 bit-identical rerun and
+    `inconclusive` benchmark; the `piper_x` 1.1.0 profile calibration fix
+    (firmware envelope + 2026-11-30 camera calibration ids); the M3 core,
+    `SkillIntent` mapping, Jazzy node and a one-frame runtime-adapter smoke.
+  - `jcheng-benchmark`: `m2-action-error-v2` pre-registered (first-step MAE
+    ≤1°) and unrun. `jcheng-teleop` and `jcheng-applications` re-pin v0.5.0
+    with no runtime change.
+  - `jcheng-research`: the Manifold AI WorldScape / WorldScape Policy 2.0
+    assessment (draft #25); 14 reports and 9 experiments, none reviewed.
 - `jcheng-interfaces` **v0.4.0** (2026-11-30): additive `capability-manifest`
   release adding the `intent_source` class; manifest `sha256:476e5560…`; no IDL
   or message change. Eight consumers still pin v0.3.0 (`8bc92d18…`) and must
@@ -193,9 +226,8 @@ versioned.
   passes (contract-check only; security, release and three skeletons remain).
 - The `v1` moving alias moved from `065e390` to `c298efb` to include the Action
   pin fix for organization reusable workflow references (#23).
-- Restored the `~/jcheng` compatibility symlink to
-  `/home/jerichocheng/01_Projects/jcheng-robotics`, so the documented paths and
-  `git_preflight.sh` work again.
+- Restored the `~/jcheng` compatibility symlink to the canonical workspace root,
+  so the documented paths and `git_preflight.sh` work again.
 - `jcheng-research` is public on GitHub; its README, AGENTS.md, ACCEPTANCE.md,
   LICENSE-REVIEW.md, the repository taxonomy and the organization profile now
   state that instead of claiming a private repository.

@@ -57,12 +57,14 @@ invariants. It is a map, not a specification.
 `jcheng-mobile-bench` is a non-git bench sandbox. It is not a released
 repository and is not in the runtime or release matrix.
 
-**Contract state (2026-11-30).** `jcheng-interfaces` v0.4.0 is released with
-the `intent_source` capability class (manifest `476e5560…`; no IDL change).
-Eight consumers declare `>=0.3,<0.4` and the v0.3.0 hash (`8bc92d18…`); the
-signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment contract. No
-consumer has re-pinned v0.4.0 yet. A version declaration is not evidence of P1
-completion until the gates and migration record are updated.
+**Contract state (2026-11-30).** `jcheng-interfaces` v0.5.0 is tagged with the
+additive `SkillIntent` message (manifest `d2185f40…`). The v0.4.0 `intent_source`
+change landed on `main` but was superseded before tagging. Five consumers
+declare `>=0.5,<0.6` (system, studio, learning, teleop, applications); mobile,
+simulation and devices remain on `>=0.3,<0.4` (`8bc92d18…`), and perception keeps
+its waiver. The signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment
+contract. A version declaration is not evidence of P1 completion until the
+gates and migration record are updated.
 
 ## 4. Dependency rules
 

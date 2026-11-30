@@ -207,21 +207,24 @@ created for Baseline 1.
 
 **Contract note.** Baseline 1 was recorded against `jcheng-interfaces` v0.2.0
 (`afca22…`). v0.3.0 was released later on 2026-11-28 with robot-profile v2,
-`chain_id` and gripper units (`8bc92d18…`); eight consumers now pin it. v0.4.0
-was released on 2026-11-30 with the `intent_source` class (`476e5560…`; no IDL
-change), and no consumer has re-pinned it yet. Baseline 1's contract-related
-rows are historical and are not a v0.3.0 or v0.4.0 acceptance.
+`chain_id` and gripper units (`8bc92d18…`); eight consumers pinned it at that
+point. The v0.4.0 `intent_source` change landed on `main` but was superseded
+before tagging. v0.5.0 is the tagged release on 2026-11-30 (additive
+`SkillIntent`; `d2185f40…`): five consumers pin it, mobile, simulation and
+devices remain on v0.3.0, and perception keeps its waiver. Baseline 1's
+contract-related rows are historical and are not a v0.3.0, v0.4.0 or v0.5.0
+acceptance.
 
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|
 | `jcheng-manipulation` | 1.0.0 | L5 full G8; paired trials; frozen | Frozen baseline |
-| `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + first supervised trajectory/replay (partial) | Experimental; scoped hardware |
-| `jcheng-interfaces` | 0.4.0 | v0.4.0 released; v0.3.0 consumer pin; v0.2.0 signed ArmPi pin | Verified contract; migration |
-| `jcheng-perception` | 0.1.0 | One dual-view run; S1 offline synthetic + public | Experimental; partial |
+| `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + first supervised trajectory/replay (partial); auto-lease smoke; skill-intent/relay mock/local | Experimental; scoped hardware |
+| `jcheng-interfaces` | 0.5.0 | v0.5.0 tagged with `SkillIntent`; five consumer pins; v0.2.0 signed ArmPi pin | Verified contract; migration |
+| `jcheng-perception` | 0.1.0 | One dual-view run; S1 offline synthetic + public; cell calibration partial; cell target 1.5 mm | Experimental; partial |
 | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | Experimental; dormant |
-| `jcheng-learning` | 0.2.0 | M1 dataset contract and LeRobot round-trip | Experimental; offline |
+| `jcheng-learning` | 0.2.0 | M1 dataset contract and LeRobot round-trip; formal M2 (benchmark inconclusive); M3 node/adapter smoke | Experimental; offline |
 | `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3 | Experimental; offline |
 | `jcheng-devices` | 0.1.0 | 10 profiles / 7 capabilities; validator | Experimental; offline |
 | `jcheng-scenarios` | 0.1.0 | 3 scenarios; 8 schemas; offline validation | Experimental; offline |
@@ -230,7 +233,7 @@ rows are historical and are not a v0.3.0 or v0.4.0 acceptance.
 | `jcheng-applications` | 0.1.0 | v0.3.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
 | `jcheng-benchmark` | 0.1.0 | Synthetic self-test; one migrated host snapshot | Inconclusive |
 | `jcheng-ops` | 0.1.0 | Guards installed; watchdog never fired | Deployed; legacy |
-| `jcheng-research` | 0.1.0 | 13 draft reports; 9 experiment records; none reviewed | Experimental; no product claim |
+| `jcheng-research` | 0.1.0 | 14 draft reports (incl. Manifold AI WorldScape); 9 experiment records; none reviewed | Experimental; no product claim |
 
 ## 8. Evidence index
 

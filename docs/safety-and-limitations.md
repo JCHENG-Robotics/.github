@@ -79,8 +79,8 @@ The following are **not claimed**:
 - Reliable operation in an unattended cell.
 - Generalisation of ArmPi results to PiPER X or AR5.
 - Population-level reliability from a small number of supervised sessions.
-- Production readiness of the new ecosystem. Baseline 1 is conditional and
-  deployment is not ready.
+- Production readiness of the new ecosystem. Baseline 1 is complete as an
+  offline integration baseline; deployment is not ready.
 
 ## 5. Limitations
 
@@ -112,14 +112,23 @@ The following are **not claimed**:
   no hardware learning loop.
 - **Teleoperation.** M0/M1 and mock/simulation only; no hardware streaming.
 - **Simulation.** Offline domain 43; Gazebo partial; no ore-sorting world asset.
-- **Studio / applications.** Offline/mock verified; no hardware acceptance.
+- **Studio / applications.** Studio v0.10.0 has device-first workspaces and a
+  partially verified PiPER replay; applications has an offline reference and an
+  eight-case mock task. Neither has a hardware acceptance.
+- **PiPER X / AR5.** PiPER P2 is read-only; P3 has one supervised trajectory and
+  one Studio replay (partial), with no pick-place, gripper, stop-latency or
+  domain-41 acceptance. AR5 has registry profiles only; its identity gate and
+  dual-arm claim remain open.
+- **Contract migration.** v0.4.0 is released; consumers remain on v0.3.0 and the
+  ArmPi runtime on v0.2.0.
 
 ### 5.3 Deployment gaps
 
 Baseline 1 records the blockers: no cross-process lease source, no base hardware
 bridge, deployed tree 0.1.0 vs dev 0.3.0, watchdog not deployed in the target
 cell, DDS authority not certificate-based, and no bench/hardware evidence for
-the new ecosystem.
+the new ecosystem. PiPER P3 acceptance and the AR5 backend are additional
+blockers on the fixed-cell path.
 
 ## 6. Known failure modes
 

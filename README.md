@@ -14,23 +14,49 @@ Organization profile: [profile/README.md](profile/README.md) | [profile/README.z
 - **Baseline 1 is COMPLETE** as an offline integration baseline. Record #40 is
   merged; this is not a v1.0 release, a deployment authorization or a hardware
   acceptance.
-- **Contracts:** `jcheng-interfaces` **v0.4.0** was released on 2026-11-30
-  (`intent_source` capability class; manifest `sha256:476e5560…`; no IDL/message
-  change). Consumers still pin **v0.3.0** (`sha256:8bc92d18…`) pending re-pin;
-  the ArmPi deployment remains on the signed **v0.2.0** pin (`sha256:afca22…`).
+- **Contracts:** `jcheng-interfaces` **v0.5.0** was released on 2026-11-30
+  (additive `SkillIntent` message; manifest `sha256:d2185f40…`). The v0.4.0
+  `intent_source` change was superseded before it was tagged, so v0.5.0 is the
+  first tagged release after v0.3.0. Five consumers re-pinned to **v0.5.0**
+  (system, studio, learning, teleop, applications); mobile, simulation and
+  devices stay on **v0.3.0** (`sha256:8bc92d18…`), and perception keeps its
+  explicit waiver. The ArmPi deployment remains on the signed **v0.2.0** pin
+  (`sha256:afca22…`).
 - **Platform:** ArmPi Ultra is `Frozen`. PiPER X is P2 read-only plus early P3
   evidence: an offline trajectory/gateway/DDS stack, the first system-layer
   supervised trajectory and the first Studio replay, both on 2026-11-29 and
   both **partially verified**. AR5 remains behind its identity gate, with
   AR5L/AR5R profiles registered but no backend or calibration.
+- **Second wave (2026-11-30, post-sync):**
+  - `jcheng-system`: ROS-free `SkillIntake` + the domain-42 skill-intent
+    runtime (mock/simulation only), a domain-42 state relay (local Jazzy
+    tests), a cell-target transport MVE client and `JOINT_STEP` support. A real
+    3.0 s step was started and then aborted by the Studio's then-current 2 s
+    timeout; the arm left the envelope and needs physical recovery before any
+    further CAN move. No production deployment.
+  - `jcheng-studio`: per-call auto-lease for replay and intent, verified in one
+    supervised 8 s real-gateway smoke (validate/execute/release, bus-verified
+    final target); the execute timeout now covers the command duration.
+  - `jcheng-perception`: measured PiPER X cell frame, TCP, top-camera
+    extrinsic/intrinsics and wrist intrinsics/hand-eye (**Partially verified**;
+    the 5 mm cell hold-out gate is missed at 8.83 mm), a top-camera planar
+    cell-target solver (1.5 mm vs independent PnP) and a local domain-42
+    uplink relay.
+  - `jcheng-learning`: the formal M2 run and an `inconclusive` benchmark; the
+    `piper_x` 1.1.0 profile calibration fix; the M3 core, `SkillIntent`
+    mapping, Jazzy node and a one-frame runtime-adapter smoke.
+  - `jcheng-benchmark`: `m2-action-error-v2` pre-registered (first-step
+    MAE ≤1°) and unrun. `jcheng-teleop` and `jcheng-applications` adopted
+    v0.5.0 with no runtime change.
 - **New repositories:** `jcheng-devices` v0.1.0 (10 device profiles / 7
   capability profiles, official PiPER X and AR5 data pulls, offline only) and
   `jcheng-scenarios` v0.1.0 (three admitted scenarios, eight schemas, offline
   only).
 - **Recent versions:** `jcheng-studio` v0.10.0, `jcheng-system` 0.3.0-dev0,
   `jcheng-applications` v0.1.0, `jcheng-research` v0.1.0.
-- **Research:** 13 dated draft reports and 9 experiment records exist; none is
-  independently reviewed and none supports a product or hardware claim.
+- **Research:** 14 dated draft reports (including the Manifold AI WorldScape
+  assessment) and 9 experiment records exist; none is independently reviewed
+  and none supports a product or hardware claim.
 - **Deployment remains NOT READY.** No real motion or hardware output is
   authorized by this repository.
 
@@ -78,12 +104,13 @@ not the Baseline 1 record:
 - **Mobile manipulation is P7, deferred.** `jcheng-mobile` stays dormant.
 - **M6 S14 and the ecosystem G8 re-run are retired** with the platform, not
   deferred. S13/S17 remain valid ArmPi evidence.
-- **Contracts:** `jcheng-interfaces` v0.4.0 was released on 2026-11-30
-  (`intent_source` capability class; manifest `sha256:476e5560…`; no IDL or
-  message change). v0.3.0 (`sha256:8bc92d18…`) remains the consumer pin pending
-  re-pin, and the signed v0.2.0 pin (`afca22…`) remains the deployed contract
-  for the ArmPi runtime. The device registry holds 10 device profiles / 7
-  capability profiles; the scenario catalog holds three admitted scenarios.
+- **Contracts:** `jcheng-interfaces` v0.5.0 was released on 2026-11-30
+  (additive `SkillIntent` message; manifest `sha256:d2185f40…`). Five consumers
+  re-pinned to v0.5.0; mobile, simulation and devices remain on v0.3.0
+  (`sha256:8bc92d18…`), and perception carries a waiver. The signed v0.2.0 pin
+  (`afca22…`) remains the deployed contract for the ArmPi runtime. The device
+  registry holds 10 device profiles / 7 capability profiles; the scenario
+  catalog holds three admitted scenarios.
 
 The public summary is [`docs/platform-transition.md`](docs/platform-transition.md);
 the architecture is [`docs/architecture.md`](docs/architecture.md). No dates are

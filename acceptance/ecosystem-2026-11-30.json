@@ -17,7 +17,7 @@
    "level": "L1",
    "result": "pass",
    "evidence": "jcheng-interfaces (tag v0.1.0)",
-   "notes": "Historical v0.1.0 record. The current contract is v0.4.0 (2026-11-30); consumers still pin v0.3.0 and the ArmPi runtime remains on the signed v0.2.0 pin."
+   "notes": "Historical v0.1.0 record. The current contract is v0.5.0 (tagged 2026-11-30, SkillIntent; manifest d2185f40); five consumers pin >=0.5,<0.6, three remain on v0.3.0, and the ArmPi runtime remains on the signed v0.2.0 pin."
   },
   {
    "id": "M3-mock-system",
@@ -113,7 +113,7 @@
    "level": "L3",
    "result": "pass",
    "evidence": "jcheng-perception/docs/EVIDENCE.md",
-   "notes": "107 tests at the Baseline 1 snapshot; synthetic 10 Hz; 99%+ match."
+   "notes": "197 ROS-free tests on current main; synthetic 10 Hz; 99%+ match."
   },
   {
    "id": "perception-aligned-depth",
@@ -133,7 +133,7 @@
    "id": "perception-repeatability",
    "level": "L5",
    "result": "inconclusive",
-   "notes": "Run 10 wrist depth reader wedged at 7.5 s; full dual-view window not repeatable."
+   "notes": "Run 10 wrist depth reader wedged at 7.5 s; full dual-view window not repeatable. The 2026-11-30 cell target live run is a static repeatability floor, not an independent-sample check."
   },
   {
    "id": "perception-multi-pose-motion",
@@ -160,7 +160,7 @@
    "level": "L0",
    "result": "pass",
    "evidence": "jcheng-learning/ACCEPTANCE.md",
-   "notes": "v0.2.0 M1 offline dataset infrastructure and LeRobot round-trip; no runtime node, policy or hardware."
+   "notes": "v0.2.0 M1 offline dataset infrastructure and LeRobot round-trip; the formal M2 run/rerun (benchmark inconclusive) and the M3 core/SkillIntent/node/adapter smoke are separate rows. No cell deployment, consumer or hardware."
   },
   {
    "id": "simulation-offline",
@@ -174,28 +174,28 @@
    "level": "L5",
    "result": "inconclusive",
    "evidence": "jcheng-studio/ACCEPTANCE.md",
-   "notes": "v0.10.0 device-first workspaces and PiPER replay relay; first supervised replay partially verified; no hardware acceptance; physical stop unverified."
+   "notes": "v0.10.0 device-first workspaces, PiPER replay relay and per-call auto-lease (one supervised 8 s smoke, final target bus-verified); first supervised replay partially verified; no hardware acceptance; physical stop unverified."
   },
   {
    "id": "applications-orchestration",
    "level": "L2",
    "result": "pass",
    "evidence": "jcheng-applications/ACCEPTANCE.md",
-   "notes": "v0.3.0 contract; 218 passed + 5 skipped; offline ArmPi x ore_sorting reference and eight-case mock task; no hardware."
+   "notes": "v0.5.0 contract; 218 passed + 5 skipped; offline ArmPi x ore_sorting reference and eight-case mock task; no hardware."
   },
   {
    "id": "benchmark-harness",
    "level": "L2",
    "result": "inconclusive",
    "evidence": "jcheng-benchmark/ACCEPTANCE.md",
-   "notes": "Synthetic self-test only; no recorded or hardware suite result."
+   "notes": "Synthetic self-test only; m2-action-error-v2 is pre-registered but unrun; no recorded or hardware suite result."
   },
   {
    "id": "research-workspace",
    "level": "L0",
    "result": "pass",
    "evidence": "jcheng-research/ACCEPTANCE.md",
-   "notes": "Structure/gate only; 13 dated draft reports and 9 experiment records, none independently reviewed; no product or hardware claim."
+   "notes": "Structure/gate only; 14 dated draft reports (including Manifold AI WorldScape) and 9 experiment records, none independently reviewed; no product or hardware claim."
   },
   {
    "id": "readme-language-switch",
@@ -229,8 +229,8 @@
    "id": "lockfile-modules",
    "level": "L1",
    "result": "pass",
-   "evidence": "jcheng-system/locks/ecosystem.lock.yaml; PR #37; PR #39",
-   "notes": "release 2026.11.1 pins jcheng-teleop 0.3.0 (eca8223), jcheng-applications 0.1.0 (0bd57de) and jcheng-studio 0.7.0 (1eade61). verify_lock --module-root checks the pinned commits, VERSION, capability.yaml contract_hash/ranges and the system_api range against configs/api.yaml api_version 0.1.0."
+   "evidence": "jcheng-system/locks/ecosystem.lock.yaml; system #62",
+   "notes": "release 2026.11.2 pins jcheng-interfaces 0.5.0 (ffc2272), jcheng-teleop 0.3.0 (b0c3da0), jcheng-applications 0.1.0 (422ac42) and jcheng-studio 0.10.0 (c420a8d). verify_lock --module-root checks the pinned commits, VERSION, capability.yaml contract_hash/ranges and the system_api range against configs/api.yaml api_version 0.1.0."
   },
   {
    "id": "baseline1-complete",
@@ -251,14 +251,98 @@
    "level": "L1",
    "result": "pass",
    "evidence": "jcheng-interfaces v0.3.0 (hash 8bc92d18); per-repo capability.yaml",
-   "notes": "Eight consumers declare >=0.3,<0.4 and the 8bc92d18 hash: system, mobile, learning, simulation, teleop, studio, applications, devices. Perception remains waived."
+   "notes": "Released 2026-11-28; eight consumers pinned it at release. After the v0.5.0 release, system, studio, learning, teleop and applications moved to >=0.5,<0.6; mobile, simulation and devices remain on >=0.3,<0.4. Perception remains waived."
   },
   {
-   "id": "contract-v0.4.0-release",
+   "id": "contract-v0.4.0-change",
+   "level": "L1",
+   "result": "inconclusive",
+   "evidence": "jcheng-interfaces #17; interface_manifest.json (no v0.4.0 tag)",
+   "notes": "The intent_source capability class landed on main (manifest 476e5560) but v0.4.0 was superseded before it was tagged; no v0.4.0 tag exists. It is folded into v0.5.0."
+  },
+  {
+   "id": "contract-v0.5.0-release",
    "level": "L1",
    "result": "pass",
-   "evidence": "jcheng-interfaces tag v0.4.0; interface_manifest.json",
-   "notes": "Released 2026-11-30; adds the intent_source capability class; manifest 476e5560; no IDL or message change; no consumer re-pinned yet."
+   "evidence": "jcheng-interfaces tag v0.5.0 at ffc2272; interface_manifest.json",
+   "notes": "Tagged 2026-11-30; additive SkillIntent message; manifest d2185f40; five consumers (system, studio, learning, teleop, applications) pin >=0.5,<0.6; mobile, simulation and devices remain on v0.3.0; perception waived."
+  },
+  {
+   "id": "system-skill-intake",
+   "level": "L2",
+   "result": "pass",
+   "evidence": "jcheng-system docs/SKILL-INTAKE.md; tests_ros",
+   "notes": "ROS-free SkillIntake (17 tests) plus the domain-42 runtime subscriber; lease resolved by the intake; measured tap required; mock/simulation only, no hardware."
+  },
+  {
+   "id": "system-state-relay",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-system docs/STATE-RELAY.md",
+   "notes": "RobotState copied from domain 0/41 to 42 unchanged; 6 config + 3 local Jazzy two-context tests; real deployment Unverified."
+  },
+  {
+   "id": "system-joint-step",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-system tests; jcheng-studio CHANGELOG 2026-11-30",
+   "notes": "JOINT_STEP is mock-verified in the executor, HTTP and DDS paths. One real 3.0 s step started and was aborted by the Studio's then-2 s timeout; the lease released mid-motion and the arm left the envelope. Physical recovery/repositioning is required before any further CAN move."
+  },
+  {
+   "id": "studio-auto-lease",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-studio evidence/20261130_piper_auto_lease/README.md",
+   "notes": "One supervised 8 s smoke: validate while disarmed was rejected with the auto lease released; arm to ARMED_IDLE; validate/execute approved and COMPLETED; final target bus-verified; lease released. The execute timeout now scales with the command duration."
+  },
+  {
+   "id": "perception-cell-calibration",
+   "level": "L5",
+   "result": "inconclusive",
+   "evidence": "jcheng-perception evidence/calibration_20261130_cell_frame/",
+   "notes": "Cell frame partially verified: 4 touch points, fit RMS 4.7 mm, in-sample max 6.19 mm, leave-one-out max 8.83 mm, missing the proposed 5 mm gate. Top-camera PnP 0.204 px / 0.577 mm held-out max; wrist intrinsics 0.117 px; wrist hand-eye 3.12 mm max / 1.28 mm RMS spread, 25.5 deg measured optical axis. TCP 150 mm is Unverified (not the URDF gripper)."
+  },
+  {
+   "id": "perception-cell-target",
+   "level": "L5",
+   "result": "pass",
+   "evidence": "jcheng-perception evidence/cell_target_20261130/results.json",
+   "notes": "Top-camera planar solver: two recorded images 76.5 mm apart; the moved board agrees with an independent top-camera PnP to 1.5 mm (5 mm gate). Live static spread p95 0.087 mm is a repeatability floor, not an independent-sample estimate. No arm command."
+  },
+  {
+   "id": "perception-uplink-relay",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-perception docs/RELAY.md; ros2_ws/src/jcheng_perception_relay/test/",
+   "notes": "CompressedImage copied byte-for-byte from a source domain to domain 42 with the capture stamp intact; 7 config + 3 local Jazzy two-context tests; real Pi/laptop topology and systemd unit Unverified."
+  },
+  {
+   "id": "learning-m2-formal",
+   "level": "L1",
+   "result": "inconclusive",
+   "evidence": "jcheng-learning evidence/20261130_m2-formal-train/; evidence/20261130_m2-acceptance/",
+   "notes": "Formal 8000-micro-batch run and a seed-0 rerun with bit-identical weights pass; held-out action_mae 0.1680 rad over 388 frames. The benchmark replay is inconclusive because m2-action-error-v1 has no thresholds. piper_x profile 1.1.0 fixes the firmware envelope and camera calibration ids."
+  },
+  {
+   "id": "learning-m3-intent",
+   "level": "L1",
+   "result": "pass",
+   "evidence": "jcheng-learning docs/m3/; evidence/20261130_m3-adapter-smoke/",
+   "notes": "ROS-free core (32 tests), SkillIntent mapping (18), Jazzy node (4 CI tests) and a one-frame runtime adapter smoke ((50, 7), MAE 0.0628 rad). No consumer, cell deployment, camera-key binding, lease or hardware; the system intake and domain-42 relays are separate prerequisites."
+  },
+  {
+   "id": "benchmark-v2-prereg",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-benchmark benchmarks/suites/m2-action-error-v2.yaml",
+   "notes": "m2-action-error-v2 pre-registers a first-step action MAE <= 1 deg for the next PiPER X holdout. Unrun; must not score the 2026-11-30 learning samples."
+  },
+  {
+   "id": "research-manifold-worldscape",
+   "level": "L0",
+   "result": "pass",
+   "evidence": "jcheng-research reports/20261130-manifold-ai-worldscape-policy.md",
+   "notes": "Draft investigation report #25 plus a reference record; recommendation is reference adoption, not deployment; MVE-0/1/2 designed, not run. 14 reports total; reviewer pending."
   },
   {
    "id": "piper-p2-readonly",
@@ -272,14 +356,14 @@
    "level": "L5",
    "result": "inconclusive",
    "evidence": "jcheng-system deploy/piper-cell/evidence/20261129_system_trajectory",
-   "notes": "Partial: joint2 0 to +0.02 to 0 rad over 2.0 s, COMPLETED, bus_verified, follower tx changed and leader unchanged. No pick-place, gripper, stop-latency or domain-41 acceptance."
+   "notes": "Partial: joint2 0 to +0.02 to 0 rad over 2.0 s, COMPLETED, bus_verified, follower tx changed and leader unchanged. Auto-lease smoke, skill-intent runtime and JOINT_STEP are mock/local. No pick-place, gripper, stop-latency or domain-41 acceptance. A real 3.0 s JOINT_STEP was aborted by a Studio timeout and the arm left the envelope; physical recovery is pending."
   },
   {
    "id": "piper-studio-replay",
    "level": "L5",
    "result": "inconclusive",
    "evidence": "jcheng-system e2e/reports/20261129_piper_replay; jcheng-studio backend/tests/test_piper_replay.py",
-   "notes": "Studio replay relay is mock-verified L2; first supervised replay is partially verified. Physical stop unverified; post-stop j2/j3 outside the firmware envelope; hold-at-measured stop fix awaits hardware validation."
+   "notes": "Studio replay relay is mock-verified L2; first supervised replay is partially verified; auto-lease replay/intent passed one supervised 8 s smoke. Physical stop unverified; post-stop j2/j3 outside the firmware envelope; hold-at-measured stop fix awaits hardware validation."
   },
   {
    "id": "ar5-identity-gate",
@@ -320,7 +404,7 @@
   "system_image_nodes": 20,
   "system_image_topics": 60,
   "mobile_tests": 10,
-  "perception_tests": 107,
+  "perception_tests": 197,
   "perception_dual_view_cross_mm": 3.37,
   "perception_dual_view_p95_mm": 3.78,
   "perception_dual_view_final_mm": 1.19,
@@ -334,15 +418,15 @@
   "scenarios_version": "0.1.0",
   "scenario_count": 3,
   "scenario_schemas": 8,
-  "research_reports": 13,
+  "research_reports": 14,
   "research_experiments": 9,
   "org_repos": 16,
-  "interfaces_version": "0.4.0",
-  "interfaces_contract_hash": "sha256:476e5560a885217526648b6ecba10f5ba22b2f77d220f6c65170710e6ad34d8e",
-  "interfaces_consumer_pin": "0.3.0",
-  "interfaces_consumer_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+  "interfaces_version": "0.5.0",
+  "interfaces_contract_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
+  "interfaces_consumer_pin": "0.5.0",
+  "interfaces_consumer_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
   "armpi_deployment_pin": "0.2.0",
-  "contract_consumers_on_v030": 8,
+  "contract_consumers_on_v030": 3,
   "contract_consumers_on_v040": 0,
   "piper_first_supervised_trajectory": "partial 2026-11-29",
   "merge_queue_repos": 11,
@@ -350,26 +434,46 @@
   "reusable_workflows_skeleton": 3,
   "repos_using_reusable_ci": "1/12",
   "lockfile_modules": 3,
-  "api_version": "0.1.0"
+  "api_version": "0.1.0",
+  "contract_consumers_on_v050": 5,
+  "learning_tests": "148 passed, 4 skipped",
+  "learning_m3_core_tests": 32,
+  "learning_m3_mapping_tests": 18,
+  "learning_m3_node_tests": 4,
+  "learning_m3_adapter_smoke_mae_rad": 0.0628,
+  "learning_m2_action_mae_rad": 0.168,
+  "system_skill_intake_tests": 17,
+  "system_offline_tests": "273 passed",
+  "system_ros_tests": "27 passed, 2 skipped",
+  "cell_frame_loo_max_mm": 8.83,
+  "cell_target_agreement_mm": 1.5,
+  "studio_auto_lease": "one 8 s supervised smoke",
+  "benchmark_v2_suite": "m2-action-error-v2",
+  "lockfile_release": "2026.11.2",
+  "lockfile_interfaces": "0.5.0"
  },
  "result": "inconclusive",
  "limitations": [
   "Ecosystem v1.0 acceptance has not been attempted; no release or tag exists.",
   "Baseline 1 is an offline integration baseline; it is not a deployment authorization or a hardware acceptance.",
-  "Contract v0.4.0 is released but no consumer has re-pinned; v0.3.0 remains the consumer pin and v0.2.0 the ArmPi deployment pin.",
   "M5.2 S7 stale-state injection and S9 runtime publisher detection are not verified on hardware.",
   "M6 S14 base, full G8 re-run and landing evidence were retired with the ArmPi platform, not deferred.",
-  "PiPER X P3 is partial: one supervised trajectory and one Studio replay; no pick-place, gripper, stop-latency or domain-41 acceptance. The hold-at-measured stop fix awaits hardware validation and physical stop is unverified.",
+  "PiPER X P3 is partial: one supervised trajectory, one Studio replay and one auto-lease smoke; skill-intent and JOINT_STEP are mock/local. There is no pick-place, gripper, stop-latency or domain-41 acceptance. The hold-at-measured stop fix awaits hardware validation and physical stop is unverified.",
   "AR5 has registry profiles only; no backend, calibration, unit or dual-arm claim.",
   "Mobile motion, mount pose and navigation are not verified; static /scan, /odom and /map pass.",
-  "Perception has one dual-view run and a wrist depth reader that can wedge; repeatability and multi-pose accuracy are not verified.",
   "Operations failure drills are not run; the watchdog has never fired in a real wedge.",
   "No hardware e-stop, brake, independent encoder or self-collision model exists; the platform is not safety-certified.",
   "License status is not uniform: jcheng-mobile carries an MIT LICENSE retained pending review; the other new repositories have none.",
   "Devices and scenarios are declaration-only; no device opened, device match or evaluation exists. Learning, simulation, studio, applications, benchmark and research carry no hardware or motion acceptance.",
-  "Research has 13 draft reports and 9 experiment records; none is independently reviewed and none supports a product or hardware claim.",
   "Reviewer sign-off is pending; this report is a status record, not a signed acceptance.",
-  "jcheng-perception has not adopted the v0.3/v0.4 contract; its capability.yaml has no contract block and an explicit waiver is recorded.",
-  "Only jcheng-interfaces uses a reusable workflow (contract-check); security and release are implemented but not adopted, and three workflows remain skeletons."
+  "jcheng-perception has not adopted the v0.3/v0.5 contract; its capability.yaml has no contract block and an explicit waiver is recorded.",
+  "Only jcheng-interfaces uses a reusable workflow (contract-check); security and release are implemented but not adopted, and three workflows remain skeletons.",
+  "Contract v0.5.0 is tagged and five consumers pin it; mobile, simulation and devices remain on v0.3.0 and the ArmPi runtime on v0.2.0. The v0.4.0 change has no tag.",
+  "The skill-intent path is mock/local: the system intake/runtime is mock/simulation, the domain-42 state and camera relays are local Jazzy tests, and the learning node camera keys are placeholders.",
+  "A real 3.0 s JOINT_STEP was aborted by the Studio's then-2 s timeout; the lease released mid-motion and the arm left the envelope. Physical recovery/repositioning is required before any further CAN move.",
+  "The fixed-cell calibration is partially verified: the cell frame misses its proposed 5 mm hold-out gate at 8.83 mm leave-one-out max, the wrist hand-eye absolute translation is not cross-validated, and the TCP is not the URDF gripper.",
+  "Research has 14 draft reports and 9 experiment records; none is independently reviewed and none supports a product or hardware claim.",
+  "Learning, simulation, studio, applications, benchmark and research are offline/mock/scaffold repositories; none has a hardware or motion acceptance.",
+  "Perception has one dual-view run, a wrist depth reader that can wedge and a partially verified cell calibration; repeatability and multi-pose accuracy are not verified."
  ]
 }

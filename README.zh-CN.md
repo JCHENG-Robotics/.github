@@ -8,24 +8,32 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## 生态进展（2026-11-30）
+## 生态进展（2026-12-01）
 
 - **Baseline 1 已完成（COMPLETE）**，范围是离线集成基线。记录 #40 已合并；
   这不是 v1.0 发布、部署授权或硬件验收。
-- **契约：** `jcheng-interfaces` **v0.4.0** 于 2026-11-30 发布（`intent_source`
-  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。各消费仓仍固定
-  **v0.3.0**（`sha256:8bc92d18…`），重固定待完成；ArmPi 部署仍使用已签名的
-  **v0.2.0** pin（`sha256:afca22…`）。
-- **平台：** ArmPi Ultra 为 `Frozen`。PiPER X 处于 P2 只读，并有早期 P3 证据：
-  离线轨迹/网关/DDS 栈、首次系统层受监督轨迹与首次 Studio 回放，均发生于
-  2026-11-29，且均为**部分验证**。AR5 仍受身份门禁约束，AR5L/AR5R profile
-  已登记，但没有后端、标定或实机会话。
+- **契约：** `jcheng-interfaces` **v0.6.0** 于 2026-12-01 打标签（新增
+  `robot-profile.v2` 的 `ethernet_arm` kind；manifest `sha256:60e9afd2…`；
+  标签 `v0.6.0` → `29fc545`）。`jcheng-system`、`jcheng-studio`、
+  `jcheng-applications` 与 `jcheng-teleop` 已固定；`jcheng-learning` 仍为
+  v0.5.0（`SkillIntent`；`sha256:d2185f40…`）；mobile、devices、scenarios 与
+  simulation 仍为 v0.3.0（`sha256:8bc92d18…`）；perception 保留已记录的豁免。
+  ArmPi 部署仍使用已签名的 **v0.2.0** pin（`sha256:afca22…`）。
+- **平台：** ArmPi Ultra 为 `Frozen`。PiPER X 处于 P2 只读并已有 P3 受监督证据：
+  一次单次抓取/放置通过（抓取、搬运、坐入、释放），随后一次托盘重试**未坐入**；
+  10/10 次搬运悬停完成（总线 FK ε p95 0.690 mm；含相机 η 重复性的合计 p95
+  0.72 mm）；一次干净的 3.0 s `JOINT_STEP`、一次运动中租约丢失保持与一次深度
+  目标 dry run 已记录。停止时延、坐入验证与重复性尚未测量。AR5 已在两台控制器上
+  完成只读 xCore 关节状态探测并登记双臂 profile，但仍受身份门禁约束。
 - **新仓库：** `jcheng-devices` v0.1.0（10 个设备 profile / 7 个能力 profile，
   PiPER X 与 AR5 官方数据拉取，仅离线）与 `jcheng-scenarios` v0.1.0（3 个已准入
-  场景、8 个 schema，仅离线）。
-- **近期版本：** `jcheng-studio` v0.10.0、`jcheng-system` 0.3.0-dev0、
-  `jcheng-applications` v0.1.0、`jcheng-research` v0.1.0。
-- **调研：** 已有 13 份带日期草案报告和 9 份实验记录；均未经独立评审，也不支持
+  场景、8 个 schema，仅离线；2026-12-01 的托盘抓放任务记录关联
+  `reagent_transfer`，但不是场景结果）。
+- **近期版本：** `jcheng-studio` v0.10.0（一次受监督 M4 硬件验收 step）、
+  `jcheng-system` 0.3.0-dev0、`jcheng-learning` v0.2.0（M3 mock 闭环）、
+  `jcheng-applications` v0.1.0、`jcheng-teleop` v0.3.0、`jcheng-research`
+  v0.1.0。
+- **调研：** 已有 14 份带日期草案报告和 9 份实验记录；均未经独立评审，也不支持
   任何产品或硬件结论。
 - **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
 
@@ -57,20 +65,22 @@
 
 - **ArmPi Ultra：`Frozen`。** 只读演示、部署文件、镜像摘要与回滚路径保留；
   运动权威撤销待操作员执行。不要重启厂商容器。
-- **后继为固定单元 PiPER X。** P2 只读进行中（两路 CAN；leader 只读）。P3
-  已有早期证据：离线轨迹/网关/DDS 栈、首次系统层受监督轨迹（joint2 0 →
-  +0.02 → 0 rad，2.0 s，`bus_verified`）与首次 Studio 回放，均发生于
-  2026-11-29。follower 仅在该受监督会话中被下发指令；尚无抓放、夹爪、
-  停止时延或 domain-41 验收。
+- **后继为固定单元 PiPER X。** P2 只读进行中（两路 CAN；leader 只读）。P3 已有
+  截至 2026-12-01 的受监督证据：一次单次抓取/放置通过（抓取、搬运、坐入与释放，
+  均有总线复核），随后一次托盘重试未坐入；10/10 次悬停重复、干净的 3.0 s
+  `JOINT_STEP`、租约丢失保持与深度目标 dry run 已记录。这些是单次或重复性记录，
+  不是生产验收；停止时延、坐入验证与可重复抓放仍未测量。
 - **AR5 需通过六项身份门禁**（厂商/型号、控制器拓扑、SDK 与许可、
   EtherCAT/实时性、URDF/关节符号/限位、夹爪接口）。AR5/AR5L/AR5R profile
-  已带官方 URDF 限位，`data_status: partial`；没有后端、标定或实机会话。
+  已带官方 URDF 限位，`data_status: partial`；只读 xCore 关节状态探测已在两台
+  控制器上运行，双臂 profile 仅为描述；没有实时切片、标定或运动会话。
 - **移动化 P7 推迟。** `jcheng-mobile` 保持休眠。
 - **M6 S14 与生态 G8 复验随平台退役**，不是推迟；S13/S17 仍是有效的
   ArmPi 证据。
-- **契约：** `jcheng-interfaces` v0.4.0 于 2026-11-30 发布（`intent_source`
-  能力类别；manifest `sha256:476e5560…`；无 IDL/消息变更）。v0.3.0
-  （`sha256:8bc92d18…`）仍是消费仓 pin，重固定待完成；已签名的 v0.2.0
+- **契约：** `jcheng-interfaces` v0.6.0 于 2026-12-01 打标签（`ethernet_arm`
+  profile kind；manifest `sha256:60e9afd2…`）。system、studio、applications 与
+  teleop 固定 v0.6.0；learning 固定 v0.5.0；mobile、devices、scenarios 与
+  simulation 仍为 v0.3.0；perception 保留豁免。已签名的 v0.2.0
   （`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有 10 个设备 profile /
   7 个能力 profile；场景目录有 3 个已准入场景。
 
@@ -123,7 +133,8 @@
 | [ROADMAP.md](ROADMAP.md) | 生态里程碑 M0–M8、Baseline 1 与当前状态 |
 | [CHANGELOG.md](CHANGELOG.md) | 生态级变更记录 |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | 生态级验收状态与证据 |
-| [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | 更早的机器可读验收（历史） |
 | [docs/documentation-standard.md](docs/documentation-standard.md) | 文档标准与状态词汇 |

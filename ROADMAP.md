@@ -2,13 +2,16 @@
 
 > Status: **Baseline 1 COMPLETE (2026-11-28; record #40 merged)**. This is an
 > offline integration baseline, not a v1.0 release or a deployment authorization.
-> Contract **v0.4.0** was released 2026-11-30 (`intent_source` capability class);
-> consumers still pin v0.3.0 pending re-pin, and the ArmPi runtime remains on the
-> signed v0.2.0 deployment pin.
+> Contract **v0.6.0** was tagged 2026-12-01 (additive `robot-profile.v2`
+> `ethernet_arm` kind); `jcheng-system`, `jcheng-studio`, `jcheng-applications`
+> and `jcheng-teleop` pin it, `jcheng-learning` pins v0.5.0, the older capability
+> repositories stay on v0.3.0, perception keeps its waiver, and the ArmPi runtime
+> remains on the signed v0.2.0 deployment pin.
 > **Platform pivot (2026-11-28):** ArmPi Ultra is `Frozen`; the active platform
 > plan is **P0–P7**; M6 S14 and the ecosystem G8 re-run are retired with the
-> platform, not deferred; mobile is P7, deferred. PiPER X has P2 read-only plus
-> early partial P3 evidence; AR5 remains behind its identity gate.
+> platform, not deferred; mobile is P7, deferred. PiPER X has P2 read-only and
+> P3 evidence through a supervised single-trial pick/place; AR5 has a read-only
+> xCore probe and a dual-arm profile but remains behind its identity gate.
 > Deployment remains **NOT READY**. No v1.0 release claim; no release/tag.
 > English canonical. Repository-local roadmaps live in each repository.
 
@@ -29,8 +32,10 @@ See [`docs/platform-transition.md`](docs/platform-transition.md).
 | **Device registration** | **10 profiles** / 7 capabilities; official PiPER X and AR5 data with `data_status: partial` | `jcheng-devices/registry/`; devices #7/#8/#9; offline only |
 | Organization and three founding repositories | Complete (M1) | 111/111 API checks; `jcheng-ecosystem-bootstrap/M1-VERIFICATION.json` |
 | Contracts `jcheng-interfaces` v0.2.0 | Complete (R5, 2026-11-27) — signed ArmPi deployment pin | Contract hash `sha256:afca22a4…35b1c`; signed tag `v0.2.0` verified |
-| Contracts `jcheng-interfaces` v0.3.0 | Complete release (P1, 2026-11-28) — consumer pin | Multi-chain contract (`sha256:8bc92d18…`): robot-profile v2, `chain_id`, gripper units; 8 consumers declare `>=0.3,<0.4` |
-| Contracts `jcheng-interfaces` v0.4.0 | **Released 2026-11-30** — re-pin pending | `intent_source` capability class; manifest `sha256:476e5560…`; no IDL/message change; consumers must re-pin |
+| Contracts `jcheng-interfaces` v0.3.0 | Complete release (P1, 2026-11-28) — older consumer pin | Multi-chain contract (`sha256:8bc92d18…`): robot-profile v2, `chain_id`, gripper units; mobile, devices, scenarios and simulation remain on it |
+| Contracts `jcheng-interfaces` v0.4.0 | Superseded before tagging (2026-11-30) | `intent_source` capability class on `main`; no tag; folded into v0.5.0 |
+| Contracts `jcheng-interfaces` v0.5.0 | **Released 2026-11-30** — learning pin | Additive `SkillIntent` message; manifest `sha256:d2185f40…`; tagged at `ffc2272`; `jcheng-learning` remains on it |
+| Contracts `jcheng-interfaces` v0.6.0 | **Released/tagged 2026-12-01** — four consumer pins | Additive `robot-profile.v2` `ethernet_arm` kind (ROKAE xCore AR5); manifest `sha256:60e9afd2…`; tag `v0.6.0` → `29fc545`; system, studio, applications and teleop pin `>=0.6,<0.7` |
 | Mock system runtime `jcheng-system` | Complete (M3) | 15 scenarios pass, 2 skipped, 0 required failures |
 | Read-only robot integration | Complete (M4) | 30 min, 1799/1799 `measured`, `writes=0` |
 | Mock ROS transport (lease, safety, ExecuteMotion, stop latch) | Complete (M5.1) | 5 ROS tests; CI `m5-mock` |
@@ -38,19 +43,19 @@ See [`docs/platform-transition.md`](docs/platform-transition.md).
 | Replay and plan-only verification | Stopped by platform freeze (M6); S13/S17 verified | S13 21/21; S17 plan-only and real MoveIt pass; S14 base and full G8 retired with ArmPi, not deferred |
 | ArmPi Ultra runtime image | Complete (2026-11-25) | `armpi-ultra:flatten-20261125`, 7.1 GB, `linux/arm64`; 20 nodes / 60 topics preserved; `jcheng-system/deploy/armpi-ultra/` |
 | Frozen experimental baseline | Frozen | `jcheng-manipulation` `v1.0.0` at `b3411e4`; full G8 acceptance |
-| PiPER X platform | P2 read-only in progress; P3 early partial evidence (2026-11-29) | Two CAN channels, `writes=0` read-only; offline trajectory/gateway/DDS stack; first system supervised trajectory (`bus_verified`); first Studio replay; stop path fix pending hardware |
+| PiPER X platform | P2 read-only plus P3 supervised evidence (through 2026-12-01) | Two CAN channels, `writes=0` read-only; offline trajectory/gateway/DDS stack; one supervised single-trial pick/place passed (grasp/transport/seat/release) and a later tray retry failed at the seat; 10/10 hover repeats (ε p95 0.690 mm; ε+η p95 0.72 mm); a clean 3.0 s `JOINT_STEP` and a mid-motion lease-loss hold passed; depth-target dry run; stop-latency and repeatability unmeasured; the deployed gateway needs the current fix |
 | Mobile capability | Experimental, dormant | `jcheng-mobile` v0.1.0; static `/scan`, `/odom` and `/map` pass; motion, mount pose and navigation unverified; P7 deferred |
-| Perception capability | Experimental | `jcheng-perception` v0.1.0; ADR 0004 aligned depth, split edge, one dual-view run and offline ore-scene S0/S1; repeatability, real-ore accuracy, multi-pose and motion unverified |
-| Operations | Deployed on ArmPi; legacy | `jcheng-ops` v0.1.0; guards installed and verified; the watchdog has never fired in a real wedge; ArmPi probes are legacy |
-| Benchmark harness | Experimental, inconclusive | `jcheng-benchmark` v0.1.0; offline read-only harness and synthetic self-test; no suite result |
-| Operator console | Experimental | `jcheng-studio` v0.10.0; device-first workspaces for ArmPi/PiPER X/AR5, PiPER capture and replay relay; first supervised replay partially verified; no hardware acceptance |
-| Application orchestration | Experimental | `jcheng-applications` v0.1.0; v0.3.0 contract, offline ArmPi × ore_sorting reference, eight-case mock task and acceptance gates; no hardware |
-| Learning | Experimental | `jcheng-learning` v0.2.0; M1 offline dataset infrastructure and capture boundary; no runtime node, policy or hardware |
-| Teleoperation | Experimental | `jcheng-teleop` v0.3.0; M0 design and M1 ROS-free core complete; system mock intake and test-only ArmPi/Gate-2 simulation bridge pass L3; no hardware |
+| Perception capability | Experimental | `jcheng-perception` v0.1.0; ADR 0004 aligned depth, split edge, one dual-view run, offline ore-scene S0/S1, cell/top/wrist calibration (partially verified), the 2026-12-01 top Gemini 335L depth target (board/box checks, 2 Hz live node) and seedless whole-table tray search; the translucent reagent tray is not measurable in depth; repeatability, real-ore accuracy, multi-pose and motion unverified |
+| Operations | Deployed on ArmPi; legacy | `jcheng-ops` v0.1.0; guards installed and verified; since 2026-12-01 the pose gateway is a frozen no-restart unit (live disable still required); the watchdog has never fired in a real wedge; ArmPi probes are legacy |
+| Benchmark harness | Experimental, inconclusive | `jcheng-benchmark` v0.1.0; offline read-only harness and synthetic self-test; the `m2-action-error-v2` first-step suite is pre-registered but unrun; no suite result |
+| Operator console | Experimental | `jcheng-studio` v0.10.0 on v0.6.0; device-first workspaces for ArmPi/PiPER X/AR5, PiPER capture and replay relay; the 2026-12-01 M4 supervised hardware acceptance passed one Studio `JOINT_STEP` with a bus-verified `COMPLETED`; no general hardware acceptance |
+| Application orchestration | Experimental | `jcheng-applications` v0.1.0 on v0.6.0; offline ArmPi × ore_sorting reference, eight-case mock task and acceptance gates; no hardware |
+| Learning | Experimental | `jcheng-learning` v0.2.0 on v0.5.0; M1 offline dataset infrastructure, formal M2 run (benchmark inconclusive), `piper_x` profile, and the M3 ROS-free core/`SkillIntent`/Jazzy node with one mock closed loop; no consumer, cell deployment or hardware |
+| Teleoperation | Experimental | `jcheng-teleop` v0.3.0 on v0.6.0; M0 design and M1 ROS-free core complete; system mock intake and test-only ArmPi/Gate-2 simulation bridge pass L3; no hardware |
 | Device library | Experimental | `jcheng-devices` v0.1.0; offline registry (10 device profiles / 7 capabilities), validator and CI; no adapter, runtime or hardware |
 | Simulation | Experimental | `jcheng-simulation` v0.1.0; offline multi-robot plant on domain 43; mock verified, Gazebo partial; no hardware |
-| Research workspace | Experimental | `jcheng-research` v0.1.0; public; 13 draft reports and 9 experiment records, review pending; no product/hardware claim |
-| Scenario catalog | Experimental | `jcheng-scenarios` v0.1.0; 3 admitted scenarios (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`), eight local schemas, offline validation; no consumer, evaluation or hardware |
+| Research workspace | Experimental | `jcheng-research` v0.1.0; public; 14 draft reports and 9 experiment records, review pending; no product/hardware claim |
+| Scenario catalog | Experimental | `jcheng-scenarios` v0.1.0; 3 admitted scenarios (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`), eight local schemas, offline validation, and a 2026-12-01 cross-repository tray pick/place task record linked to `reagent_transfer` (not a scenario result); no consumer, evaluation or hardware |
 | License | Pending for most repositories | Frozen baseline and `jcheng-mobile` carry MIT (mobile retained pending review); `jcheng-interfaces`, `jcheng-system`, `jcheng-perception`, `jcheng-ops`, `jcheng-learning`, `jcheng-teleop`, `jcheng-devices`, `jcheng-simulation`, `jcheng-scenarios`, `jcheng-research`, `jcheng-benchmark`, `jcheng-studio`, `jcheng-applications` and `.github` have no `LICENSE` |
 
 ## Milestones
@@ -79,8 +84,9 @@ human-led, with the approved platform pivot as the platform track:
    `dev/TASK_ore_target_localization_20261128.md`.
 2. **Keep the Baseline 1 record and current versions aligned.** Baseline 1 is
    complete at its recorded 2026-11-28 snapshot; post-baseline versions
-   (interfaces v0.4.0, studio v0.10.0, applications v0.1.0 data) are tracked as
-   progress, not retroactively folded into the baseline.
+   (interfaces v0.6.0, studio v0.10.0, applications v0.1.0 data, system
+   PiPER evidence, learning M2/M3) are tracked as progress, not retroactively
+   folded into the baseline.
 3. **Deployment is separate and NOT READY.** The ArmPi M6 items are retired;
    the fixed-cell deployment (base bridge, lease sharing, watchdog and bench
    evidence) remains blocked and requires explicit authorization.
@@ -92,11 +98,11 @@ human-led, with the approved platform pivot as the platform track:
 
 | Phase | Scope | State |
 |---|---|---|
-| P0 | ArmPi freeze and motion-authority revocation | In progress |
-| P1 | Contracts: v0.3.0 migration, then v0.4.0 re-pin | In progress — v0.3.0 adopted by 8 consumers; v0.4.0 released 2026-11-30, re-pin pending |
+| P0 | ArmPi freeze and motion-authority revocation | In progress — the ops pose-gateway no-restart guard is in place; live disable pending |
+| P1 | Contracts: v0.3.0 migration, then v0.5.0/v0.6.0 re-pin | In progress — system, studio, applications and teleop pin v0.6.0; learning pins v0.5.0; mobile, devices, scenarios and simulation remain v0.3.0; perception waived |
 | P2 | PiPER X read-only | In progress — two CAN channels, `writes=0`; leader read-only |
-| P3 | PiPER X production: teach → replay → supervised execution | In progress, early partial — offline stack plus first supervised trajectory/replay (2026-11-29); no pick-place, gripper or stop-latency acceptance |
-| P4 | AR5 identity gate | Planned (parallel with P1–P3); AR5L/AR5R profiles partial |
+| P3 | PiPER X production: teach → replay → supervised execution | In progress — one supervised single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats, a clean 3.0 s `JOINT_STEP`, lease-loss hold and depth-target dry run recorded; stop-latency, seating verification and repeatability unmeasured |
+| P4 | AR5 identity gate | In progress (parallel with P1–P3); read-only xCore joint-state probe on both AR5 controllers and a dual-arm profile; identity facts and realtime slice remain |
 | P5 | AR5 read-only and dual-arm | Gated |
 | P6 | Fixed-cell close | Planned |
 | P7 | Mobile manipulation | Deferred |
@@ -118,11 +124,11 @@ No dates are promised. The full exit criteria are in
 
 - `jcheng-interfaces` v0.2.0 is the signed ArmPi deployment pin; contract hash
   `sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c`.
-- `jcheng-interfaces` v0.3.0 (`sha256:8bc92d18…`) is the current consumer pin:
-  system, mobile, learning, simulation, teleop, studio, applications and devices
-  declare `>=0.3,<0.4`.
-- `jcheng-interfaces` v0.4.0 was released 2026-11-30 (manifest
-  `sha256:476e5560…`, `intent_source` class); no consumer has re-pinned yet.
+- `jcheng-interfaces` v0.6.0 (`sha256:60e9afd2…`, tag `v0.6.0` → `29fc545`) is
+  the current consumer pin: system, studio, applications and teleop declare
+  `>=0.6,<0.7`. `jcheng-learning` remains on v0.5.0 (`sha256:d2185f40…`), and
+  mobile, devices, scenarios and simulation remain on v0.3.0
+  (`sha256:8bc92d18…`). Perception keeps its runtime waiver.
 - `jcheng-system` `>=0.1,<0.4` for capability repositories; system API range
   declared per `capability.yaml`.
 - Every real-robot session requires separate, explicit operator authorization.

@@ -2,7 +2,9 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization.
+> and not a deployment authorization. The current snapshot is **2026-12-01**;
+> post-Baseline-1 contract and PiPER progress is recorded below but is not
+> retroactively folded into the Baseline 1 result.
 > Operator: JerichoCheng. Independent QA: PASS WITH FINDINGS, P2 fixed. Reviewer
 > for the final record: pending.
 > Scope: the whole ecosystem (governance, contracts, system runtime, frozen

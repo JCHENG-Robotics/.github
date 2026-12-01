@@ -1,25 +1,25 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-11-30.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-01.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
 >
-> **Progress note (2026-11-30).** `jcheng-interfaces` v0.5.0 is the tagged
-> release (`SkillIntent`; manifest `sha256:d2185f40…`); the v0.4.0
-> `intent_source` change was superseded before tagging. Five consumers pin
-> v0.5.0 (system, studio, learning, teleop, applications), while mobile,
-> simulation and devices remain on v0.3.0 (`sha256:8bc92d18…`) and the ArmPi
-> runtime remains on the signed v0.2.0 pin (`sha256:afca22…`); the contract
-> release note in §5 is retained as the 2026-11-28 decision snapshot. PiPER X P3
-> now has partial evidence: the first system-layer supervised trajectory and the
-> first Studio replay (2026-11-29), an auto-lease smoke, and mock/local
-> skill-intent and `JOINT_STEP` support (2026-11-30). A real 3.0 s `JOINT_STEP`
-> was aborted by the Studio's then-2 s timeout and the arm left the envelope;
-> physical recovery/repositioning is required. AR5/AR5L/AR5R profiles carry
-> official URDF data with `data_status: partial`, but the six-fact identity gate
-> remains open and there is no backend or calibration. No pick-place, gripper,
-> stop-latency or domain-41 acceptance exists.
+> **Progress note (2026-12-01).** `jcheng-interfaces` v0.5.0 was tagged on
+> 2026-11-30 (`SkillIntent`; `sha256:d2185f40…`) and v0.6.0 on 2026-12-01
+> (`ethernet_arm`; `sha256:60e9afd2…`). System, studio, applications and teleop
+> pin v0.6.0; learning remains on v0.5.0; mobile, devices, scenarios and
+> simulation remain on v0.3.0; perception keeps its waiver. The ArmPi runtime
+> remains on the signed v0.2.0 pin (`sha256:afca22…`); the contract release note
+> in §5 is retained as the 2026-11-28 decision snapshot. PiPER X P3 now has
+> supervised evidence through 2026-12-01: one single-trial pick/place passed
+> (grasp, transport, seat, release) and a later tray retry failed at the seat;
+> 10/10 hover repeats, one clean 3.0 s `JOINT_STEP`, a mid-motion lease-loss hold
+> and a depth-target dry run are recorded. Stop latency, seating verification
+> and repeatability are not measured. AR5/AR5L/AR5R profiles carry official
+> URDF data with `data_status: partial`; a read-only xCore joint-state probe ran
+> on both controllers, but the six-fact identity gate remains open and there is
+> no realtime slice, calibration or motion.
 
 ## 1. Decision summary
 
@@ -46,8 +46,8 @@ continue to evolve. `jcheng-manipulation` stays `Frozen` at `v1.0.0`.
 | `jcheng-system/deploy/armpi-ultra/` | Frozen banner | Files and image lock retained |
 | `jcheng-ops` ArmPi probes | `legacy` | No new installs |
 | `jcheng-mobile` | `Experimental`, dormant | No chassis work in P0–P6; P7 is deferred |
-| PiPER X | **P2 read-only in progress** | Two CAN channels; leader read-only; follower not commanded |
-| AR5 | **Planned / identity gate** | No backend, URDF or calibration work before P4 |
+| PiPER X | **P2 read-only + supervised P3 evidence** | Two CAN channels; leader read-only; one single-trial pick/place pass, a failed tray retry, 10/10 hovers and a clean `JOINT_STEP` recorded |
+| AR5 | **Read-only xCore probe / identity gate** | No realtime slice, URDF qualification, calibration or motion before P4/P5 |
 
 ## 3. What the ArmPi freeze retains
 
@@ -167,9 +167,9 @@ the `rokae.ar5*` registry entries or claim dual-arm capability.
 | Phase | Scope | State | Exit evidence |
 |---|---|---|---|
 | **P0** | ArmPi freeze; motion-authority revocation | **In progress** | Freeze record; read-only demo; publisher set recorded |
-| **P1** | Contracts v0.3.0: robot-profile v2, `chain_id`, gripper ranges | **In progress** — v0.3.0 released 2026-11-28; consumer migration in progress | v1/v2 load; all gates green; mock runs a v2 profile |
+| **P1** | Contracts: v0.3.0, then v0.5.0/v0.6.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30) and v0.6.0 (2026-12-01) tagged; system/studio/applications/teleop on v0.6.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
 | **P2** | PiPER X read-only: two CAN channels, zero writes | **In progress** | 30 min read-only; `writes=0`; SDK agreement |
-| **P3** | PiPER X production: teach → replay → supervised execution | **Planned** | One pick-place; per-frame CAN confirmation; stop ≤100 ms |
+| **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold and a depth-target dry run; stop latency, seating verification and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
 | **P4** | AR5 identity gate: six facts | **Planned** (parallel with P1–P3) | Every fact sourced or explicitly unknown |
 | **P5** | AR5 read-only and dual-arm | **Gated** | Dual-arm read-only; plan-only; single-arm L5 |
 | **P6** | Fixed-cell close: lock, evidence, release notes | **Planned** | Per-platform evidence and a new lock |

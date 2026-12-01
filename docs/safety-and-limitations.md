@@ -115,14 +115,14 @@ The following are **not claimed**:
 - **Studio / applications.** Studio v0.10.0 has device-first workspaces and a
   partially verified PiPER replay; applications has an offline reference and an
   eight-case mock task. Neither has a hardware acceptance.
-- **PiPER X / AR5.** PiPER P2 is read-only; P3 has one supervised trajectory,
-  one Studio replay and one auto-lease smoke (partial), plus mock/local
-  skill-intent/`JOINT_STEP`, with no pick-place, gripper, stop-latency or
-  domain-41 acceptance. A real 3.0 s step was aborted by a Studio timeout and
-  the arm left the envelope; recovery/repositioning is required. AR5 has
-  registry profiles only; its identity gate and dual-arm claim remain open.
-- **Contract migration.** v0.5.0 is tagged; five consumers pin it, three remain
-  on v0.3.0, and the ArmPi runtime stays on v0.2.0. The v0.4.0 change has no tag.
+- **PiPER X / AR5.** PiPER P2 is read-only; P3 has one single-trial pick/place
+  pass and one failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`
+  and one lease-loss hold, with no stop-latency, seating-verification or
+  repeatable pick/place result. AR5 has registry profiles, a read-only xCore
+  probe and a dual-arm profile; its identity gate and motion claim remain open.
+- **Contract migration.** v0.6.0 is tagged; system, studio, applications and
+  teleop pin it, learning remains on v0.5.0, mobile/devices/scenarios/simulation
+  on v0.3.0, and the ArmPi runtime on v0.2.0.
 
 ### 5.3 Deployment gaps
 

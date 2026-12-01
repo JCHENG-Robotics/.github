@@ -12,6 +12,40 @@ versioned.
 
 ### Added
 
+- 2026-12-01 ecosystem sync: `jcheng-interfaces` **v0.5.0** (`SkillIntent`,
+  tag `ffc2272`, manifest `sha256:d2185f40…`) and **v0.6.0** (`ethernet_arm`
+  profile kind, tag `29fc545`, manifest `sha256:60e9afd2…`) were released;
+  system, studio, applications and teleop re-pinned to v0.6.0, learning remains
+  on v0.5.0, and mobile/devices/scenarios/simulation remain on v0.3.0.
+- PiPER X supervised evidence (2026-12-01, single-trial records): one
+  pick/place sequence passed (grasp, transport, seat, release) and a later tray
+  retry failed at the seat; 10/10 transport hovers completed (bus-FK ε p95
+  0.690 mm; ε + camera η-repeat p95 0.72 mm); one clean 3.0 s `JOINT_STEP`
+  completed; a deliberate mid-motion lease release held at the measured pose;
+  a depth-target dry run planned all seven segments without motion. Stop
+  latency, seating verification and repeatability are not measured.
+- ROKAE xCore AR5 read-only evidence (2026-12-01): a joint-state probe ran on
+  both AR5 controllers with no power or motion, and the `ethernet_arm` dual-arm
+  profile/URDF was registered as a description only.
+- `jcheng-system` R3 timed-segment streaming executor (2026-12-01): offline
+  ROS-free core, quintic segments, limit envelope, streaming session and
+  arbiter slot; the production runtime path is unchanged.
+- `jcheng-studio` M4 supervised hardware acceptance (2026-12-01): one
+  owner-authorized Studio `JOINT_STEP` reached a bus-verified `COMPLETED` with
+  the system stop latch armed but untriggered.
+- `jcheng-learning` M3 mock closed loop (2026-11-30/12-01): the Jazzy intent
+  node, `SkillIntent` mapping and formal-checkpoint mock loop are recorded;
+  no consumer, cell deployment or hardware.
+- `jcheng-perception` top Gemini 335L depth target (2026-12-01): board and box
+  checks, a 2 Hz `/perception/cell_target` node and a seedless whole-table tray
+  search; the translucent reagent tray is not measurable in depth.
+- `jcheng-ops` frozen pose-gateway guard (2026-12-01): the health timer never
+  restarts `armpi-gateway-pose`; the live disable still needs the operator.
+- `jcheng-scenarios` cross-repository tray pick/place task record (2026-12-01):
+  it links `reagent_transfer` to the PiPER work but is not a scenario result or
+  consumer integration.
+- `acceptance/ecosystem-2026-12-01.json`: the machine-readable status report
+  for the 2026-12-01 snapshot (reviewer pending; result `inconclusive`).
 - Baseline 1 formal completion: `.github` #40 merged, so the ratified record is
   on `main` and `BASELINE 1 COMPLETE: YES` applies to the offline integration
   scope. No release or tag was created; deployment remains NOT READY.
@@ -50,9 +84,7 @@ versioned.
     assessment (draft #25); 14 reports and 9 experiments, none reviewed.
 - `jcheng-interfaces` **v0.4.0** (2026-11-30): additive `capability-manifest`
   release adding the `intent_source` class; manifest `sha256:476e5560…`; no IDL
-  or message change. Eight consumers still pin v0.3.0 (`8bc92d18…`) and must
-  re-pin; the signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment
-  contract.
+  or message change. **Superseded before tagging** by v0.5.0; it has no tag.
 - PiPER X early P3 evidence (2026-11-29): the first system-layer supervised
   trajectory (`joint2` 0 → +0.02 → 0 rad over 2.0 s, `COMPLETED`,
   `bus_verified`, follower tx changed, leader unchanged) and the first Studio

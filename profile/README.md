@@ -50,7 +50,7 @@ Two rules have not changed:
 | **Contracts** | `jcheng-interfaces v0.8.0` tagged 2026-12-02 (safety generations and classified stop kinds), after v0.7.0 (`SERVO` + `ethernet_arm` backend); **system, studio, applications and teleop pin v0.8.0**; learning pins v0.5.0, mobile/devices/scenarios/simulation v0.3.0; **v0.2.0 remains the signed ArmPi deployment pin** | Baseline 1 was recorded against v0.2.0; perception carries a waiver; the generation fields are not yet exercised on hardware. [Contracts](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
 | **Runtime** | `jcheng-system 0.3.0-dev0` — ArmPi M4/M5.2/S13/S17 verified; PiPER P2 read-only and supervised P3 evidence; 2026-12-02 adds generation leases, CAN health, observation masks, refill and an opt-in ROKAE RT backend; R3 streaming is offline-only | One single-trial pick/place, 10/10 hovers, five `SERVO` sessions and one fused run; no production deployment. [System](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **Capabilities** | Perception, mobile, learning, teleop, devices, scenarios, simulation, studio, applications — **Experimental** | Strongest evidence per repository is in the [capability matrix](#core-capabilities). |
-| **Deployment** | **Not ready** — no cross-process lease source, no base hardware bridge, no certificate-based DDS authority | This is not a production system. |
+| **Deployment** | **Not ready** — PiPER P3 is single-run (no stop-latency, seating or repeatability), the base bridge and certificate-based DDS authority are absent, and the target cell has no bench/hardware acceptance | This is not a production system. |
 | **Safety** | **No certification.** No e-stop, brake, independent encoder, torque sensing or self-collision model | A software stop is a hold/zero command, not a safety-rated stop. |
 
 **Status vocabulary:** `Frozen` · `Hardware verified` · `Offline verified` · `Experimental` · `Planned` · `Dormant` · `Conditional` · `Not ready`. Definitions and evidence classes are in [docs/evidence.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md#2-status-vocabulary).
@@ -129,7 +129,7 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 | Contracts | `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi deployment pin | **Verified contract · migration** |
 | Perception | `jcheng-perception` | 0.1.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | **Experimental · partial** |
 | Mobile base | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | **Experimental · dormant** |
-| Learning | `jcheng-learning` | 0.2.0 | M1 dataset contract and LeRobot round-trip; M3 mock loop; K27 import and refill envelope | **Experimental · offline** |
+| Learning | `jcheng-learning` | 0.2.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock closed loop; K27 import and refill envelope | **Experimental · offline** |
 | Teleoperation | `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | **Experimental · offline** |
 | Device library | `jcheng-devices` | 0.1.0 | 10 profiles / 7 capabilities; protocol-aware v2; validator and CI | **Experimental · offline** |
 | Scenario catalog | `jcheng-scenarios` | 0.1.0 | 3 scenarios; 8 schemas; offline only; 12-01 task record | **Experimental · offline** |
@@ -148,7 +148,7 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a></sub></p>
 
-The path is offline-first: a hand-guided PiPER leader records demonstrations, the teleop capture core seals provenance, `jcheng-learning` validates an immutable dataset and round-trips LeRobot v3, and a policy may only **propose** intent. Training, policy artifacts and the hardware loop are not implemented. No own-robot dataset has been captured, and no policy has run on hardware.
+The path is offline-first: a hand-guided PiPER leader records demonstrations, the teleop capture core seals provenance, `jcheng-learning` validates an immutable dataset and round-trips LeRobot v3, and a policy may only **propose** intent. The own-real PiPER dataset is 51 episodes / 25,541 frames; the formal M2 run produced a hashed SmolVLA checkpoint (`008000`), a seed-0 rerun with bit-identical weights and a held-out teacher-forced evaluation (`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad). The benchmark gate is **inconclusive** (no thresholds), so there is no policy-quality claim; the M3 intent node is mock/local only, and no policy has run on hardware.
 
 ## Hardware & Demonstrations
 
@@ -160,9 +160,10 @@ The path is offline-first: a hand-guided PiPER leader records demonstrations, th
 | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/armpi-debug-studio.jpg" alt="ArmPi Debug Studio read-only dashboard, G1 scope" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="Offline ore-scene S1 overlay on a public Mendeley 40–70 mm image" width="100%"> |
 |---|---|
 | **ArmPi Debug Studio (2026-11-18).** The frozen baseline console in read-only G1 scope; hardware motion is disabled and the page says so. | **Ore-scene S1 overlay (offline).** A qualitative overlay on the public Mendeley `40–70 mm` subset (CC BY 4.0). It is a domain-gap baseline, not real-ore accuracy. |
-| **PiPER X fixed cell — no photo yet.** P2 has two CAN channels up, the leader/follower split recorded, and a read-only decoder. The follower has supervised 2026-12-01/02 evidence: one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one fused servo run; it is not part of an accepted production path. | **What is not shown here.** There is no PiPER motion video, no AR5 hardware and no production cell. The absence is deliberate. |
+| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/jcheng-system/main/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png" alt="PiPER X gripper above a printed tray during a supervised tray-seat attempt" width="100%"> | **What is not shown here.** There is no PiPER motion video, no AR5 photograph and no production cell. The absence is deliberate. |
+| **PiPER X — tray seat attempt (2026-12-01).** One supervised single-trial pick/place passed; this tray retry did not seat. Evidence, not an accepted production path. | **PiPER X is still not a production cell.** The follower has supervised evidence only; stop latency, seating verification and repeatability are unmeasured. |
 
-**Asset entry points:** [baseline evidence index](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio screenshots](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [perception hardware evidence](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [legacy 8-week Panda simulation](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif) (archived; not ArmPi hardware).
+**Asset entry points:** [baseline evidence index](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio screenshots](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [perception hardware evidence](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [PiPER cell evidence](https://github.com/JCHENG-Robotics/jcheng-system/tree/main/deploy/piper-cell/evidence) · [legacy 8-week Panda simulation](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif) (archived; not ArmPi hardware).
 
 <sub>Ore overlay source: Mendeley Data, “benchmark for rock blasting”, `40_70mm` subset, CC BY 4.0. The overlay is generated offline by `jcheng-perception`; it is not a metric input.</sub>
 
@@ -186,6 +187,20 @@ The path is offline-first: a hand-guided PiPER leader records demonstrations, th
 **Critical reading.** The 6 mm error-budget bound is **not** satisfied by the RSS aggregation. The reported placement mean is inside 6 mm, but that is a different statistic. The fast path was validated in one direction. None of these results constitutes a safety certification. The evidence comes from one platform, one site and a small number of supervised sessions.
 
 **Separate gate.** Ecosystem Baseline 1 — the offline integration of the new repositories — is **COMPLETE** (record #40 merged; independent QA PASS WITH FINDINGS, P2 fixed). This is an offline integration result, not a v1.0 release or a hardware/deployment acceptance: `BASELINE 1 COMPLETE: YES`, `DEPLOYMENT READY: NO`. Its evidence is in [docs/baseline1/](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md).
+
+### PiPER X supervised evidence (2026-12-01/02)
+
+| Item | Result | Reading |
+|---|---|---|
+| Pick/place | One single-trial pass; one tray retry **failed at the seat** | One trial each; no repeatability |
+| Transport hover | **10/10**; bus-FK ε p95 0.690 mm; ε+η p95 0.72 mm | Repeatability of a hover, not a grasp |
+| `JOINT_STEP` | One clean 3.0 s step; bus-verified | Single run |
+| Lease loss | Held at the measured pose | One run |
+| `SERVO` | Five sessions; 11/11 or 6/6 setpoints at 10 Hz; final error <0.0005 rad | Single-run sessions |
+| Fused servo | One run; 100/100 at 5 Hz; settled 0.84 mm / 0.16° | One run; producer below 5 Hz |
+| Not measured | Stop latency, seating verification, repeatable pick/place | No production claim |
+
+These are **PiPER X** results. They do not transfer to ArmPi or AR5 and are not a production acceptance.
 
 ## Research & Development Roadmap
 

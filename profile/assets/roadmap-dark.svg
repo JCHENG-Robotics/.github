@@ -64,10 +64,11 @@
 <rect x="398" y="286" width="150" height="132" rx="9" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
 <rect x="398" y="286" width="3" height="132" rx="1.5" fill="#D29922" opacity="1.0"/>
 <text x="410" y="306" font-size="8.5" fill="#D29922" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P1</text>
-<text x="410" y="326" font-size="12.5" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Contracts v0.3.0</text>
-<text x="410" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">v0.3.0 released;</text>
-<text x="410" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">consumers migrate from</text>
-<text x="410" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">the v0.2.0 pin.</text>
+<text x="410" y="326" font-size="12.5" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Contracts v0.8.0</text>
+<text x="410" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">v0.3.0 → v0.8.0</text>
+<text x="410" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">tagged;</text>
+<text x="410" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">system/studio/apps/teleop</text>
+<text x="410" y="376.76" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">pin v0.8.0.</text>
 <rect x="410" y="394" width="69" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
 <text x="418" y="405.308" font-size="7.8" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">IN PROGRESS</text>
 <circle cx="574" cy="270" r="4.5" fill="#D29922" stroke="#0B0F14" stroke-width="2"/>
@@ -76,31 +77,30 @@
 <text x="578" y="306" font-size="8.5" fill="#D29922" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P2</text>
 <text x="578" y="326" font-size="12.5" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">PiPER read-only</text>
 <text x="578" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Two CAN channels;</text>
-<text x="578" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">leader/follower split;</text>
-<text x="578" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">zero writes.</text>
+<text x="578" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">leader only; zero</text>
+<text x="578" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">writes.</text>
 <rect x="578" y="394" width="69" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
 <text x="586" y="405.308" font-size="7.8" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">IN PROGRESS</text>
-<circle cx="742" cy="270" r="4.5" fill="#6C7A89" stroke="#0B0F14" stroke-width="2"/>
+<circle cx="742" cy="270" r="4.5" fill="#D29922" stroke="#0B0F14" stroke-width="2"/>
 <rect x="734" y="286" width="150" height="132" rx="9" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
-<rect x="734" y="286" width="3" height="132" rx="1.5" fill="#6C7A89" opacity="1.0"/>
-<text x="746" y="306" font-size="8.5" fill="#6C7A89" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P3</text>
+<rect x="734" y="286" width="3" height="132" rx="1.5" fill="#D29922" opacity="1.0"/>
+<text x="746" y="306" font-size="8.5" fill="#D29922" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P3</text>
 <text x="746" y="326" font-size="12.5" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">PiPER production</text>
-<text x="746" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Teach → replay →</text>
-<text x="746" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">supervised</text>
-<text x="746" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">JOINT_TRAJECTORY.</text>
-<rect x="746" y="394" width="49" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
-<text x="754" y="405.308" font-size="7.8" fill="#6C7A89" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">PLANNED</text>
-<circle cx="910" cy="270" r="4.5" fill="#6C7A89" stroke="#0B0F14" stroke-width="2"/>
+<text x="746" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">One pick/place pass;</text>
+<text x="746" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">tray retry failed;</text>
+<text x="746" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">10/10 hovers; SERVO.</text>
+<rect x="746" y="394" width="69" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
+<text x="754" y="405.308" font-size="7.8" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">IN PROGRESS</text>
+<circle cx="910" cy="270" r="4.5" fill="#D29922" stroke="#0B0F14" stroke-width="2"/>
 <rect x="902" y="286" width="150" height="132" rx="9" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
-<rect x="902" y="286" width="3" height="132" rx="1.5" fill="#6C7A89" opacity="1.0"/>
-<text x="914" y="306" font-size="8.5" fill="#6C7A89" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P4</text>
+<rect x="902" y="286" width="3" height="132" rx="1.5" fill="#D29922" opacity="1.0"/>
+<text x="914" y="306" font-size="8.5" fill="#D29922" font-weight="700" text-anchor="start" class="mono" letter-spacing="1" opacity="1.0">P4</text>
 <text x="914" y="326" font-size="12.5" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">AR5 identity gate</text>
-<text x="914" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Six facts: vendor,</text>
-<text x="914" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">controller, SDK,</text>
-<text x="914" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">EtherCAT, URDF,</text>
-<text x="914" y="376.76" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">gripper.</text>
-<rect x="914" y="394" width="49" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
-<text x="922" y="405.308" font-size="7.8" fill="#6C7A89" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">PLANNED</text>
+<text x="914" y="344.0" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">xCore read-only probe;</text>
+<text x="914" y="354.92" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">six facts; no RT or</text>
+<text x="914" y="365.84000000000003" font-size="8.4" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">motion.</text>
+<rect x="914" y="394" width="69" height="17" rx="8.5" fill="#0B0F14" opacity="1.0"/>
+<text x="922" y="405.308" font-size="7.8" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">IN PROGRESS</text>
 <text x="1042" y="306" font-size="8" fill="#6C7A89" font-weight="400" text-anchor="end" class="mono" opacity="1.0">∥ P1–P3</text>
 <circle cx="1078" cy="270" r="4.5" fill="#F85149" stroke="#0B0F14" stroke-width="2"/>
 <rect x="1070" y="286" width="150" height="132" rx="9" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
@@ -226,8 +226,8 @@
 <text x="1426" y="639.308" font-size="7.8" fill="#F85149" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">BLOCKED</text>
 <rect x="64" y="680" width="1472" height="96" rx="10" fill="#13233D" stroke="#5B9BFF" stroke-width="1.2" opacity="1.0"/>
 <text x="84" y="706" font-size="10" fill="#5B9BFF" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">CURRENT GATE  /  BASELINE 1</text>
-<text x="84" y="732" font-size="12" fill="#F2F5F8" font-weight="650" text-anchor="start" class="mono" opacity="1.0">Offline integration: CONDITIONAL   ·   BASELINE 1 COMPLETE: NO   ·   DEPLOYMENT READY: NO</text>
-<text x="84" y="752" font-size="9.5" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Technical checks pass on the candidate tree; required PRs are unmerged. P1–P3 are the next evidence-producing phases.</text>
+<text x="84" y="732" font-size="12" fill="#F2F5F8" font-weight="650" text-anchor="start" class="mono" opacity="1.0">Offline integration: COMPLETE   ·   BASELINE 1 COMPLETE: YES   ·   DEPLOYMENT READY: NO</text>
+<text x="84" y="752" font-size="9.5" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Baseline 1 COMPLETE (record #40). P1–P4 are in progress; P3 has single-run supervised evidence; deployment is NOT READY.</text>
 <text x="64" y="804" font-size="9" fill="#6C7A89" font-weight="400" text-anchor="start" class="mono" opacity="1.0">P4 may run in parallel with P1–P3 (document-only). P5 stays gated until every AR5 identity fact has a source.</text>
 <text x="64" y="824" font-size="9" fill="#6C7A89" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Mobile manipulation (P7) is deferred: jcheng-mobile stays Experimental and dormant. No dates are promised.</text>
 <line x1="48" y1="858" x2="1552" y2="858" stroke="#263341" stroke-width="1" opacity="1.0"/>

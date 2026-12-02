@@ -1,6 +1,6 @@
 # Evidence and status
 
-> Status: **v1.0** as of 2026-11-28. English canonical.  
+> Status: **v1.1** as of 2026-12-02. English canonical.
 > This document defines how claims in the organization profile are read. It does
 > not replace a repository-level `ACCEPTANCE.md`, a signed tag or an evidence
 > bundle. Where this summary and an evidence bundle disagree, the bundle wins.
@@ -190,14 +190,17 @@ fixed**. `DEPLOYMENT READY: NO` is unchanged.
 ### 6.3 Explicitly recorded limits
 
 - ArmPi reach, payload, gripper aperture and camera resolution are unverified.
-- AR5 is vendor-public and locally unverified; the AR5/AR5L/AR5R profiles carry
-  official URDF data with `data_status: partial`, but there is no SDK,
-  calibration, backend or unit.
-- PiPER X P2 is read-only; P3 has only one supervised trajectory and one Studio
-  replay (partial). No pick-place, gripper, stop-latency or domain-41 acceptance
-  exists, and the hold-at-measured stop fix awaits hardware validation.
-- Real perception, IK, grasp success, AMR and LeRobot integration are out of scope
-  and unimplemented.
+- AR5 has a read-only xCore joint-state probe and an opt-in RT backend with one
+  1 s hold; the AR5/AR5L/AR5R profiles carry official URDF data with
+  `data_status: partial`. There is no calibration, motion acceptance or unit.
+- PiPER X has P2 read-only and supervised P3 evidence: one single-trial
+  pick/place pass, a failed tray retry at the seat, 10/10 hover repeats, one
+  clean `JOINT_STEP`, a lease-loss hold, five `SERVO` sessions and one fused
+  servo run. Stop latency, seating verification and a repeatable pick/place are
+  **not** measured; there is no production acceptance.
+- Real perception, IK, grasp success and AMR integration are out of scope for
+  Baseline 1; LeRobot import/export exists in `jcheng-learning` M1 but is not
+  part of Baseline 1.
 - Gazebo runtime is unavailable; simulation is offline asset validation.
 - Deployment blockers are unchanged.
 
@@ -216,6 +219,21 @@ simulation remain on it. v0.4.0 was superseded before tagging. v0.5.0
 and learning pins v0.5.0. Perception keeps its waiver. Baseline 1's
 contract-related rows are historical and are not a later-version acceptance.
 
+### 6.4 PiPER X supervised evidence (2026-12-01/02)
+
+| Item | Result | Level / reading |
+|---|---|---|
+| Pick/place | One single-trial pass; one tray retry failed at the seat | L5, single run each; no repeatability |
+| Transport hover | 10/10; bus-FK ε p95 0.690 mm; ε+η p95 0.72 mm | L5; hover repeatability, not a grasp |
+| `JOINT_STEP` | One clean 3.0 s step; bus-verified | L5, single run |
+| Lease loss | Held at the measured pose | L5, single run |
+| `SERVO` | Five sessions; 11/11 or 6/6 setpoints at 10 Hz; final error <0.0005 rad | L5, single-run sessions |
+| Fused servo | One run; 100/100 at 5 Hz; settled 0.84 mm / 0.16° | L5, one run; producer below 5 Hz |
+| Not measured | Stop latency, seating verification, repeatable pick/place | Do not claim production |
+
+These are **PiPER X** results. They do not transfer to ArmPi or AR5. The ArmPi
+frozen-baseline results in §4 are separate and unchanged.
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
@@ -225,7 +243,7 @@ contract-related rows are historical and are not a later-version acceptance.
 | `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi pin | Verified contract; migration |
 | `jcheng-perception` | 0.1.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | Experimental; partial |
 | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | Experimental; dormant |
-| `jcheng-learning` | 0.2.0 | M1 dataset contract and LeRobot round-trip; M3 mock loop; K27 import and refill envelope | Experimental; offline |
+| `jcheng-learning` | 0.2.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock loop; K27 import/refill | Experimental; offline |
 | `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | Experimental; offline |
 | `jcheng-devices` | 0.1.0 | 10 profiles / 7 capabilities; protocol-aware v2; validator | Experimental; offline |
 | `jcheng-scenarios` | 0.1.0 | 3 scenarios; 8 schemas; offline validation; 12-01 task record | Experimental; offline |

@@ -103,15 +103,15 @@
 <rect x="1098" y="290" width="414" height="80" rx="7" fill="#0B0F14" stroke="#263341" stroke-width="1" opacity="1.0"/>
 <text x="1112" y="314" font-size="14" fill="#F2F5F8" font-weight="650" text-anchor="start" opacity="1.0">PiPER X</text>
 <text x="1112" y="332" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">6-DoF · CAN · fixed cell</text>
-<rect x="1112" y="340" width="79" height="18" rx="9.0" fill="#111820" opacity="1.0"/>
-<text x="1120" y="352.06" font-size="8.5" fill="#5B9BFF" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">P2 READ-ONLY</text>
-<text x="1498" y="318" font-size="8.5" fill="#6C7A89" font-weight="400" text-anchor="end" opacity="1.0">Leader read-only; follower not commanded</text>
+<rect x="1112" y="340" width="110" height="18" rx="9.0" fill="#111820" opacity="1.0"/>
+<text x="1120" y="352.06" font-size="8.5" fill="#5B9BFF" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">P2 + P3 SUPERVISED</text>
+<text x="1498" y="318" font-size="8.5" fill="#6C7A89" font-weight="400" text-anchor="end" opacity="1.0">Leader read-only; one pick/place pass; no production</text>
 <rect x="1098" y="382" width="414" height="80" rx="7" fill="#0B0F14" stroke="#263341" stroke-width="1" opacity="1.0"/>
 <text x="1112" y="406" font-size="14" fill="#F2F5F8" font-weight="650" text-anchor="start" opacity="1.0">AR5</text>
-<text x="1112" y="424" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">7-DoF · EtherCAT · dual-arm</text>
-<rect x="1112" y="432" width="52" height="18" rx="9.0" fill="#111820" opacity="1.0"/>
-<text x="1120" y="444.06" font-size="8.5" fill="#6C7A89" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">PLANNED</text>
-<text x="1498" y="410" font-size="8.5" fill="#6C7A89" font-weight="400" text-anchor="end" opacity="1.0">Identity gate: six facts required</text>
+<text x="1112" y="424" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">7-DoF · xCore Ethernet · dual-arm</text>
+<rect x="1112" y="432" width="105" height="18" rx="9.0" fill="#111820" opacity="1.0"/>
+<text x="1120" y="444.06" font-size="8.5" fill="#6C7A89" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">READ-ONLY / GATED</text>
+<text x="1498" y="410" font-size="8.5" fill="#6C7A89" font-weight="400" text-anchor="end" opacity="1.0">xCore probe; six facts required</text>
 <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9AA8B6"/></marker>
 <path d="M 450 235 L 570 235" fill="none" stroke="#9AA8B6" stroke-width="1.5" stroke-dasharray="5 4" opacity="1.0" marker-end="url(#arr-m)"/>
 <text x="460" y="226" font-size="9" fill="#6C7A89" font-weight="400" text-anchor="start" class="mono" opacity="1.0">pin / proposal</text>

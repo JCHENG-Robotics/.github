@@ -50,7 +50,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **契约** | `jcheng-interfaces v0.8.0` 于 2026-12-02 打标签（安全代际与分类停止 kind），此前 v0.7.0（`SERVO` + `ethernet_arm` backend）；**system、studio、applications 与 teleop 固定 v0.8.0**；learning 固定 v0.5.0，mobile/devices/scenarios/simulation 固定 v0.3.0；**v0.2.0 仍是已签名的 ArmPi 部署 pin** | 基线 1 使用 v0.2.0 记录；感知仓有已记录豁免；代际字段尚未在硬件上演练。[契约仓](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
 | **运行时** | `jcheng-system 0.3.0-dev0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；2026-12-02 增加代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、五次 `SERVO` 会话与一次融合运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **能力** | 感知、移动、学习、遥操作、设备、场景、仿真、操作台、任务编排 —— **实验性** | 每个仓库的最强证据见[能力矩阵](#核心能力)。 |
-| **部署** | **未就绪** —— 无跨进程租约源、无底盘硬件桥、DDS 权威未基于证书 | 这不是生产系统。 |
+| **部署** | **未就绪** —— PiPER P3 为单次运行（无停止时延、坐入或重复性），底盘桥与基于证书的 DDS 权威缺失，目标单元没有台架/硬件验收 | 这不是生产系统。 |
 | **安全** | **未认证。** 无急停、抱闸、独立编码器、力矩感知或自碰撞模型 | 软件停止是保持 / 零指令，不是安全等级停止。 |
 
 **状态词表：** `Frozen` · `Hardware verified` · `Offline verified` · `Experimental` · `Planned` · `Dormant` · `Conditional` · `Not ready`。定义与证据等级见 [docs/evidence.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md#2-status-vocabulary)。
@@ -129,7 +129,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 契约 | `jcheng-interfaces` | 0.8.0 | v0.8.0 已打标签（安全代际/停止 kind），此前 v0.7.0（`SERVO`）；system/studio/applications/teleop 固定；v0.2.0 签名 ArmPi 部署 pin | **契约已验证 · 迁移中** |
 | 感知 | `jcheng-perception` | 0.1.0 | 单次双视图；深度目标；位姿跟踪与 10 Hz 影子运行；离线托盘基准（P1 未达成） | **实验性 · 部分** |
 | 移动底盘 | `jcheng-mobile` | 0.1.0 | 静态 `/scan`、`/odom`、`/map` | **实验性 · 休眠** |
-| 学习 | `jcheng-learning` | 0.2.0 | M1 数据集契约与 LeRobot 往返；M3 Mock 闭环；K27 导入与补料包络 | **实验性 · 离线** |
+| 学习 | `jcheng-learning` | 0.2.0 | M1 数据集契约；正式 M2 SmolVLA checkpoint + seed-0 复跑 + 留出评估（benchmark 不确定）；M3 Mock 闭环；K27 导入与补料包络 | **实验性 · 离线** |
 | 遥操作 | `jcheng-teleop` | 0.3.0 | M1 ROS-free 核心；Mock / 仿真 L3；异常退出停止/释放；D17 PICO 适配器 | **实验性 · 离线** |
 | 设备库 | `jcheng-devices` | 0.1.0 | 10 个设备 / 7 个能力；协议感知 v2；校验器与 CI | **实验性 · 离线** |
 | 场景库 | `jcheng-scenarios` | 0.1.0 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
@@ -148,7 +148,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a></sub></p>
 
-路径默认离线：手扶 PiPER leader 录制示教，遥操作采集核心封存 provenance，`jcheng-learning` 校验不可变数据集并完成 LeRobot v3 往返，策略只能**提议**意图。训练、策略产物与硬件闭环尚未实现。尚未采集自有机器人数据集，也没有任何策略在硬件上运行。
+路径默认离线：手扶 PiPER leader 录制示教，遥操作采集核心封存 provenance，`jcheng-learning` 校验不可变数据集并完成 LeRobot v3 往返，策略只能**提议**意图。自有 PiPER 数据集为 51 episodes / 25,541 frames；正式 M2 运行产出了带哈希的 SmolVLA checkpoint（`008000`）、seed-0 位级一致复跑，以及留出 teacher-forced 评估（`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad）。benchmark 门禁为**不确定**（无阈值），因此不作策略质量结论；M3 意图节点仅 mock/local，且没有任何策略在硬件上运行。
 
 ## 硬件与演示
 
@@ -160,9 +160,10 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/armpi-debug-studio.jpg" alt="ArmPi Debug Studio 只读仪表盘，G1 范围" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="公开 Mendeley 40–70 mm 图像上的离线矿石场景 S1 叠加" width="100%"> |
 |---|---|
 | **ArmPi Debug Studio（2026-11-18）。** 冻结基线的操作台，处于只读 G1 范围；硬件运动被禁用，页面明确标注。 | **矿石场景 S1 叠加（离线）。** 在公开 Mendeley `40–70 mm` 子集（CC BY 4.0）上的定性叠加；这是域差基线，不是真实矿石精度。 |
-| **PiPER X 固定单元 —— 尚无照片。** P2 已接通两路 CAN，记录 leader/follower 分工，并有只读解码器；follower 已有 2026-12-01/02 受监督证据：一次单次抓放通过、一次托盘重试未坐入、10/10 次悬停重复、一次干净 `JOINT_STEP`、五次 `SERVO` 会话与一次融合运行，不属于已验收的生产路径。 | **这里没有展示的内容。** 没有 PiPER 运动视频、没有 AR5 硬件、没有生产单元。这种缺失是刻意的。 |
+| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/jcheng-system/main/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png" alt="PiPER X 夹爪在受监督托盘坐入尝试中位于打印托盘上方" width="100%"> | **这里没有展示的内容。** 没有 PiPER 运动视频、没有 AR5 照片、没有生产单元。这种缺失是刻意的。 |
+| **PiPER X —— 托盘坐入尝试（2026-12-01）。** 一次受监督单次抓放通过；这次托盘重试未坐入。这是证据，不是已验收的生产路径。 | **PiPER X 仍不是生产单元。** follower 只有受监督证据；停止时延、坐入验证与重复性均未测量。 |
 
-**资产入口：** [基线证据索引](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio 截图](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [感知硬件证据](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [早期 8 周 Panda 仿真](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif)（归档；不是 ArmPi 硬件）。
+**资产入口：** [基线证据索引](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio 截图](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [感知硬件证据](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [PiPER 单元证据](https://github.com/JCHENG-Robotics/jcheng-system/tree/main/deploy/piper-cell/evidence) · [早期 8 周 Panda 仿真](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif)（归档；不是 ArmPi 硬件）。
 
 <sub>矿石叠加来源：Mendeley Data，“benchmark for rock blasting”，`40_70mm` 子集，CC BY 4.0。叠加由 `jcheng-perception` 离线生成，不作为指标输入。</sub>
 
@@ -186,6 +187,20 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 **批判性解读。** RSS 聚合**没有**满足 6 mm 误差预算门限。报告的放置均值在 6 mm 内，但那是不同的统计量。快速路径只在一个方向上完成验证。以上结果都不构成安全认证。证据来自一台平台、一个场地和少量受监督会话。
 
 **独立门禁。** 生态基线 1 —— 新仓库的离线集成 —— 已 **COMPLETE**（记录 #40 已合并；独立 QA PASS WITH FINDINGS，P2 已修复）。这是离线集成结果，不是 v1.0 发布、硬件验收或部署授权：`BASELINE 1 COMPLETE: YES`、`DEPLOYMENT READY: NO`。其证据在 [docs/baseline1/](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md)。
+
+### PiPER X 受监督证据（2026-12-01/02）
+
+| 项目 | 结果 | 解读 |
+|---|---|---|
+| 抓放 | 一次单次通过；一次托盘重试**未坐入** | 各一次，无重复性 |
+| 运输悬停 | **10/10**；bus-FK ε p95 0.690 mm；ε+η p95 0.72 mm | 是悬停重复性，不是抓取 |
+| `JOINT_STEP` | 一次干净的 3.0 s 步进；总线确认 | 单次运行 |
+| 租约丢失 | 保持在实测位姿 | 单次运行 |
+| `SERVO` | 五次会话；10 Hz 下 11/11 或 6/6 个 setpoint；末端误差 <0.0005 rad | 单次会话 |
+| 融合伺服 | 一次运行；5 Hz 下 100/100；稳定 0.84 mm / 0.16° | 单次运行；生产端低于 5 Hz |
+| 未测量 | 停止时延、坐入验证、可重复抓放 | 不作生产结论 |
+
+这些是 **PiPER X** 结果，不迁移到 ArmPi 或 AR5，也不构成生产验收。
 
 ## 研发路线图
 

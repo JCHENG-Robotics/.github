@@ -133,7 +133,7 @@ not the Baseline 1 record:
   production acceptance; stop latency, seating verification and a repeatable
   pick/place remain unmeasured.
 - **AR5 is gated** on six identity facts (vendor/model, controller topology, SDK
-  and license, EtherCAT/real-time, URDF/joint signs/limits, gripper interface).
+  and license, xCore Ethernet/real-time, URDF/joint signs/limits, gripper interface).
   The AR5/AR5L/AR5R profiles carry official URDF limits with
   `data_status: partial`, a read-only xCore joint-state probe ran on both
   controllers, and the dual-arm profile is a description only; no realtime

@@ -41,14 +41,14 @@
 <circle cx="340" cy="154" r="4" fill="#F85149"/>
 <text x="350" y="158" font-size="10" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">not implemented</text>
 <rect x="64" y="200" width="200" height="156" rx="10" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
-<text x="78" y="222" font-size="9" fill="#D29922" font-weight="700" text-anchor="start" class="mono" opacity="1.0">01</text>
+<text x="78" y="222" font-size="9" fill="#3FB950" font-weight="700" text-anchor="start" class="mono" opacity="1.0">01</text>
 <text x="78" y="246" font-size="14" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Teach capture</text>
 <text x="78" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">PiPER leader,</text>
 <text x="78" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">hand-guided. Leader is</text>
-<text x="78" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">read-only; capture runs</text>
-<text x="78" y="303.26" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">operator-side.</text>
-<rect x="78" y="328" width="79" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
-<text x="86" y="340.06" font-size="8.5" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">PLANNED · P3</text>
+<text x="78" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">read-only; own-real</text>
+<text x="78" y="303.26" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">capture recorded.</text>
+<rect x="78" y="328" width="84" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
+<text x="86" y="340.06" font-size="8.5" fill="#3FB950" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">CAPTURED · P3</text>
 <marker id="arr-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B9BFF"/></marker>
 <line x1="267" y1="278.0" x2="285" y2="278.0" stroke="#5B9BFF" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>
 <rect x="288" y="200" width="200" height="156" rx="10" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
@@ -65,38 +65,38 @@
 <text x="526" y="222" font-size="9" fill="#5B9BFF" font-weight="700" text-anchor="start" class="mono" opacity="1.0">03</text>
 <text x="526" y="246" font-size="14" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Dataset contract</text>
 <text x="526" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Immutable dataset,</text>
-<text x="526" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">hashes,</text>
-<text x="526" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">commanded/measured</text>
-<text x="526" y="303.26" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">split, DQ-* validation.</text>
+<text x="526" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">hashes; own-real 51 eps</text>
+<text x="526" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">/ 25,541 frames.</text>
 <rect x="526" y="328" width="79" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
 <text x="534" y="340.06" font-size="8.5" fill="#5B9BFF" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">OFFLINE · M1</text>
 <line x1="715" y1="278.0" x2="733" y2="278.0" stroke="#5B9BFF" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>
 <rect x="736" y="200" width="200" height="156" rx="10" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
 <text x="750" y="222" font-size="9" fill="#D29922" font-weight="700" text-anchor="start" class="mono" opacity="1.0">04</text>
 <text x="750" y="246" font-size="14" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Train / evaluate</text>
-<text x="750" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">M2 plan and frozen</text>
-<text x="750" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">evaluation protocol. No</text>
-<text x="750" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">formal run yet.</text>
-<rect x="750" y="328" width="79" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
-<text x="758" y="340.06" font-size="8.5" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">PLANNED · M2</text>
+<text x="750" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">SmolVLA 008000; seed-0;</text>
+<text x="750" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">held-out eval; benchmark</text>
+<text x="750" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">inconclusive.</text>
+<rect x="750" y="328" width="105" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
+<text x="758" y="340.06" font-size="8.5" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">M2 · INCONCLUSIVE</text>
 <line x1="939" y1="278.0" x2="957" y2="278.0" stroke="#5B9BFF" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>
 <rect x="960" y="200" width="200" height="156" rx="10" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
-<text x="974" y="222" font-size="9" fill="#F85149" font-weight="700" text-anchor="start" class="mono" opacity="1.0">05</text>
+<text x="974" y="222" font-size="9" fill="#D29922" font-weight="700" text-anchor="start" class="mono" opacity="1.0">05</text>
 <text x="974" y="246" font-size="14" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Policy artifact</text>
-<text x="974" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Versioned artifact and</text>
-<text x="974" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">policy card. No policy</text>
-<text x="974" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">exists in v0.2.0.</text>
-<rect x="974" y="328" width="95" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
-<text x="982" y="340.06" font-size="8.5" fill="#F85149" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">NOT IMPLEMENTED</text>
+<text x="974" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Hashed checkpoint; no</text>
+<text x="974" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">policy in tree; no</text>
+<text x="974" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">quality claim.</text>
+<rect x="974" y="328" width="126" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
+<text x="982" y="340.06" font-size="8.5" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">CHECKPOINT · NO CLAIM</text>
 <line x1="1163" y1="278.0" x2="1181" y2="278.0" stroke="#6C7A89" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>
 <rect x="1184" y="200" width="200" height="156" rx="10" fill="#13233D" stroke="#5B9BFF" stroke-width="1.6" opacity="1.0"/>
-<text x="1198" y="222" font-size="9" fill="#F85149" font-weight="700" text-anchor="start" class="mono" opacity="1.0">06</text>
+<text x="1198" y="222" font-size="9" fill="#D29922" font-weight="700" text-anchor="start" class="mono" opacity="1.0">06</text>
 <text x="1198" y="246" font-size="14" fill="#F2F5F8" font-weight="700" text-anchor="start" opacity="1.0">Intent proposal</text>
-<text x="1198" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">A policy may propose;</text>
-<text x="1198" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">the system lease, limits</text>
-<text x="1198" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">and stop latch decide.</text>
-<rect x="1198" y="328" width="95" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
-<text x="1206" y="340.06" font-size="8.5" fill="#F85149" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">NOT IMPLEMENTED</text>
+<text x="1198" y="266.0" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Bounded SkillIntent on</text>
+<text x="1198" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">domain 42; mock/local</text>
+<text x="1198" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">only; lease, limits and</text>
+<text x="1198" y="303.26" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">stop decide.</text>
+<rect x="1198" y="328" width="105" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
+<text x="1206" y="340.06" font-size="8.5" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">M3 · NOT DEPLOYED</text>
 <marker id="arr-m2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9AA8B6"/></marker>
 <path d="M 592 356 L 592 386 L 692 386 L 692 402" fill="none" stroke="#9AA8B6" stroke-width="1.4" stroke-dasharray="5 4" opacity="1.0" marker-end="url(#arr-m2)"/>
 <rect x="492" y="402" width="400" height="104" rx="9" fill="#111820" stroke="#263341" stroke-width="1" opacity="1.0"/>
@@ -116,8 +116,8 @@
 <text x="1200" y="530" font-size="9" fill="#5B9BFF" font-weight="400" text-anchor="start" class="mono" opacity="1.0">jcheng-system  ·  ExecuteMotion</text>
 <rect x="64" y="580" width="1472" height="90" rx="10" fill="#2D1517" stroke="#F85149" stroke-width="1.2" opacity="1.0"/>
 <text x="84" y="606" font-size="10" fill="#F85149" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">CURRENT REALITY</text>
-<text x="84" y="632" font-size="12" fill="#F2F5F8" font-weight="600" text-anchor="start" opacity="1.0">No own-robot dataset has been captured  ·  no policy has been trained  ·  no policy has run on hardware</text>
-<text x="84" y="652" font-size="9.5" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">M1 is dataset infrastructure, not a learning result. Public-dataset round-trips are verified; real-robot generalisation is unverified.</text>
+<text x="84" y="632" font-size="12" fill="#F2F5F8" font-weight="600" text-anchor="start" opacity="1.0">Own-real PiPER dataset 51 eps / 25,541 frames  ·  M2 SmolVLA checkpoint 008000  ·  benchmark inconclusive</text>
+<text x="84" y="652" font-size="9.5" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">No policy-quality claim; no policy has run on hardware. M3 intent is mock/local; real-robot generalisation is unverified.</text>
 <line x1="48" y1="718" x2="1552" y2="718" stroke="#263341" stroke-width="1" opacity="1.0"/>
 <text x="48" y="736" font-size="10" fill="#6C7A89" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Source: jcheng-learning v0.2.0 · docs/m1 · ACCEPTANCE; jcheng-teleop v0.3.0 capture core; ADR-0007 (leader read-only).</text>
 <text x="1552" y="736" font-size="10" fill="#6C7A89" font-weight="400" text-anchor="end" class="mono" opacity="1.0">JCHENG ROBOTICS  /  LEARNING</text>

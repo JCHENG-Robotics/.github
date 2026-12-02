@@ -1,9 +1,10 @@
 # Organization profile assets
 
-> Status: **v1.0** as of 2026-11-28.  
+> Status: **v1.1** as of 2026-12-02.
 > These assets support [`../README.md`](../README.md) and
-> [`../README.zh-CN.md`](../README.zh-CN.md). They are self-contained: no
-> scripts, no external fonts, no external images and no third-party service.
+> [`../README.zh-CN.md`](../README.zh-CN.md). The SVGs are self-contained: no
+> scripts, no external fonts and no third-party service. Photographs are either
+> committed with provenance or linked from an owner repository (see §3.1).
 
 ## 1. File map
 
@@ -20,6 +21,7 @@
 | `photos/armpi-first-grasp.jpg` | 900×1200 | Real ArmPi Ultra, first grasp |
 | `photos/armpi-debug-studio.jpg` | 1100×825 | Frozen baseline operator console |
 | `photos/ore-s1-public-overlay.jpg` | 1100×825 | Offline ore S1 overlay on public data |
+| *(external)* PiPER X tray image | 900×600 | Linked from `jcheng-system` evidence; not copied (see §3.1) |
 
 ## 2. Light / dark convention
 
@@ -53,8 +55,15 @@ The legacy 8-week Panda simulation (`jcheng-manipulation/docs/demo.gif`) is
 **not** stored here. It is linked from the Hardware section as archived work and
 is explicitly **not** ArmPi hardware.
 
-No PiPER X or AR5 photograph exists. Do not substitute a render, a vendor image
-or a different platform.
+### 3.1 Cross-repo evidence image (linked, not copied)
+
+| Image | Source | License | Use |
+|---|---|---|---|
+| PiPER X tray-seat attempt | `jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png` | `jcheng-system` has no `LICENSE`; the review is pending | Linked by raw URL from the Hardware section. It is the owner's supervised evidence, not a third-party asset. The caption states one pass, a failed tray retry and no production path. |
+
+A PiPER X evidence image is now linked from `jcheng-system` (§3.1). No AR5
+photograph exists. Do not substitute a render, a vendor image or a different
+platform.
 
 ## 4. SVG construction
 

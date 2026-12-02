@@ -110,19 +110,24 @@ The following are **not claimed**:
   has not been exercised because the vendor boot sequence moves the arm.
 - **Learning.** M1 dataset infrastructure only; no own-robot dataset, no policy,
   no hardware learning loop.
-- **Teleoperation.** M0/M1 and mock/simulation only; no hardware streaming.
+- **Teleoperation.** M0/M1 and mock/simulation only; no hardware streaming. The
+  2026-12-02 abnormal-exit stop/release fixes and PICO adapter are offline tests.
 - **Simulation.** Offline domain 43; Gazebo partial; no ore-sorting world asset.
-- **Studio / applications.** Studio v0.10.0 has device-first workspaces and a
-  partially verified PiPER replay; applications has an offline reference and an
-  eight-case mock task. Neither has a hardware acceptance.
+- **Studio / applications.** Studio v0.10.0 has device-first workspaces, a
+  partially verified PiPER replay and 2026-12-02 fail-closed device switching;
+  applications has an offline reference and an eight-case mock task. Neither
+  has a hardware acceptance.
 - **PiPER X / AR5.** PiPER P2 is read-only; P3 has one single-trial pick/place
-  pass and one failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`
-  and one lease-loss hold, with no stop-latency, seating-verification or
-  repeatable pick/place result. AR5 has registry profiles, a read-only xCore
-  probe and a dual-arm profile; its identity gate and motion claim remain open.
-- **Contract migration.** v0.6.0 is tagged; system, studio, applications and
+  pass and one failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`,
+  one lease-loss hold, five `SERVO` sessions and one two-view fused servo run,
+  with no stop-latency, seating-verification or repeatable pick/place result.
+  AR5 has registry profiles, a read-only xCore probe, an opt-in RT backend with
+  one 1 s hold and a dual-arm profile; its identity gate and motion claim
+  remain open.
+- **Contract migration.** v0.8.0 is tagged; system, studio, applications and
   teleop pin it, learning remains on v0.5.0, mobile/devices/scenarios/simulation
-  on v0.3.0, and the ArmPi runtime on v0.2.0.
+  on v0.3.0, and the ArmPi runtime on v0.2.0. The generation and stop-kind
+  fields are transported but not exercised on hardware.
 
 ### 5.3 Deployment gaps
 

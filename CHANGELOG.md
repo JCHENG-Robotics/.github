@@ -12,6 +12,58 @@ versioned.
 
 ### Added
 
+- 2026-12-02 ecosystem sync: `jcheng-interfaces` **v0.7.0**
+  (`MotionCommand.kind: SERVO` and the optional `ethernet_arm` backend
+  control-mode/impedance block; tag `63e21a0`, manifest `sha256:6919c437…`) and
+  **v0.8.0** (`ControlLease.generation`, `SafetyState.safety_generation`/
+  `stop_kind`, `LEASE_GENERATION_STALE`; tag `a88d261`, manifest
+  `sha256:bbaf1edc…`) were tagged. System, studio, applications and teleop
+  re-pinned to `>=0.8,<0.9`; learning remains on v0.5.0, mobile/devices/
+  scenarios/simulation on v0.3.0, and the ArmPi runtime on v0.2.0.
+- `jcheng-system` 2026-12-01/02 work (65 mainline commits): generation-bound
+  leases and classified stops; stop-lifecycle ordering and feedback-freshness
+  fixes; CAN health classification with gated, non-blocking TX; observation
+  masks; R8 refill identity and loopback; D19 execution identity; an
+  opt-in D41 ROKAE RT backend (one supervised 1 s hold, RT start off by
+  default); bounded idempotency admission; simulator-bridge annotation and
+  terminal-state fixes. Offline suite 506 tests.
+- PiPER X supervised `SERVO` evidence (2026-12-02): five sessions at 10 Hz
+  (11/11 or 6/6 setpoints, final per-joint error <0.0005 rad) and one two-view
+  fused Cartesian servo run (100/100 setpoints at a median 0.1998 s tick,
+  settled 0.84 mm / 0.16 deg, weights top 0.30 / wrist 0.70). One run; a second
+  probe hit `STEP_LIMIT` at 2.0 deg/tick. No repeatability, grasp or e-stop
+  claim.
+- `jcheng-perception` 2026-12-02 work (28 mainline commits): constant-velocity
+  pose tracker, ~2x faster known-rectangle edge fit, 10 Hz moving-target
+  camera-shadow run (100 ms prediction error 0.015 mm median versus ~7 mm
+  zero-order hold), offline tray-target benchmark (P1 ≤1 px median not met),
+  and the two-view servo-fusion evidence. Camera-only; no arm motion.
+- `jcheng-devices` protocol-aware `device-profile.v2` (2026-12-02): protocol/
+  controller/node-map, safety envelope, attachment and mount; the registry
+  dispatches by `schema_version`, so v1 profiles still load; 134 tests.
+- `jcheng-studio` (12 commits) and `jcheng-applications` (4 commits) adopt
+  v0.8.0 with no runtime change. Studio fails closed on unknown device state,
+  serializes device switching, and keeps a latched PiPER stop read-only rather
+  than degraded.
+- `jcheng-ops` Engineering Ops M1/M1.1/M1.2 (2026-12-02, 12 commits): a
+  host-side, read-only evidence plane with audit baselines, fingerprint v2,
+  technical-debt lifecycle, health/gate reports and 97 tests; Pilot 01
+  consolidation and post-pilot transition reports. Runtime ops unchanged.
+- `jcheng-teleop` abnormal-exit fixes (2026-12-02): stop and release on
+  abnormal exit and recorder faults, close cleanup gaps, and the D17 PICO
+  input adapter; v0.8.0 pin. No hardware.
+- `jcheng-learning` 2026-12-02 additions: legacy K27 dual-arm corpus import
+  (A17), observation-bound refill envelope, canonical event-stream adapter,
+  and a normalized acceptance status vocabulary; no consumer, cell deployment
+  or hardware.
+- `jcheng-research` time-quality/clock-domain draft report (2026-12-02): the
+  ecosystem has capture/receipt stamps but no propagated timestamp quality or
+  uncertainty; recommends a local clock registry in perception and no
+  PTP/sub-millisecond claim. 15 draft reports and 9 experiment records now
+  exist, none independently reviewed.
+- `acceptance/ecosystem-2026-12-02.json`: the machine-readable status report
+  for the 2026-12-02 snapshot (reviewer pending; result `inconclusive`).
+
 - 2026-12-01 ecosystem sync: `jcheng-interfaces` **v0.5.0** (`SkillIntent`,
   tag `ffc2272`, manifest `sha256:d2185f40…`) and **v0.6.0** (`ethernet_arm`
   profile kind, tag `29fc545`, manifest `sha256:60e9afd2…`) were released;

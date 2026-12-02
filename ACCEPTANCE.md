@@ -2,7 +2,7 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization. The current snapshot is **2026-12-01**;
+> and not a deployment authorization. The current snapshot is **2026-12-02**;
 > post-Baseline-1 contract and PiPER progress is recorded below but is not
 > retroactively folded into the Baseline 1 result.
 > Operator: JerichoCheng. Independent QA: PASS WITH FINDINGS, P2 fixed. Reviewer
@@ -10,17 +10,19 @@
 > Scope: the whole ecosystem (governance, contracts, system runtime, frozen
 > baseline, capability, L4, benchmark, research and operations repositories).
 > No motion commands were sent by this documentation change.
-> Since 2026-11-30 the contract moved to **v0.5.0** (`SkillIntent`, tag
-> `ffc2272`) and **v0.6.0** (`ethernet_arm`, tag `29fc545`, 2026-12-01).
-> System, studio, applications and teleop pin v0.6.0; learning remains on
-> v0.5.0; mobile, devices, scenarios and simulation remain on v0.3.0;
-> perception is waived. The v0.2.0 signed pin remains the ArmPi deployment
-> contract.
+> On 2026-12-02 the contract moved to **v0.7.0** (`SERVO` kind and optional
+> `ethernet_arm` backend, tag `63e21a0`) and **v0.8.0** (safety generations and
+> classified stop kinds, tag `a88d261`), after v0.6.0 (`ethernet_arm`, tag
+> `29fc545`, 2026-12-01). System, studio, applications and teleop pin v0.8.0;
+> learning remains on v0.5.0; mobile, devices, scenarios and simulation remain
+> on v0.3.0; perception is waived. The v0.2.0 signed pin remains the ArmPi
+> deployment contract.
 >
 > **Platform pivot (2026-11-28).** ArmPi Ultra is Frozen; PiPER X is in P2
-> read-only with supervised P3 evidence through 2026-12-01 (one single-trial
+> read-only with supervised P3 evidence through 2026-12-02 (one single-trial
 > pick/place pass, a failed tray retry, 10/10 hover repeats, a clean
-> `JOINT_STEP` and a lease-loss hold); AR5 has a read-only xCore probe and a
+> `JOINT_STEP`, a lease-loss hold, five `SERVO` sessions and one two-view fused
+> servo run); AR5 has a read-only xCore probe and a
 > dual-arm profile but remains behind its identity gate; mobile is P7,
 > deferred. M6 S14 and the ecosystem G8 re-run are retired with the platform.
 > This does not change the Baseline 1 result: offline integration COMPLETE,
@@ -50,14 +52,21 @@ verification JSON is in the local staging archive
 | M1 organization and repository initialization | `.github`, interfaces, system | L0 | pass (111/111 API checks) | `jcheng-ecosystem-bootstrap/M1-VERIFICATION.json` |
 | M2 contract definition and audit | `jcheng-interfaces` | L0–L1 | pass (15 tests; Humble CI, local Jazzy build) | `docs/ecosystem/09-m2-execution.md`; tag `v0.1.0` (historical) |
 | Contract v0.2.0 rollout | `jcheng-interfaces` + consumers | L1 | pass — signed tag verified; signed ArmPi deployment pin | `docs/ecosystem/15-v020-alignment.md` |
-| Contract v0.3.0 rollout | `jcheng-interfaces` + consumers | L1 | pass, earlier consumer pin — `>=0.3,<0.4` and `8bc92d18…` remain on mobile, devices, scenarios and simulation; the system/studio/applications/teleop moved to v0.6.0 and learning to v0.5.0; perception remains waived | `jcheng-system/configs/contract.yaml`; per-repo `capability.yaml` |
+| Contract v0.3.0 rollout | `jcheng-interfaces` + consumers | L1 | pass, earlier consumer pin — `>=0.3,<0.4` and `8bc92d18…` remain on mobile, devices, scenarios and simulation; the system/studio/applications/teleop moved to v0.8.0 and learning to v0.5.0; perception remains waived | `jcheng-system/configs/contract.yaml`; per-repo `capability.yaml` |
 | Contract v0.4.0 release | `jcheng-interfaces` | L0–L1 | superseded before tagging — `intent_source` class was folded into v0.5.0; no tag exists | interfaces #17 |
 | Contract v0.5.0 release | `jcheng-interfaces` | L0–L1 | pass — released 2026-11-30; `SkillIntent` message; tag `v0.5.0` → `ffc2272`; manifest `d2185f40…`; learning pins it | interfaces #26; `jcheng-learning/capability.yaml` |
-| Contract v0.6.0 release | `jcheng-interfaces` | L0–L1 | pass — tagged 2026-12-01; additive `robot-profile.v2` `ethernet_arm`; tag `v0.6.0` → `29fc545`; manifest `60e9afd2…`; system, studio, applications and teleop pin `>=0.6,<0.7` | interfaces #28; per-repo `capability.yaml` |
+| Contract v0.6.0 release | `jcheng-interfaces` | L0–L1 | pass — tagged 2026-12-01; additive `robot-profile.v2` `ethernet_arm`; tag `v0.6.0` → `29fc545`; manifest `60e9afd2…`; superseded by v0.7.0/v0.8.0 | interfaces #28; per-repo `capability.yaml` |
+| Contract v0.7.0 release | `jcheng-interfaces` | L0–L1 | pass — tagged 2026-12-02; additive `SERVO` motion kind and optional `ethernet_arm` backend control-mode/impedance; tag `v0.7.0` → `63e21a0`; manifest `6919c437…` | interfaces #30/#31; `jcheng-interfaces/CHANGELOG.md` |
+| Contract v0.8.0 release | `jcheng-interfaces` | L0–L1 | pass — tagged 2026-12-02; `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; tag `v0.8.0` → `a88d261`; manifest `bbaf1edc…`; system, studio, applications and teleop pin `>=0.8,<0.9` | interfaces #32; per-repo `capability.yaml` / `configs/contract.yaml` |
 | PiPER X read-only (P2) | `jcheng-system`, `jcheng-devices` | L3/L5 | partial pass — two CAN channels, leader read-only; the read-only decoder has no send path and the follower is not commanded in P2; 30 min `writes=0` target evidence recorded | `docs/platform-transition.md`; `jcheng-system/deploy/piper-cell/` |
-| PiPER X supervised evidence (P3) | `jcheng-system`, `jcheng-studio` | L5 | **partial pass (2026-12-01)** — one single-trial pick/place passed (grasp/transport/seat/release) and a tray retry failed at the seat; 10/10 hover repeats; a clean 3.0 s `JOINT_STEP`; a mid-motion lease-loss hold; a depth-target dry run; no stop-latency or repeatable pick/place | `jcheng-system/deploy/piper-cell/evidence/20261201_*`; `jcheng-studio/evidence/20261201_piper_m4/` |
-| ROKAE xCore AR5 read-only | `jcheng-system` | L5 | partial pass, read-only — NRT joint state read on both controllers; no power or motion; AR5 dual-arm profile is a description only | `ros2_ws/src/jcheng_rt_executor/docs/ROKAE-BACKEND.md`; `configs/robots/ar5/` |
+| PiPER X supervised evidence (P3) | `jcheng-system`, `jcheng-studio` | L5 | **partial pass (2026-12-02)** — one single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats; a clean 3.0 s `JOINT_STEP`; a mid-motion lease-loss hold; a depth-target dry run; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz); one two-view fused run (100/100 at 5 Hz, settled 0.84 mm / 0.16 deg); no stop-latency, seating or repeatable pick/place | `jcheng-system/deploy/piper-cell/evidence/20261201_*`, `20261202_servo_minimum/`, `20261202_servo_fused/`; `jcheng-studio/evidence/20261201_piper_m4/` |
+| ROKAE xCore AR5 read-only | `jcheng-system` | L5 | partial pass, read-only — NRT joint state on both controllers; 2026-12-02 adds an opt-in RT backend with one supervised 1 s impedance hold (RT start off by default); no trajectory integration; AR5 dual-arm profile is a description only | `ros2_ws/src/jcheng_rt_executor/docs/ROKAE-BACKEND.md`, `ROKAE-RT-BACKEND.md`; `configs/robots/ar5/` |
 | R3 streaming executor | `jcheng-system` | L1–L2 | offline/mock pass — ROS-free core, quintic/limits, streaming session and arbiter slot; production runtime unchanged | `ros2_ws/src/jcheng_rt_executor/`; `tests_ros/test_streaming_loopback.py` |
+| R6 CAN health and observation masks | `jcheng-system` | L1 | offline pass — bus-off/degraded/overflow/would-block classification, gated non-blocking TX and open-only recovery; observation masks separate observed, required and lease-authorized chains; no hardware | `docs/CAN-HEALTH.md`; `docs/OBSERVATION-MASK.md`; 11 + 10 tests |
+| R8 refill identity and loopback | `jcheng-system`, `jcheng-learning` | L1–L2 | offline pass — observation-bound refill envelope, stale/foreign-generation rejection, replace-future and an end-to-end loopback; no executor wiring or hardware | `docs/REFILL.md`; `tests/test_refill_loopback.py`; `jcheng-learning/docs/refill.md` |
+| Devices protocol-aware v2 | `jcheng-devices` | L0–L1 | pass — `device-profile.v2` adds protocol/controller/node map, safety envelope, attachment and mount; v1 still loads; 134 tests; offline only | `jcheng-devices/schemas/device-profile.v2.schema.json`; `docs/PROFILE_SCHEMA.md` |
+| Ops engineering evidence plane | `jcheng-ops` | L0–L1 | pass — host-side, read-only Engineering Ops M1/M1.1/M1.2 with audit baselines, fingerprint v2, debt lifecycle and gate; 97 tests; runtime ops unchanged | `jcheng-ops/engineering/`; `docs/`; `ACCEPTANCE.md` |
+| Teleop abnormal-exit handling | `jcheng-teleop` | L0–L1 | pass — stop and release on abnormal exit and recorder faults, close cleanup; D17 PICO input adapter; no hardware | `jcheng-teleop/tests/test_t07_lifecycle.py`; `docs/PICO-INPUT.md` |
 | Organization merge queue | all protected repositories | L0 | pass — 11 repositories merged `merge_group`; ruleset active; break-glass recorded | `break-glass/2026-11-27-merge-queue-bootstrap.md` (workspace root) |
 | Lockfile module topology | `jcheng-system` | L0–L1 | pass — `release 2026.11.1` pins teleop 0.3.0, applications 0.1.0 and studio 0.7.0; `verify_lock --module-root` checks the pinned commits | `jcheng-system/locks/ecosystem.lock.yaml`; PR #37 |
 | Public system API version | `jcheng-system` | L0 | pass — `configs/api.yaml` defines `api_version 0.1.0`; module `system_api` ranges are checked against it | `jcheng-system/configs/api.yaml`; PR #39 |
@@ -75,17 +84,17 @@ verification JSON is in the local staging archive
 | Teleop intake + simulation bridge | `jcheng-system`, `jcheng-teleop` | L2–L3 | pass (mock/simulation only) — intake 7+3 tests, ArmPi/Gate-2 domain-43 bridge; no hardware | `jcheng-system/e2e/reports/20261126_teleop_sim/`; `jcheng-teleop/ACCEPTANCE.md` |
 | Frozen baseline v1.0.0 | `jcheng-manipulation` | L5 | pass (G8, build, ops; see its ACCEPTANCE.md) | `evidence/g8_acceptance_20261123/` |
 | Mobile capability v0.1.0 | `jcheng-mobile` | L0–L5 | partial pass — offline + static `/scan`, `/odom`, `/map`; motion, mount pose and navigation unverified | `jcheng-mobile/ACCEPTANCE.md` |
-| Perception capability v0.1.0 | `jcheng-perception` | L1–L5 | partial — synthetic + data path + aligned depth + split edge + one dual-view run + offline ore-scene S0/S1 + the 2026-12-01 Gemini 335L depth target (board/box checks, 2 Hz node) + seedless tray search; the translucent tray is not depth-measurable; repeatability, real-ore accuracy, multi-pose and motion unverified | `jcheng-perception/ACCEPTANCE.md` |
-| Operations v0.1.0 | `jcheng-ops` | L5 | partial (installed and verified; watchdog never fired; the 2026-12-01 frozen pose-gateway guard is offline/static-tested, live disable pending) | `jcheng-ops/ACCEPTANCE.md` |
-| Operator console v0.10.0 | `jcheng-studio` | L0–L5 | partial pass — device-first workspaces, PiPER capture/replay relay, one supervised replay partially verified, and the 2026-12-01 M4 supervised hardware-acceptance `JOINT_STEP` passed; no general hardware acceptance | `jcheng-studio/ACCEPTANCE.md` |
-| Application orchestration v0.1.0 | `jcheng-applications` | L0–L3 | pass — 218 passed + 5 skipped, v0.6.0 contract, offline ArmPi × ore_sorting reference and eight-case mock task; no hardware | `jcheng-applications/ACCEPTANCE.md` |
-| Learning capability v0.2.0 | `jcheng-learning` | L0–L1 | pass — M1 offline dataset infrastructure, M2 formal run (inconclusive), M3 ROS-free core/`SkillIntent` node and one mock closed loop; no consumer, cell deployment or hardware | `jcheng-learning/ACCEPTANCE.md` |
-| Teleoperation v0.3.0 | `jcheng-teleop` | L0–L3 | pass — M0 design/M1 ROS-free core + system mock intake/simulation bridge; v0.6.0 pin; no hardware | `jcheng-teleop/ACCEPTANCE.md` |
-| Device library v0.1.0 | `jcheng-devices` | L0 | pass — 10 device profiles / 7 capability profiles, validator and CI; official PiPER/AR5 data `partial`; offline only | `jcheng-devices/ACCEPTANCE.md` |
+| Perception capability v0.1.0 | `jcheng-perception` | L1–L5 | partial — synthetic, data path, aligned depth, split edge, one dual-view run, offline ore-scene S0/S1, the 2026-12-01 depth target and seedless tray search, plus 2026-12-02 pose tracker, 10 Hz moving-target shadow run and offline tray benchmark (P1 ≤1 px median not met); the translucent tray is not depth-measurable; repeatability, real-ore accuracy, multi-pose and motion unverified | `jcheng-perception/ACCEPTANCE.md`; `evidence/servo_tracker_20261202/`, `servo_shadow_20261202/`, `eval_track_20261202/` |
+| Operations v0.1.0 | `jcheng-ops` | L5 | partial (installed and verified; watchdog never fired; frozen pose-gateway guard offline/static-tested, live disable pending; Engineering Ops M1/M1.1/M1.2 host-side read-only plane passes 97 tests; runtime ops unchanged) | `jcheng-ops/ACCEPTANCE.md` |
+| Operator console v0.10.0 | `jcheng-studio` | L0–L5 | partial pass — device-first workspaces, PiPER capture/replay relay, the 2026-12-01 M4 supervised `JOINT_STEP` passed; 2026-12-02 adds v0.8.0 adoption, fail-closed unknown device state, serialized switching and a read-only latched stop; no general hardware acceptance | `jcheng-studio/ACCEPTANCE.md` |
+| Application orchestration v0.1.0 | `jcheng-applications` | L0–L3 | pass — 218 passed + 5 skipped, v0.8.0 contract, offline ArmPi × ore_sorting reference and eight-case mock task; contract adoption changes no runtime behaviour; no hardware | `jcheng-applications/ACCEPTANCE.md` |
+| Learning capability v0.2.0 | `jcheng-learning` | L0–L1 | pass — M1 dataset infrastructure, M2 formal run (inconclusive), M3 ROS-free core/`SkillIntent` node and one mock closed loop; 2026-12-02 adds K27 dual-arm import, refill envelope, event-stream adapter and normalized acceptance vocabulary; no consumer, cell deployment or hardware | `jcheng-learning/ACCEPTANCE.md` |
+| Teleoperation v0.3.0 | `jcheng-teleop` | L0–L3 | pass — M0 design/M1 ROS-free core + system mock intake/simulation bridge; v0.8.0 pin; 2026-12-02 abnormal-exit stop/release fixes and D17 PICO input adapter; no hardware | `jcheng-teleop/ACCEPTANCE.md` |
+| Device library v0.1.0 | `jcheng-devices` | L0 | pass — 10 device profiles / 7 capability profiles with protocol-aware `device-profile.v2` (v1 still loads), validator and CI; 134 tests; official PiPER/AR5 data `partial`; offline only | `jcheng-devices/ACCEPTANCE.md` |
 | Scenario catalog v0.1.0 | `jcheng-scenarios` | L0 | pass — 3 admitted scenarios, 8 schemas, offline validation; a 2026-12-01 cross-repository tray pick/place record links `reagent_transfer` but is not a scenario result; no consumer or evaluation | `jcheng-scenarios/ACCEPTANCE.md` |
-| Simulation plant v0.1.0 | `jcheng-simulation` | L0–L5 | pass (offline only) — mock verified, Gazebo partial; no hardware | `jcheng-simulation/ACCEPTANCE.md` |
-| Benchmark harness v0.1.0 | `jcheng-benchmark` | L0–L2 | inconclusive — synthetic self-test only; the `m2-action-error-v2` suite is pre-registered but unrun | `jcheng-benchmark/ACCEPTANCE.md` |
-| Research workspace v0.1.0 | `jcheng-research` | L0 | pass — structure/gate only; 14 draft reports and 9 experiment records, unreviewed; no product or hardware claim | `jcheng-research/ACCEPTANCE.md` |
+| Simulation plant v0.1.0 | `jcheng-simulation` | L0–L5 | pass (offline only) — mock verified, Gazebo partial; no hardware; no 2026-12-02 commits | `jcheng-simulation/ACCEPTANCE.md` |
+| Benchmark harness v0.1.0 | `jcheng-benchmark` | L0–L2 | inconclusive — synthetic self-test only; the `m2-action-error-v2` suite is pre-registered but unrun; no 2026-12-02 commits | `jcheng-benchmark/ACCEPTANCE.md` |
+| Research workspace v0.1.0 | `jcheng-research` | L0 | pass — structure/gate only; 15 draft reports (including the 2026-12-02 time-quality/clock-domain report) and 9 experiment records, unreviewed; no product or hardware claim | `jcheng-research/ACCEPTANCE.md`; `reports/20261202-time-quality-and-clock-domains.md` |
 
 ## 3. Verified claims
 
@@ -96,7 +105,9 @@ verification JSON is in the local staging archive
 | Contract v0.3.0 is released and four older repositories remain on it | L0–L1 | mobile, devices, scenarios and simulation declare `>=0.3,<0.4` and the `8bc92d18…` hash |
 | Contract v0.4.0 was superseded before tagging and folded into v0.5.0 | L0–L1 | `jcheng-interfaces` changelog; no `v0.4.0` tag |
 | Contract v0.5.0 is tagged and learning pins it | L0–L1 | tag `v0.5.0` → `ffc2272`; `SkillIntent`; manifest `d2185f40…`; learning `>=0.5,<0.6` |
-| Contract v0.6.0 is tagged and four consumers pin it | L0–L1 | tag `v0.6.0` → `29fc545`; `ethernet_arm`; manifest `60e9afd2…`; system, studio, applications and teleop `>=0.6,<0.7` |
+| Contract v0.6.0 is tagged (superseded) | L0–L1 | tag `v0.6.0` → `29fc545`; `ethernet_arm`; manifest `60e9afd2…` |
+| Contract v0.7.0 is tagged and adds `SERVO` plus the `ethernet_arm` backend | L0–L1 | tag `v0.7.0` → `63e21a0`; manifest `6919c437…`; schema/IDL tests pass |
+| Contract v0.8.0 is tagged and four consumers pin it | L0–L1 | tag `v0.8.0` → `a88d261`; `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; manifest `bbaf1edc…`; system, studio, applications and teleop `>=0.8,<0.9` |
 | The lockfile pins three module commits and verifies them | L0–L1 | `release 2026.11.1`; `verify_lock --module-root` reads `VERSION` and `capability.yaml` at each pinned commit; 94 tests |
 | The public system API version is defined and checked | L0 | `configs/api.yaml` `api_version 0.1.0`; module `system_api` ranges validated by `verify_lock` |
 | Three organization reusable workflows are implemented | L0 | contract-check, security and release; checkout + shell only; local shell checks pass |
@@ -120,6 +131,15 @@ verification JSON is in the local staging archive
 | A mid-motion lease release holds at the measured pose | L5, single run | `jcheng-system/e2e/reports/20261201_piper_lease_loss_hold/` |
 | A depth target planned the seven-segment MVE without motion | L3, plan only | `.../20261201_depth_target_dry_run/` |
 | The Studio replay relay and first supervised replay are mock-verified and partially hardware-verified | L2–L5, partial | `jcheng-studio/backend/tests/test_piper_replay.py`; system replay evidence; physical stop unverified |
+| Five supervised PiPER `SERVO` sessions completed at 10 Hz | L5, single-session each | 11/11 or 6/6 setpoints `COMPLETED`; final per-joint error <0.0005 rad; `.../20261202_servo_minimum/` |
+| One two-view fused Cartesian servo run completed | L5, single run | 100/100 setpoints, median 0.1998 s tick (5.0 Hz), settled 0.84 mm / 0.16 deg; `.../20261202_servo_fused/` |
+| ROKAE RT backend held a supervised 1 s impedance pose | L5, single run | `RokaeRtBackend` opt-in (`JCHENG_ENABLE_ROKAE_RT`); valid=127/quality=1; power off after; no trajectory integration |
+| The CAN-health path classifies faults and gates TX | L1 | injected socket errors; 11 tests; no hardware |
+| Observation masks separate observed, required and lease-authorized chains | L1 | 10 tests; `complete` is not authorization |
+| The refill envelope rejects stale/foreign observations and a loopback consumes the ACK | L1–L2 | `tests/test_refill_loopback.py`; learning envelope tests; no executor wiring |
+| Devices v2 profiles load alongside v1 under one registry | L0–L1 | 9 v2 schema tests; 134 total; offline only |
+| Teleop stops and releases on abnormal exit and recorder faults | L0–L1 | lifecycle tests; no hardware |
+| The research time-quality report records the clock-domain gap | L0 | `reports/20261202-time-quality-and-clock-domains.md`; draft, unreviewed |
 | The learning, teleop, simulation, studio, applications, devices, scenarios, benchmark and research repositories pass their declared offline/L0 gates | L0–L2 | their `ACCEPTANCE.md` reports |
 
 ## 4. Not verified
@@ -130,10 +150,13 @@ verification JSON is in the local staging archive
 | M5.2 S9 runtime unauthorized publisher | Not run on hardware | Publisher guard is not proven at runtime |
 | M6 S14 hardware base | Retired with the ArmPi platform | No base intent claim; mobile is P7 deferred |
 | M6 full G8 re-run and landing evidence | Retired with the ArmPi platform | The frozen baseline's own G8 remains a separate result |
-| PiPER X P3 acceptance | One single-trial pick/place passed and a later tray retry failed at the seat; stop latency, seating verification and repeatability are unmeasured | P3 is not complete; deployment remains blocked |
+| PiPER X P3 acceptance | One single-trial pick/place passed and a later tray retry failed at the seat; five `SERVO` sessions and one fused run are single-run evidence; stop latency, seating verification and repeatable pick/place are unmeasured | P3 is not complete; deployment remains blocked |
+| PiPER fused servo repeatability | One 5 Hz run, producer average below 5 Hz, wrist position on the four-corner fallback; a second probe hit `STEP_LIMIT` at 2.0 deg/tick | No repeatability or grasp/place claim |
 | PiPER stop path | Hold-at-measured fix is offline for the deployed copy (the 2026-12-01 lease-loss hold passed, but the deployed gateway needs the current fix) | A stop may not hold as intended on hardware |
-| AR5 backend, URDF calibration and dual-arm | Profiles are `partial`; the xCore probe is read-only and `start`/`push`/`hold` are disabled; no realtime slice, calibration or motion | AR5 remains behind the six-fact gate |
-| Contract v0.6.0 consumer breadth | System, studio, applications and teleop re-pinned; learning remains on v0.5.0 and mobile/devices/scenarios/simulation on v0.3.0 | Older consumers may fail only at deployment |
+| AR5 backend, URDF calibration and dual-arm | Profiles are `partial`; the xCore probe is read-only and the RT backend is opt-in with one 1 s hold; no trajectory integration, calibration or dual-arm motion | AR5 remains behind the six-fact gate |
+| Contract v0.8.0 consumer breadth | System, studio, applications and teleop re-pinned; learning remains on v0.5.0 and mobile/devices/scenarios/simulation on v0.3.0 | Older consumers may fail only at deployment |
+| Safety generation on hardware | The generation lease/stop contract and system binding are offline/mock only; no hardware session exercised `LEASE_GENERATION_STALE` or a classified protective stop | Generation behavior is unproven on the robot |
+| CAN health and observation masks on hardware | Classifiers and masks are tested with injected faults only; no bus-off, overflow or would-block reproduced on the robot | Fault recovery is unproven on the robot |
 | PiPER depth target | The dry run planned only; the translucent tray depth payload is rejected and the colour path is used | Depth cannot localise the translucent tray |
 | R3 streaming executor | Offline/mock only; the production runtime and `MotionArbiter` path are unchanged | Multi-joint streaming and RT behaviour are unproven |
 | Mobile motion, mount pose and navigation | Mount/footprint provisional; static only | No motion or navigation claim |
@@ -143,10 +166,12 @@ verification JSON is in the local staging archive
 | Operations reboot with drop-ins | Vendor boot sequence moves the arm; needs an operator | OOM settings take effect after restart only |
 | New L3/L4/BENCH/research/SCEN hardware or motion claims | These repositories are offline/mock/scaffold/declaration only | No hardware or motion claim is made for them |
 | Device and scenario evaluations | Devices are registry-only; scenarios are declarations with no consumer, device match or evaluation | No compatibility or task-accuracy claim |
-| Research conclusions | 14 drafts and 9 experiment records; none independently reviewed | No product or hardware claim |
+| Research conclusions | 15 drafts and 9 experiment records; none independently reviewed | No product or hardware claim |
+| Perception tracker accuracy in motion | The 10 Hz shadow run is consistency against the next measurement, camera-only, with no in-motion frame saved and no wrist view; the offline tray benchmark misses its P1 ≤1 px median criterion | No moving-target or motion accuracy claim |
+| Teleop PICO adapter behavior | Device-free mapper only; no vendor SDK, device or hardware session | No input-device or hardware claim |
 | Ecosystem v1.0 acceptance | Not run | No v1.0 release claim |
 | Organization reusable CI breadth | Only `jcheng-interfaces` uses contract-check; security and release are implemented but unused | Adoption is one repository deep; gate logic is still duplicated elsewhere |
-| Perception contract adoption | No runtime imports of `jcheng_interfaces`; explicit waiver recorded | Perception is outside the current v0.6.0 contract by declaration, not by adoption |
+| Perception contract adoption | No runtime imports of `jcheng_interfaces`; explicit waiver recorded | Perception is outside the current v0.8.0 contract by declaration, not by adoption |
 | License review | Pending; `jcheng-mobile` carries MIT from initialization (retained pending review), the other new repositories have no `LICENSE` | No uniform reuse position; the review must confirm or replace the mobile file |
 
 ## 4a. Baseline 1 status and non-claims
@@ -162,7 +187,7 @@ The ArmPi reach, payload, gripper aperture and camera resolution remain
 unverified. AR5 L/R variant kinematics/SDK/calibration are absent. The mock
 task is not a real grasp. No release or tag exists.
 
-## 4b. Platform pivot and contracts (2026-12-01)
+## 4b. Platform pivot and contracts (2026-12-02)
 
 | Item | Result | Evidence |
 |---|---|---|
@@ -171,10 +196,12 @@ task is not a real grasp. No release or tag exists.
 | Contract v0.3.0 | Released 2026-11-28 (`sha256:8bc92d18…`): robot-profile v2, `chain_id`, gripper units; mobile, devices, scenarios and simulation remain on it | interfaces #22/#23 |
 | Contract v0.4.0 | Superseded before tagging; `intent_source` folded into v0.5.0; no tag | interfaces changelog |
 | Contract v0.5.0 | Released 2026-11-30 (`sha256:d2185f40…`): `SkillIntent`; tag `v0.5.0` → `ffc2272`; learning pins it | interfaces #26 |
-| Contract v0.6.0 | Tagged 2026-12-01 (`sha256:60e9afd2…`): `robot-profile.v2` `ethernet_arm`; tag `v0.6.0` → `29fc545`; system, studio, applications and teleop pin it | interfaces #28 |
-| PiPER X P3 | One single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats; a clean 3.0 s `JOINT_STEP`; a lease-loss hold; a depth-target dry run; no stop-latency or repeatable pick/place | system 20261201 evidence; studio M2b/M4 evidence |
-| AR5 | AR5/AR5L/AR5R profiles with official URDF limits, `data_status: partial`; read-only xCore joint-state probe on both controllers; no realtime slice, calibration or motion | `jcheng-devices/registry/`; `jcheng-system/configs/robots/ar5/`; `ros2_ws/src/jcheng_rt_executor/docs/ROKAE-BACKEND.md` |
-| Device registry | **10 profiles / 7 capabilities** | `jcheng-devices/registry/` |
+| Contract v0.6.0 | Tagged 2026-12-01 (`sha256:60e9afd2…`): `robot-profile.v2` `ethernet_arm`; tag `v0.6.0` → `29fc545`; superseded | interfaces #28 |
+| Contract v0.7.0 | Tagged 2026-12-02 (`sha256:6919c437…`): `MotionCommand.kind: SERVO` and optional `ethernet_arm` backend control-mode/impedance; tag `v0.7.0` → `63e21a0` | interfaces #30/#31 |
+| Contract v0.8.0 | Tagged 2026-12-02 (`sha256:bbaf1edc…`): `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; tag `v0.8.0` → `a88d261`; system, studio, applications and teleop pin it | interfaces #32 |
+| PiPER X P3 | One single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats; a clean 3.0 s `JOINT_STEP`; a lease-loss hold; a depth-target dry run; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz); one two-view fused run (100/100 at 5 Hz, settled 0.84 mm / 0.16 deg); no stop-latency or repeatable pick/place | system 20261201/20261202 evidence; studio M2b/M4 evidence |
+| AR5 | AR5/AR5L/AR5R profiles with official URDF limits, `data_status: partial`; read-only xCore joint-state probe on both controllers; opt-in RT backend with one 1 s impedance hold; no trajectory integration, calibration or dual-arm motion | `jcheng-devices/registry/`; `jcheng-system/configs/robots/ar5/`; `ros2_ws/src/jcheng_rt_executor/docs/ROKAE-BACKEND.md`, `ROKAE-RT-BACKEND.md` |
+| Device registry | **10 profiles / 7 capabilities**; protocol-aware `device-profile.v2` with v1 still loadable | `jcheng-devices/registry/`; `schemas/device-profile.v2.schema.json` |
 | Scenario catalog | **3 admitted scenarios / 8 schemas**, offline only; a 2026-12-01 tray task record links `reagent_transfer` | `jcheng-scenarios/registry.yaml`; `evidence/integration_20261201_reagent_pick_place/` |
 | Deployment | **NO** — no real motion or hardware output authorized | Baseline 1 §4a; this section |
 
@@ -207,17 +234,23 @@ acceptance and not a deployment authorization.
 - `jcheng-interfaces` runs `reusable-contract-check.yml@v1`; security and release
   are implemented but not adopted, so most repositories still keep their own
   gate.
-- Contract v0.6.0 is tagged and four consumers pin it; learning remains on
+- Contract v0.8.0 is tagged and four consumers pin it; learning remains on
   v0.5.0 and mobile/devices/scenarios/simulation on v0.3.0, while v0.2.0 stays
-  the ArmPi deployment pin.
+  the ArmPi deployment pin. The generation/stop-kind fields are transported but
+  not exercised on hardware.
 - PiPER X P3 evidence is single-trial or repeatability evidence: one pick/place
-  pass, one failed tray retry, 10/10 hovers, one clean `JOINT_STEP` and one
-  lease-loss hold. There is no stop-latency, seating-verification or repeatable
-  pick/place result, and the deployed gateway needs the current fix.
+  pass, one failed tray retry, 10/10 hovers, one clean `JOINT_STEP`, one
+  lease-loss hold, five `SERVO` sessions and one fused servo run. There is no
+  stop-latency, seating-verification or repeatable pick/place result, and the
+  deployed gateway needs the current fix.
 - The 2026-12-01 depth target is static-scene evidence; the translucent reagent
   tray is not measurable in the depth band and the colour path is used.
-- AR5 has registry profiles, a read-only xCore probe and a dual-arm profile; no
-  realtime slice, calibration or motion claim.
+- The 2026-12-02 perception tracker and shadow run are camera-only and
+  consistency-based; the offline tray benchmark misses its P1 ≤1 px median
+  criterion, and no in-motion accuracy or wrist-view fusion is claimed.
+- AR5 has registry profiles, a read-only xCore probe, an opt-in RT backend with
+  one 1 s hold and a dual-arm profile; no trajectory integration, calibration
+  or dual-arm motion claim.
 - `jcheng-perception` does not consume the interface contract at runtime; this
   is recorded as an explicit waiver in its `ROADMAP.md` and `ACCEPTANCE.md`.
 
@@ -226,7 +259,7 @@ acceptance and not a deployment authorization.
 | Role | Name | Date |
 |---|---|---|
 | Operator | JerichoCheng | 2026-11-27 |
-| Documentation sync | ZCode agent | 2026-12-01 |
+| Documentation sync | ZCode agent | 2026-12-02 |
 | Reviewer | pending | — |
 
 A signed acceptance requires a second reviewer and, for any L5 claim, the
@@ -236,11 +269,12 @@ status text only; it accepts no new hardware claim.
 
 ## 7. Machine-readable report
 
-[`acceptance/ecosystem-2026-12-01.json`](acceptance/ecosystem-2026-12-01.json)
+[`acceptance/ecosystem-2026-12-02.json`](acceptance/ecosystem-2026-12-02.json)
 follows `acceptance-report.v1` and validates against
 [`acceptance-report.v1.schema.json`](https://github.com/JCHENG-Robotics/jcheng-interfaces/blob/main/schemas/acceptance-report.v1.schema.json).
 Its `reviewer` is `pending` and its `result` is `inconclusive`; it is a status
-record, not a signed acceptance. It records the v0.5.0/v0.6.0 releases and
-pins, the PiPER 2026-12-01 supervised evidence, the AR5 read-only probe, the
-depth-target work and the offline-only devices, scenarios and research status.
-Earlier snapshots are kept as history.
+record, not a signed acceptance. It records the v0.7.0/v0.8.0 releases and
+pins, the PiPER 2026-12-02 `SERVO` sessions and fused run, the perception
+tracker work, the devices v2 profiles, the teleop abnormal-exit fixes, the
+learning additions and the time-quality research report. Earlier snapshots are
+kept as history.

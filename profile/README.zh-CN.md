@@ -234,7 +234,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | [生态路线图](https://github.com/JCHENG-Robotics/.github/blob/main/ROADMAP.md) | [基线 1 验收脚本](https://github.com/JCHENG-Robotics/.github/blob/main/dev/baseline1-acceptance.sh) | [贡献指南](https://github.com/JCHENG-Robotics/.github/blob/main/CONTRIBUTING.md) | [仓库边界](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md) |
 | [验收报告](https://github.com/JCHENG-Robotics/.github/blob/main/ACCEPTANCE.md) | `jcheng-system` Mock 栈（无硬件） | [行为准则](https://github.com/JCHENG-Robotics/.github/blob/main/CODE_OF_CONDUCT.md) | [文档标准](https://github.com/JCHENG-Robotics/.github/blob/main/docs/documentation-standard.md) |
 | [基线 1 记录](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) | `jcheng-learning` 数据集 CLI（离线） | [安全策略](https://github.com/JCHENG-Robotics/.github/blob/main/SECURITY.md) | [仓库分类](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-taxonomy.md) |
-| [架构](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [证据](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md) · [安全](https://github.com/JCHENG-Robotics/.github/blob/main/docs/safety-and-limitations.md) | ROS 2 Humble（机器人）/ Jazzy（主机）；Python 3.12 | Issue 与设计模板 | [治理](https://github.com/JCHENG-Robotics/.github/blob/main/GOVERNANCE.md) |
+| [架构](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [证据](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md) · [安全](https://github.com/JCHENG-Robotics/.github/blob/main/docs/safety-and-limitations.md) | ROS 2 Jazzy（基线）；Python 3.12 | Issue 与设计模板 | [治理](https://github.com/JCHENG-Robotics/.github/blob/main/GOVERNANCE.md) |
 
 ## 安全、局限与治理
 

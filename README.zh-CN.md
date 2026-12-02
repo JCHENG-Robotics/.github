@@ -109,7 +109,7 @@
   `JOINT_STEP`、租约丢失保持与深度目标 dry run 已记录。这些是单次或重复性记录，
   不是生产验收；停止时延、坐入验证与可重复抓放仍未测量。
 - **AR5 需通过六项身份门禁**（厂商/型号、控制器拓扑、SDK 与许可、
-  EtherCAT/实时性、URDF/关节符号/限位、夹爪接口）。AR5/AR5L/AR5R profile
+  xCore Ethernet/实时性、URDF/关节符号/限位、夹爪接口）。AR5/AR5L/AR5R profile
   已带官方 URDF 限位，`data_status: partial`；只读 xCore 关节状态探测已在两台
   控制器上运行，双臂 profile 仅为描述；没有实时切片、标定或运动会话。
 - **移动化 P7 推迟。** `jcheng-mobile` 保持休眠。

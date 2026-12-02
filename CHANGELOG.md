@@ -12,6 +12,10 @@ versioned.
 
 ### Added
 
+- Organization profile sync to the 2026-12-02 evidence: learning M2 checkpoint
+  and held-out evaluation, PiPER X supervised P3 evidence and an evidence image,
+  current architecture/roadmap/motion/learning SVGs, and docs current-state
+  corrections.
 - 2026-12-02 ecosystem sync: `jcheng-interfaces` **v0.7.0**
   (`MotionCommand.kind: SERVO` and the optional `ethernet_arm` backend
   control-mode/impedance block; tag `63e21a0`, manifest `sha256:6919c437…`) and

@@ -43,7 +43,7 @@ invariants. It is a map, not a specification.
 | `jcheng-manipulation` | L3 frozen | `v1.0.0` experimental baseline, historical evidence, reference implementation | New features, new contracts, runtime dependency | None (it is referenced, not depended on) |
 | `jcheng-mobile` | L3 | Laser odometry, SLAM, map, Nav2, chassis intent | Device drivers, motor bridge, fabricated odometry, task semantics | L1 + L2 client |
 | `jcheng-perception` | L3 | Capture, detection, depth/TF, fusion, scene observation, advisory poses | Motion, task-stage decisions, training | L1 + L2 client; current contract waiver recorded |
-| `jcheng-learning` | L3 | Dataset contract, validation, training, offline evaluation, policy artifacts | Runtime nodes, devices, direct motion, ecosystem benchmark | L1 |
+| `jcheng-learning` | L3 | Dataset contract, validation, training, offline evaluation, policy artifacts; M3 skill-intent node (offline/mock) | Deployed runtime nodes, devices, direct motion, ecosystem benchmark | L1 |
 | `jcheng-teleop` | L3 | Operator input conditioning, `TeleopCommand` intent, capture/replay, supervisory authorization | Input device drivers, lease issuance, motion execution, dataset contract | L1 + L2 client |
 | `jcheng-devices` | L3 DEV | Device identity, kinematics, declared limits, capabilities, provenance, offline validation | Runtime I/O, deployment configuration, safety overlay, motion | None (offline) |
 | `jcheng-scenarios` | SCEN | Scenario registry, environment/semantics/task/constraint/evaluation declarations, validation | Execution, orchestration, measurement, simulation, device catalogue | None (offline) |
@@ -138,9 +138,12 @@ Design consequences:
   self-collision model.
 
 The current platform state matters here: ArmPi Ultra is **Frozen** and its
-motion-authority revocation is pending operator action. PiPER X is in **P2
-read-only**; no PiPER motion authority exists today. See
-[`platform-transition.md`](platform-transition.md).
+motion-authority revocation is pending operator action. PiPER X has **P2
+read-only** and **supervised P3 evidence** (one single-trial pick/place pass, a
+failed tray retry, 10/10 hovers, five `SERVO` sessions and one fused run), but
+**no production motion authority**. AR5 has a read-only xCore joint-state probe
+and an opt-in RT backend with one 1 s hold; it stays behind the identity gate and
+has no motion authority. See [`platform-transition.md`](platform-transition.md).
 
 ## 6. Planes outside the runtime
 

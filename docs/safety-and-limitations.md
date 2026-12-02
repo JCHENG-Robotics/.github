@@ -61,8 +61,8 @@ retained.
 | Read-only `/v1` gateway | Retained |
 | Vendor container restart | **Do not** restart; startup check moves the arm |
 | `jcheng-ops` ArmPi probes | `legacy`; no new installs |
-| PiPER X | P2 read-only; no motion authority |
-| AR5 | Planned; identity gate not passed |
+| PiPER X | P2 read-only + supervised P3 evidence; no production motion authority |
+| AR5 | Read-only xCore probe; identity gate not passed; no motion authority |
 
 The on-robot revocation is a separate, authorized action: stop the vendor motion
 gateway, keep the read-only gateway, record the publisher set before and after,
@@ -108,8 +108,11 @@ The following are **not claimed**:
   (2026-11-17) is not a benchmark result.
 - **Operations.** The watchdog has never fired in a real wedge; the reboot path
   has not been exercised because the vendor boot sequence moves the arm.
-- **Learning.** M1 dataset infrastructure only; no own-robot dataset, no policy,
-  no hardware learning loop.
+- **Learning.** M1 dataset infrastructure and an own-real PiPER dataset
+  (51 episodes); the formal M2 run produced a hashed SmolVLA checkpoint and a
+  held-out evaluation, but the benchmark gate is inconclusive and there is no
+  policy-quality claim. M3 intent is mock/local only; no policy has run on
+  hardware.
 - **Teleoperation.** M0/M1 and mock/simulation only; no hardware streaming. The
   2026-12-02 abnormal-exit stop/release fixes and PICO adapter are offline tests.
 - **Simulation.** Offline domain 43; Gazebo partial; no ore-sorting world asset.

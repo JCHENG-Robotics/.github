@@ -159,7 +159,7 @@ AR5 stays `planned` until all six facts have a source:
 1. Vendor and model (Rokae AR5 or another vendor).
 2. Controller topology (one controller for two arms, or two controllers).
 3. SDK and license (Rokae ROS 2 packages, dependency terms).
-4. EtherCAT master and real-time performance (host, RT kernel, cycle).
+4. xCore Ethernet master and real-time performance (host, RT kernel, cycle).
 5. URDF, joint signs and limits.
 6. Gripper model, stroke and control interface.
 
@@ -205,9 +205,9 @@ return to the previous phase:
 |---|---|---|
 | R31 | Two vendor stacks online, dual authority returns | One motion authority at a time; record the publisher set on every switch |
 | R32 | The leader is connected as a motion source | Read-only adapter; static and runtime zero-command proof; do not approve `intent_source` |
-| R33 | A v1 profile is made to look like CAN/EtherCAT hardware | v2 schema; review rejects invented `servo_id`/pulses; tests assert it |
+| R33 | A v1 profile is made to look like CAN/vendor-Ethernet hardware | v2 schema; review rejects invented `servo_id`/pulses; tests assert it |
 
-Other recorded risks include AR5 vendor/model uncertainty, EtherCAT real-time
+Other recorded risks include AR5 vendor/model uncertainty, xCore real-time
 limits, pyAgxArm/Rokae license questions, unmeasured PiPER gripper direction and
 limits, calibration invalidation, and an ArmPi that is still powered. See the
 source record for the full register.
@@ -215,17 +215,17 @@ source record for the full register.
 ## 12. Publication status
 
 The platform-pivot record, ADR-0007 and the ArmPi freeze record were approved on
-2026-11-28. The freeze record states that the record and design documents are on
-a local branch and that push/PR are pending owner confirmation. This document is
-a public summary prepared for the organization profile; it does not claim that
-the source record is already public.
+2026-11-28 and are now published on `jcheng-manipulation` `main`:
 
-Until the source record is merged:
+- [17-platform-pivot.md](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/ecosystem/17-platform-pivot.md)
+- [ADR-0007](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/ecosystem/adr/0007-fixed-cell-piper-first.md)
+- [ArmPi freeze record](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/ecosystem/evidence/armpi-freeze-20261128/README.md)
 
-- cite the decision as **approved 2026-11-28; publication in progress**;
-- do not link a non-existent organization design repository;
-- keep the ArmPi evidence paths unchanged;
-- keep all real-robot work behind separate, explicit authorization.
+Cite the decision as **approved and published (2026-11-28)**. The design record
+lives in `jcheng-manipulation`; it is not a separate organization repository, so
+do not link a `jcheng-design` organization repository. Keep the ArmPi evidence
+paths unchanged and keep all real-robot work behind separate, explicit
+authorization.
 
 ## 13. Sources
 

@@ -8,7 +8,45 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## 生态进展（2026-12-01）
+## 生态进展（2026-12-02）
+
+- **契约：** `jcheng-interfaces` **v0.7.0**（新增 `SERVO` 运动 kind，以及可选的
+  `ethernet_arm` backend 控制模式/阻抗块；manifest `sha256:6919c437…`；
+  标签 `v0.7.0` → `63e21a0`）与 **v0.8.0**（代际绑定租约与分类停止 kind——
+  `ControlLease.generation`、`SafetyState.safety_generation`/`stop_kind`、
+  `LEASE_GENERATION_STALE`；manifest `sha256:bbaf1edc…`；标签 `v0.8.0` →
+  `a88d261`）于 2026-12-02 打标签。`jcheng-system`、`jcheng-studio`、
+  `jcheng-applications` 与 `jcheng-teleop` 固定 `>=0.8,<0.9`；
+  `jcheng-learning` 仍为 v0.5.0；mobile、devices、scenarios 与 simulation 仍为
+  v0.3.0；perception 保留已记录的豁免。ArmPi 部署仍使用已签名的 **v0.2.0**
+  pin。
+- **系统运行时（自 2026-12-01 起 65 个主线提交）：** 代际绑定租约与分类停止、
+  停止生命周期排序与反馈新鲜度修复、CAN 健康分类与受控 TX、观察掩码、R8 补料
+  身份/回环、D19 执行身份、可选的 D41 ROKAE RT 后端（一次 1 s 硬件保持；RT 启动
+  默认关闭）、有界幂等准入与仿真桥修复。离线测试为 506 项。
+- **PiPER X：** 五次受监督 `SERVO` 会话（10 Hz 下 11/11 或 6/6 个 setpoint 完成；
+  最终逐关节误差 <0.0005 rad），以及一次双视角融合笛卡尔伺服运行（100/100 个
+  setpoint，tick 中位数 0.1998 s，稳定在 0.84 mm / 0.16 deg）。融合运行仅为单次，
+  不是重复性或抓取结论；第二次探测在 2.0 deg/tick 触发 `STEP_LIMIT`。
+- **感知（自 2026-12-01 起 28 个主线提交）：** 恒速位姿跟踪器与约 2 倍加速的边缘
+  拟合、一次 10 Hz 移动目标相机影子运行（100 ms 预测误差中位数 0.015 mm，零阶
+  保持约 7 mm）、一次离线托盘目标基准（P1 ≤1 px 中位数判据**未达成**），以及
+  伺服融合证据包。仅相机；无机械臂运动。
+- **Studio 与 Ops（各 12 个主线提交）：** Studio 采用 v0.8.0，对未知设备状态失败
+  关闭并串行化设备切换，锁存的 PiPER 停止保持只读而非降级。Ops 增加主机侧只读
+  Engineering Ops M1/M1.1/M1.2 证据面（97 项测试）、Pilot 01 汇总与试点后过渡
+  报告；运行时运维不变。
+- **设备、应用与遥操作：** `jcheng-devices` 增加协议感知的
+  `device-profile.v2`（协议/控制器/节点映射、安全包络、挂载与安装；v1 profile
+  仍可加载；134 项测试）。`jcheng-applications` 与 `jcheng-teleop` 采用 v0.8.0，
+  无运行时变化；teleop 修复异常退出与录制器故障时的停止/释放，并增加 D17 PICO
+  输入适配器。
+- **学习与调研：** learning 增加旧 K27 双臂语料导入（A17）、观察绑定的补料包络、
+  规范事件流适配器与统一验收词表。research 发布时间质量/时钟域报告；现有 15 份
+  草案报告与 9 份实验记录，均未经独立评审。
+- **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
+
+## 上一进展（2026-12-01）
 
 - **Baseline 1 已完成（COMPLETE）**，范围是离线集成基线。记录 #40 已合并；
   这不是 v1.0 发布、部署授权或硬件验收。
@@ -77,12 +115,12 @@
 - **移动化 P7 推迟。** `jcheng-mobile` 保持休眠。
 - **M6 S14 与生态 G8 复验随平台退役**，不是推迟；S13/S17 仍是有效的
   ArmPi 证据。
-- **契约：** `jcheng-interfaces` v0.6.0 于 2026-12-01 打标签（`ethernet_arm`
-  profile kind；manifest `sha256:60e9afd2…`）。system、studio、applications 与
-  teleop 固定 v0.6.0；learning 固定 v0.5.0；mobile、devices、scenarios 与
-  simulation 仍为 v0.3.0；perception 保留豁免。已签名的 v0.2.0
-  （`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有 10 个设备 profile /
-  7 个能力 profile；场景目录有 3 个已准入场景。
+- **契约：** `jcheng-interfaces` v0.7.0（`SERVO` kind 与可选 `ethernet_arm`
+  backend）与 v0.8.0（安全代际与分类停止 kind）于 2026-12-02 打标签。
+  system、studio、applications 与 teleop 固定 v0.8.0；learning 固定 v0.5.0；
+  mobile、devices、scenarios 与 simulation 仍为 v0.3.0；perception 保留豁免。
+  已签名的 v0.2.0（`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有
+  10 个设备 profile / 7 个能力 profile；场景目录有 3 个已准入场景。
 
 公开摘要见 [`docs/platform-transition.md`](docs/platform-transition.md)；架构见
 [`docs/architecture.md`](docs/architecture.md)。不承诺日期。
@@ -133,7 +171,8 @@
 | [ROADMAP.md](ROADMAP.md) | 生态里程碑 M0–M8、Baseline 1 与当前状态 |
 | [CHANGELOG.md](CHANGELOG.md) | 生态级变更记录 |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | 生态级验收状态与证据 |
-| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | 更早的机器可读验收（历史） |

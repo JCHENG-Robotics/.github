@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-01 · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-02 · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -34,9 +34,9 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 
 | | |
 |---|---|
-| **单一运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** `jcheng-interfaces` v0.6.0 于 2026-12-01 打标签（`ethernet_arm` profile kind）。system、studio、applications 与 teleop 固定该版本；learning 固定 v0.5.0，较早能力仓固定 v0.3.0。已签名的 v0.2.0 仍是 ArmPi 部署契约，感知仓有明确豁免。 |
+| **单一运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** `jcheng-interfaces` v0.7.0（`SERVO` kind 与可选 `ethernet_arm` backend）与 v0.8.0（代际绑定租约与分类停止 kind）于 2026-12-02 打标签。system、studio、applications 与 teleop 固定 v0.8.0；learning 固定 v0.5.0，较早能力仓固定 v0.3.0。已签名的 v0.2.0 仍是 ArmPi 部署契约，感知仓有明确豁免。 |
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
-| **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-01 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复与一次干净的 `JOINT_STEP`；AR5 已完成只读 xCore 探测，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
+| **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
 
 ## 当前状态
 
@@ -45,10 +45,10 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 领域 | 状态 | 证据 / 下一步 |
 |---|---|---|
 | **冻结基线** | **Frozen** —— `jcheng-manipulation v1.0.0` @ `b3411e4`；MIT；基线完整 G8 记录于 2026-11-23 | 单台 ArmPi Ultra 上的范围限定 L5 硬件证据；平台整体从未做过端到端验证。[证据](#实验证据) |
-| **平台** | **ArmPi Ultra：Frozen**（2026-11-28）· **PiPER X：P2 只读 + 受监督 P3 证据** · **AR5：只读 xCore 探测 / 身份门禁** | 一次单次抓放通过、一次托盘重试未坐入；10/10 次悬停重复、干净的 3.0 s `JOINT_STEP`、租约丢失保持与深度目标 dry run 已记录；停止时延、坐入验证与重复性未测量。[平台转向](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
+| **平台** | **ArmPi Ultra：Frozen**（2026-11-28）· **PiPER X：P2 只读 + 受监督 P3 证据** · **AR5：只读 xCore 探测 / 身份门禁** | 一次单次抓放通过、一次托盘重试未坐入；10/10 次悬停重复、干净的 3.0 s `JOINT_STEP`、租约丢失保持与深度目标 dry run 已记录；五次 `SERVO` 会话（10 Hz 下 11/11 或 6/6 个 setpoint）与一次双视角融合运行（100/100，5 Hz，稳定 0.84 mm / 0.16 deg）为单次证据；停止时延、坐入验证与重复性未测量。[平台转向](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
 | **生态基线 1** | **离线集成：COMPLETE**（记录 #40 已合并） | `BASELINE 1 COMPLETE: YES` · `DEPLOYMENT READY: NO`。[记录](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) |
-| **契约** | `jcheng-interfaces v0.6.0` 于 2026-12-01 打标签（`ethernet_arm` profile kind）；**system、studio、applications 与 teleop 固定 v0.6.0**；learning 固定 v0.5.0，mobile/devices/scenarios/simulation 固定 v0.3.0；**v0.2.0 仍是已签名的 ArmPi 部署 pin** | 基线 1 使用 v0.2.0 记录；感知仓有已记录豁免。[契约仓](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
-| **运行时** | `jcheng-system 0.3.0-dev0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、一次干净 `JOINT_STEP`；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
+| **契约** | `jcheng-interfaces v0.8.0` 于 2026-12-02 打标签（安全代际与分类停止 kind），此前 v0.7.0（`SERVO` + `ethernet_arm` backend）；**system、studio、applications 与 teleop 固定 v0.8.0**；learning 固定 v0.5.0，mobile/devices/scenarios/simulation 固定 v0.3.0；**v0.2.0 仍是已签名的 ArmPi 部署 pin** | 基线 1 使用 v0.2.0 记录；感知仓有已记录豁免；代际字段尚未在硬件上演练。[契约仓](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
+| **运行时** | `jcheng-system 0.3.0-dev0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；2026-12-02 增加代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、五次 `SERVO` 会话与一次融合运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **能力** | 感知、移动、学习、遥操作、设备、场景、仿真、操作台、任务编排 —— **实验性** | 每个仓库的最强证据见[能力矩阵](#核心能力)。 |
 | **部署** | **未就绪** —— 无跨进程租约源、无底盘硬件桥、DDS 权威未基于证书 | 这不是生产系统。 |
 | **安全** | **未认证。** 无急停、抱闸、独立编码器、力矩感知或自碰撞模型 | 软件停止是保持 / 零指令，不是安全等级停止。 |
@@ -98,21 +98,21 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 仓库 | 层 | 职责 | 状态 |
 |---|---|---|---|
 | [`.github`](https://github.com/JCHENG-Robotics/.github) | L0 | 治理、模板、复用 CI、生态记录 | M1 完成；文档标准 v1.0 |
-| [`jcheng-interfaces`](https://github.com/JCHENG-Robotics/jcheng-interfaces) | L1 | ROS IDL、HTTP/WS Schema、契约哈希 | v0.6.0 已打标签；system/studio/applications/teleop 固定；v0.2.0 ArmPi pin |
-| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | 安全、权威、运动、硬件桥、网关 | 0.3.0-dev0；ArmPi 范围已验证；PiPER P2 + 受监督 P3 证据 |
+| [`jcheng-interfaces`](https://github.com/JCHENG-Robotics/jcheng-interfaces) | L1 | ROS IDL、HTTP/WS Schema、契约哈希 | v0.8.0 已打标签；system/studio/applications/teleop 固定；v0.2.0 ArmPi pin |
+| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | 安全、权威、运动、硬件桥、网关 | 0.3.0-dev0；ArmPi 范围已验证；PiPER P2 + 受监督 P3/SERVO 证据 |
 | [`jcheng-manipulation`](https://github.com/JCHENG-Robotics/jcheng-manipulation) | L3 | 冻结的 `v1.0.0` 实验基线与证据 | 冻结；MIT；只读参考 |
 | [`jcheng-mobile`](https://github.com/JCHENG-Robotics/jcheng-mobile) | L3 | 移动底盘：激光里程计、SLAM、Nav2 意图 | v0.1.0；静态启动；休眠 |
-| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.1.0；部分验证；深度目标 + 单次双视图 |
-| [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.2.0；M1 基础设施 + M3 Mock 闭环 |
-| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.3.0；M0/M1 + Mock 接入；无硬件 |
-| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.1.0；10 个设备 / 7 个能力；离线、数据部分 |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.10.0；设备优先工作区；M4 受监督 step 通过 |
-| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.1.0；v0.6.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
+| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.1.0；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
+| [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.2.0；M1 基础设施 + M3 Mock 闭环；K27 导入与补料 |
+| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.3.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
+| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.1.0；10 个设备 / 7 个能力；协议感知 v2；离线 |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.10.0；设备优先工作区；M4 受监督 step 通过；v0.8.0 pin |
+| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.1.0；v0.8.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 域 43 上的多机器人被控对象 | v0.1.0；Mock 已验证，Gazebo 部分 |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | 声明式场景库与校验 | v0.1.0；3 个场景；8 个 Schema；仅离线 |
 | [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | 只读基准框架与报告 | v0.1.0；合成自测；结论不确定 |
-| [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | 健康检查、看门狗、服务自愈 | v0.1.0；ArmPi 已部署；探针为 legacy |
-| [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | 文献、根因、实验设计与报告 | v0.1.0；14 份草案、9 份实验记录；无产品结论 |
+| [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | 健康检查、看门狗、服务自愈 | v0.1.0；ArmPi 已部署；Engineering Ops 证据面；探针为 legacy |
+| [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | 文献、根因、实验设计与报告 | v0.1.0；15 份草案、9 份实验记录；无产品结论 |
 
 `jcheng-design`、`jcheng-system-r5`、`jcheng-system-v020` 与 `jcheng-ecosystem-bootstrap` 是工作检出或暂存目录；`jcheng-mobile-bench` 是非 git 台架沙箱。它们都不属于运行时或发布矩阵中的仓库。
 
@@ -125,20 +125,20 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 能力 | 仓库 | 版本 | 最强证据 | 状态 |
 |---|---|---|---|---|
 | 操作基线 | `jcheng-manipulation` | 1.0.0 | ArmPi 上 L5 完整 G8；两组配对试验干预均为 24/24 | **冻结基线** |
-| 系统运行时 | `jcheng-system` | 0.3.0-dev0 | ArmPi 上 L5 M4/M5.2/S13/S17；PiPER P2 只读与受监督 P3（一次抓放通过、托盘重试失败、10/10 悬停、干净 `JOINT_STEP`） | **实验性 · 范围硬件验证** |
-| 契约 | `jcheng-interfaces` | 0.6.0 | v0.6.0 已打标签；system/studio/applications/teleop 固定；v0.2.0 签名 ArmPi 部署 pin | **契约已验证 · 迁移中** |
-| 感知 | `jcheng-perception` | 0.1.0 | 单次双视图；Gemini 335L 深度目标；S1 离线合成 + 公开数据 | **实验性 · 部分** |
+| 系统运行时 | `jcheng-system` | 0.3.0-dev0 | ArmPi 上 L5 M4/M5.2/S13/S17；PiPER P2 只读与受监督 P3（一次抓放通过、托盘重试失败、10/10 悬停、干净 `JOINT_STEP`、五次 `SERVO` 会话与一次融合运行） | **实验性 · 范围硬件验证** |
+| 契约 | `jcheng-interfaces` | 0.8.0 | v0.8.0 已打标签（安全代际/停止 kind），此前 v0.7.0（`SERVO`）；system/studio/applications/teleop 固定；v0.2.0 签名 ArmPi 部署 pin | **契约已验证 · 迁移中** |
+| 感知 | `jcheng-perception` | 0.1.0 | 单次双视图；深度目标；位姿跟踪与 10 Hz 影子运行；离线托盘基准（P1 未达成） | **实验性 · 部分** |
 | 移动底盘 | `jcheng-mobile` | 0.1.0 | 静态 `/scan`、`/odom`、`/map` | **实验性 · 休眠** |
-| 学习 | `jcheng-learning` | 0.2.0 | M1 数据集契约与 LeRobot 往返；M3 Mock 闭环 | **实验性 · 离线** |
-| 遥操作 | `jcheng-teleop` | 0.3.0 | M1 ROS-free 核心；Mock / 仿真 L3 | **实验性 · 离线** |
-| 设备库 | `jcheng-devices` | 0.1.0 | 10 个设备 / 7 个能力；校验器与 CI | **实验性 · 离线** |
+| 学习 | `jcheng-learning` | 0.2.0 | M1 数据集契约与 LeRobot 往返；M3 Mock 闭环；K27 导入与补料包络 | **实验性 · 离线** |
+| 遥操作 | `jcheng-teleop` | 0.3.0 | M1 ROS-free 核心；Mock / 仿真 L3；异常退出停止/释放；D17 PICO 适配器 | **实验性 · 离线** |
+| 设备库 | `jcheng-devices` | 0.1.0 | 10 个设备 / 7 个能力；协议感知 v2；校验器与 CI | **实验性 · 离线** |
 | 场景库 | `jcheng-scenarios` | 0.1.0 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
 | 仿真 | `jcheng-simulation` | 0.1.0 | 域 43；Mock 已验证，Gazebo 部分 | **实验性 · 离线** |
-| 操作台 | `jcheng-studio` | 0.10.0 | 设备优先工作区；M4 受监督 `JOINT_STEP` 通过 | **实验性 · 部分硬件** |
-| 任务编排 | `jcheng-applications` | 0.1.0 | v0.6.0 契约；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试 | **实验性 · 无硬件** |
+| 操作台 | `jcheng-studio` | 0.10.0 | 设备优先工作区；M4 受监督 `JOINT_STEP` 通过；失败关闭切换 | **实验性 · 部分硬件** |
+| 任务编排 | `jcheng-applications` | 0.1.0 | v0.8.0 契约；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试 | **实验性 · 无硬件** |
 | 基准 | `jcheng-benchmark` | 0.1.0 | 合成自测；一次迁移的主机快照；v2 suite 已预注册 | **结论不确定** |
-| 运维 | `jcheng-ops` | 0.1.0 | 守护已安装并验证；看门狗从未真实触发；冻结位姿网关守护 | **已部署 · legacy** |
-| 调研 | `jcheng-research` | 0.1.0 | 14 份草案；9 份实验记录；均未评审 | **实验性 · 无产品结论** |
+| 运维 | `jcheng-ops` | 0.1.0 | 守护已安装并验证；Engineering Ops M1.2 证据面；看门狗从未真实触发 | **已部署 · legacy** |
+| 调研 | `jcheng-research` | 0.1.0 | 15 份草案；9 份实验记录；均未评审 | **实验性 · 无产品结论** |
 
 ### 数据采集与机器人学习
 
@@ -160,7 +160,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/armpi-debug-studio.jpg" alt="ArmPi Debug Studio 只读仪表盘，G1 范围" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="公开 Mendeley 40–70 mm 图像上的离线矿石场景 S1 叠加" width="100%"> |
 |---|---|
 | **ArmPi Debug Studio（2026-11-18）。** 冻结基线的操作台，处于只读 G1 范围；硬件运动被禁用，页面明确标注。 | **矿石场景 S1 叠加（离线）。** 在公开 Mendeley `40–70 mm` 子集（CC BY 4.0）上的定性叠加；这是域差基线，不是真实矿石精度。 |
-| **PiPER X 固定单元 —— 尚无照片。** P2 已接通两路 CAN，记录 leader/follower 分工，并有只读解码器；follower 已有 2026-12-01 受监督证据：一次单次抓放通过、一次托盘重试未坐入、10/10 次悬停重复与一次干净 `JOINT_STEP`，不属于已验收的生产路径。 | **这里没有展示的内容。** 没有 PiPER 运动视频、没有 AR5 硬件、没有生产单元。这种缺失是刻意的。 |
+| **PiPER X 固定单元 —— 尚无照片。** P2 已接通两路 CAN，记录 leader/follower 分工，并有只读解码器；follower 已有 2026-12-01/02 受监督证据：一次单次抓放通过、一次托盘重试未坐入、10/10 次悬停重复、一次干净 `JOINT_STEP`、五次 `SERVO` 会话与一次融合运行，不属于已验收的生产路径。 | **这里没有展示的内容。** 没有 PiPER 运动视频、没有 AR5 硬件、没有生产单元。这种缺失是刻意的。 |
 
 **资产入口：** [基线证据索引](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio 截图](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [感知硬件证据](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [早期 8 周 Panda 仿真](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif)（归档；不是 ArmPi 硬件）。
 
@@ -198,7 +198,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 2026-11-28 批准的转向冻结 ArmPi Ultra，并把平台迁往**固定单元**：PiPER X 作为生产执行臂，AR5 作为需门禁的双臂后继，移动化推迟为独立的 P7 项目。
 
 - **当前门禁：** 基线 1 离线集成已完成；部署未就绪。
-- **进行中：** P0（ArmPi 冻结与运动权威撤销）、P1（契约 v0.5.0/v0.6.0 重固定）、P2（PiPER X 只读）与 P3（单次抓放通过、托盘重试未坐入、10/10 悬停、干净 `JOINT_STEP` 与租约丢失保持；停止时延与坐入验证未测）。
+- **进行中：** P0（ArmPi 冻结与运动权威撤销）、P1（契约 v0.7.0/v0.8.0 重固定）、P2（PiPER X 只读）与 P3（单次抓放通过、托盘重试未坐入、10/10 悬停、干净 `JOINT_STEP`、租约丢失保持、五次 `SERVO` 会话与一次融合运行；停止时延与坐入验证未测）。
 - **矿石分拣：** S0–S1 为离线；S1 在合成与公开数据上部分验证，真实矿石精度未验证。S8 闭环分拣受 P2/P3/P6 阻断。ArmPi 结果不迁移。
 
 不承诺日期。阶段按依赖排序，而不是按日历排序。阶段表、ArmPi 冻结记录与 AR5 身份门禁见 [docs/platform-transition.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md)。
@@ -209,9 +209,9 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 阶段 | 范围 | 状态 | 出口证据 |
 |---|---|---|---|
 | **P0** | ArmPi Ultra 冻结；运动权威撤销 | **进行中** | 冻结记录；只读演示；发布者集合记录 |
-| **P1** | 契约：v0.3.0 迁移与 v0.5.0/v0.6.0 重固定 | **进行中** —— system/studio/applications/teleop 固定 v0.6.0；learning 固定 v0.5.0；mobile/devices/scenarios/simulation 仍为 v0.3.0 | 消费仓重固定，全部门禁通过 |
+| **P1** | 契约：v0.3.0 迁移与 v0.5.0–v0.8.0 重固定 | **进行中** —— system/studio/applications/teleop 固定 v0.8.0；learning 固定 v0.5.0；mobile/devices/scenarios/simulation 仍为 v0.3.0 | 消费仓重固定，全部门禁通过 |
 | **P2** | PiPER X 只读：两路 CAN、零写入 | **进行中** —— 只读已验证；仅 leader | 30 分钟只读；`writes=0`；与 SDK 一致 |
-| **P3** | PiPER X 生产：示教 → 回放 → 受监督执行 | **进行中** —— 一次单次抓放通过、一次托盘重试未坐入、10/10 悬停、干净 `JOINT_STEP`、租约丢失保持、深度目标 dry run；停止时延、坐入验证与重复性未测 | 可重复抓放；逐帧 CAN 确认；停止 ≤100 ms |
+| **P3** | PiPER X 生产：示教 → 回放 → 受监督执行 | **进行中** —— 一次单次抓放通过、一次托盘重试未坐入、10/10 悬停、干净 `JOINT_STEP`、租约丢失保持、深度目标 dry run、五次 `SERVO` 会话与一次融合运行；停止时延、坐入验证与重复性未测 | 可重复抓放；逐帧 CAN 确认；停止 ≤100 ms |
 | **P4** | AR5 身份门禁：六项事实 | **进行中**（可与 P1–P3 并行）；只读 xCore 关节状态探测已在两台控制器上运行；profiles 部分 | 每项事实有出处或明确未知 |
 | **P5** | AR5 只读与双臂 | **门禁中** | 双臂只读；plan-only；单臂 L5 |
 | **P6** | 固定单元收尾：锁、证据、发布说明 | **计划中** | 每平台证据与新锁 |
@@ -254,9 +254,9 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 - **快速路径范围。** 4.0/20 配置经过总线确认，但只在一个方向上验证。
 - **M6 未完成。** S14 与生态 G8 复验从未开始；平台冻结是退役，不是推迟。基线自身的完整 G8 是另一个已冻结结果。
 - **残余未验证项。** S7 陈旧状态注入与 S9 运行时发布者检测仍未验证。
-- **PiPER P3 仍部分。** 一次单次抓放通过、一次托盘重试未坐入、10/10 悬停、一次干净 `JOINT_STEP` 与一次租约丢失保持；没有停止时延、坐入验证或可重复抓放。hold-at-measured 停止修复仍需在部署副本上生效，物理停止仍为 `unverified`。
-- **契约重固定待完成。** v0.6.0 已打标签；system/studio/applications/teleop 已固定，learning 仍为 v0.5.0，mobile/devices/scenarios/simulation 仍为 v0.3.0，ArmPi 运行时仍在 v0.2.0。
-- **能力仍部分。** 移动只有静态启动并已休眠；感知只有一次双视图运行，腕部深度读取仍可能卡死；设备与场景仅为声明；基准没有套件结果；运维看门狗从未在真实卡死中触发；调研报告均为未评审草案。
+- **PiPER P3 仍部分。** 一次单次抓放通过、一次托盘重试未坐入、10/10 悬停、一次干净 `JOINT_STEP`、一次租约丢失保持、五次 `SERVO` 会话与一次融合运行；没有停止时延、坐入验证或可重复抓放。hold-at-measured 停止修复仍需在部署副本上生效，物理停止仍为 `unverified`。
+- **契约重固定待完成。** v0.8.0 已打标签；system/studio/applications/teleop 已固定，learning 仍为 v0.5.0，mobile/devices/scenarios/simulation 仍为 v0.3.0，ArmPi 运行时仍在 v0.2.0。代际与停止 kind 字段已传输，但未在硬件上演练。
+- **能力仍部分。** 移动只有静态启动并已休眠；感知只有一次双视图运行、一次相机侧跟踪/影子运行，腕部深度读取仍可能卡死；设备与场景仅为声明；基准没有套件结果；运维看门狗从未在真实卡死中触发；调研报告均为未评审草案。
 - **许可证状态。** 冻结基线与 `jcheng-mobile` 带有 MIT（移动仓保留待审）。**包括本仓在内的 14 个仓库没有 `LICENSE`**，在审查结束前不授予复用。详见[许可证状态](https://github.com/JCHENG-Robotics/.github/blob/main/docs/safety-and-limitations.md#8-license-status)。
 
 ### 治理

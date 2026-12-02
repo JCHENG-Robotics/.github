@@ -1,25 +1,29 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-01.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-02.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
 >
-> **Progress note (2026-12-01).** `jcheng-interfaces` v0.5.0 was tagged on
-> 2026-11-30 (`SkillIntent`; `sha256:d2185f40…`) and v0.6.0 on 2026-12-01
-> (`ethernet_arm`; `sha256:60e9afd2…`). System, studio, applications and teleop
-> pin v0.6.0; learning remains on v0.5.0; mobile, devices, scenarios and
-> simulation remain on v0.3.0; perception keeps its waiver. The ArmPi runtime
-> remains on the signed v0.2.0 pin (`sha256:afca22…`); the contract release note
-> in §5 is retained as the 2026-11-28 decision snapshot. PiPER X P3 now has
-> supervised evidence through 2026-12-01: one single-trial pick/place passed
-> (grasp, transport, seat, release) and a later tray retry failed at the seat;
-> 10/10 hover repeats, one clean 3.0 s `JOINT_STEP`, a mid-motion lease-loss hold
-> and a depth-target dry run are recorded. Stop latency, seating verification
-> and repeatability are not measured. AR5/AR5L/AR5R profiles carry official
-> URDF data with `data_status: partial`; a read-only xCore joint-state probe ran
-> on both controllers, but the six-fact identity gate remains open and there is
-> no realtime slice, calibration or motion.
+> **Progress note (2026-12-02).** `jcheng-interfaces` v0.5.0 was tagged on
+> 2026-11-30 (`SkillIntent`; `sha256:d2185f40…`), v0.6.0 on 2026-12-01
+> (`ethernet_arm`; `sha256:60e9afd2…`), and v0.7.0 (`SERVO` and the
+> `ethernet_arm` backend; `sha256:6919c437…`) and v0.8.0 (generation-bound
+> leases and classified stop kinds; `sha256:bbaf1edc…`) on 2026-12-02. System,
+> studio, applications and teleop pin v0.8.0; learning remains on v0.5.0;
+> mobile, devices, scenarios and simulation remain on v0.3.0; perception keeps
+> its waiver. The ArmPi runtime remains on the signed v0.2.0 pin
+> (`sha256:afca22…`); the contract release note in §5 is retained as the
+> 2026-11-28 decision snapshot. PiPER X P3 now has supervised evidence through
+> 2026-12-02: one single-trial pick/place passed and a later tray retry failed
+> at the seat; 10/10 hover repeats, one clean 3.0 s `JOINT_STEP`, a mid-motion
+> lease-loss hold, a depth-target dry run, five `SERVO` sessions and one
+> two-view fused Cartesian servo run are recorded. Stop latency, seating
+> verification and repeatability are not measured. AR5/AR5L/AR5R profiles carry
+> official URDF data with `data_status: partial`; a read-only xCore joint-state
+> probe ran on both controllers and an opt-in RT backend held one 1 s
+> impedance pose, but the six-fact identity gate remains open and there is no
+> trajectory integration, calibration or dual-arm motion.
 
 ## 1. Decision summary
 
@@ -167,10 +171,10 @@ the `rokae.ar5*` registry entries or claim dual-arm capability.
 | Phase | Scope | State | Exit evidence |
 |---|---|---|---|
 | **P0** | ArmPi freeze; motion-authority revocation | **In progress** | Freeze record; read-only demo; publisher set recorded |
-| **P1** | Contracts: v0.3.0, then v0.5.0/v0.6.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30) and v0.6.0 (2026-12-01) tagged; system/studio/applications/teleop on v0.6.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
+| **P1** | Contracts: v0.3.0, then v0.5.0–v0.8.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30), v0.6.0 (2026-12-01), v0.7.0 and v0.8.0 (2026-12-02) tagged; system/studio/applications/teleop on v0.8.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
 | **P2** | PiPER X read-only: two CAN channels, zero writes | **In progress** | 30 min read-only; `writes=0`; SDK agreement |
-| **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold and a depth-target dry run; stop latency, seating verification and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
-| **P4** | AR5 identity gate: six facts | **Planned** (parallel with P1–P3) | Every fact sourced or explicitly unknown |
+| **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold, a depth-target dry run, five `SERVO` sessions and one two-view fused servo run; stop latency, seating verification and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
+| **P4** | AR5 identity gate: six facts | **In progress** (parallel with P1–P3); read-only xCore probe and an opt-in RT backend with one 1 s hold | Every fact sourced or explicitly unknown |
 | **P5** | AR5 read-only and dual-arm | **Gated** | Dual-arm read-only; plan-only; single-arm L5 |
 | **P6** | Fixed-cell close: lock, evidence, release notes | **Planned** | Per-platform evidence and a new lock |
 | **P7** | Mobile manipulation | **Deferred** | Separate project charter |

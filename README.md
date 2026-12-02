@@ -9,9 +9,56 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## Ecosystem progress (2026-12-01)
+## Ecosystem progress (2026-12-02)
 
-## Ecosystem progress (2026-12-01)
+- **Contracts:** `jcheng-interfaces` **v0.7.0** (additive `SERVO` motion kind
+  and the optional `ethernet_arm` backend control-mode/impedance block;
+  manifest `sha256:6919c437…`; tag `v0.7.0` → `63e21a0`) and **v0.8.0**
+  (generation-bound leases and classified stop kinds —
+  `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`,
+  `LEASE_GENERATION_STALE`; manifest `sha256:bbaf1edc…`; tag `v0.8.0` →
+  `a88d261`) were tagged on 2026-12-02. `jcheng-system`, `jcheng-studio`,
+  `jcheng-applications` and `jcheng-teleop` pin `>=0.8,<0.9`;
+  `jcheng-learning` remains on v0.5.0; mobile, devices, scenarios and
+  simulation remain on v0.3.0; perception keeps its recorded waiver. The ArmPi
+  deployment remains on the signed **v0.2.0** pin.
+- **System runtime (65 mainline commits since 2026-12-01):** generation-bound
+  leases and classified stops, stop-lifecycle ordering and feedback-freshness
+  fixes, CAN health classification with gated TX, observation masks, R8 refill
+  identity/loopback, D19 execution identity, an opt-in D41 ROKAE RT backend
+  (one 1 s hardware hold; RT start stays off by default), bounded idempotency
+  admission and simulator-bridge fixes. The offline suite is 506 tests.
+- **PiPER X:** five supervised `SERVO` sessions (11/11 or 6/6 setpoints at
+  10 Hz; final per-joint error <0.0005 rad) and one two-view fused Cartesian
+  servo run (100/100 setpoints, median 0.1998 s tick, settled 0.84 mm /
+  0.16 deg). The fused run is one run, not a repeatability or grasp claim, and
+  a second probe hit `STEP_LIMIT` at 2.0 deg/tick.
+- **Perception (28 mainline commits since 2026-12-01):** a constant-velocity
+  pose tracker with a ~2x faster edge fit, a 10 Hz moving-target camera-shadow
+  run (100 ms prediction error 0.015 mm median versus ~7 mm for a zero-order
+  hold), an offline tray-target benchmark whose P1 ≤1 px median criterion is
+  **not met**, and the servo-fusion evidence bundle. Camera-only; no arm
+  motion.
+- **Studio and Ops (12 mainline commits each):** Studio adopts v0.8.0, fails
+  closed on unknown device state and serializes device switching, and keeps a
+  latched PiPER stop read-only rather than degraded. Ops adds the host-side,
+  read-only Engineering Ops M1/M1.1/M1.2 evidence plane (97 tests), Pilot 01
+  consolidation and post-pilot transition reports; runtime ops are unchanged.
+- **Devices, applications and teleop:** `jcheng-devices` adds the
+  protocol-aware `device-profile.v2` (protocol/controller/node map, safety
+  envelope, attachment and mount; v1 profiles still load; 134 tests).
+  `jcheng-applications` and `jcheng-teleop` adopt v0.8.0 with no runtime change;
+  teleop fixes stop-and-release on abnormal exit and recorder faults and adds
+  the D17 PICO input adapter.
+- **Learning and research:** learning adds the legacy K27 dual-arm corpus
+  import (A17), the observation-bound refill envelope, the canonical event
+  stream adapter and a normalized acceptance vocabulary. Research publishes a
+  time-quality/clock-domain report; 15 draft reports and 9 experiment records
+  exist, none independently reviewed.
+- **Deployment remains NOT READY.** No real motion or hardware output is
+  authorized by this repository.
+
+## Previous progress (2026-12-01)
 
 - **Baseline 1 is COMPLETE** as an offline integration baseline. Record #40 is
   merged; this is not a v1.0 release, a deployment authorization or a hardware
@@ -94,13 +141,14 @@ not the Baseline 1 record:
 - **Mobile manipulation is P7, deferred.** `jcheng-mobile` stays dormant.
 - **M6 S14 and the ecosystem G8 re-run are retired** with the platform, not
   deferred. S13/S17 remain valid ArmPi evidence.
-- **Contracts:** `jcheng-interfaces` v0.6.0 was tagged on 2026-12-01
-  (`ethernet_arm` profile kind; manifest `sha256:60e9afd2…`). System, studio,
-  applications and teleop pin v0.6.0; learning pins v0.5.0; mobile, devices,
-  scenarios and simulation remain on v0.3.0; perception keeps its waiver. The
-  signed v0.2.0 pin (`afca22…`) remains the deployed contract for the ArmPi
-  runtime. The device registry holds 10 device profiles / 7 capability
-  profiles; the scenario catalog holds three admitted scenarios.
+- **Contracts:** `jcheng-interfaces` v0.7.0 (`SERVO` kind and optional
+  `ethernet_arm` backend) and v0.8.0 (safety generations and classified stop
+  kinds) were tagged on 2026-12-02. System, studio, applications and teleop pin
+  v0.8.0; learning pins v0.5.0; mobile, devices, scenarios and simulation
+  remain on v0.3.0; perception keeps its waiver. The signed v0.2.0 pin
+  (`afca22…`) remains the deployed contract for the ArmPi runtime. The device
+  registry holds 10 device profiles / 7 capability profiles; the scenario
+  catalog holds three admitted scenarios.
 
 The public summary is [`docs/platform-transition.md`](docs/platform-transition.md);
 the architecture is [`docs/architecture.md`](docs/architecture.md). No dates are
@@ -161,7 +209,8 @@ promised.
 | [ROADMAP.md](ROADMAP.md) | Ecosystem milestones M0–M8, Baseline 1 and current state |
 | [CHANGELOG.md](CHANGELOG.md) | Ecosystem-level change record |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | Ecosystem acceptance status and evidence |
-| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | Earlier machine-readable acceptance (history) |

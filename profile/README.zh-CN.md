@@ -123,11 +123,11 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.1.0；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.2.0；M1 基础设施 + M3 Mock 闭环；K27 导入与补料 |
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.3.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
-| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.1.0；10 个设备 / 7 个能力；协议感知 v2；离线 |
+| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.2.0；10 个设备 / 7 个能力；协议感知 v2；离线 |
 | [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.10.0；设备优先工作区；M4 受监督 step 通过；v0.8.0 pin |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.1.0；v0.8.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 域 43 上的多机器人被控对象 | v0.1.0；Mock 已验证，Gazebo 部分 |
-| [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | 声明式场景库与校验 | v0.1.0；3 个场景；8 个 Schema；仅离线 |
+| [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | 声明式场景库与校验 | v0.1.1；3 个场景；8 个 Schema；仅离线 |
 | [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | 只读基准框架与报告 | v0.1.0；合成自测；结论不确定 |
 | [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | 健康检查、看门狗、服务自愈 | v0.1.0；ArmPi 已部署；Engineering Ops 证据面；探针为 legacy |
 | [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | 文献、根因、实验设计与报告 | v0.1.0；15 份草案、9 份实验记录；无产品结论 |
@@ -149,8 +149,8 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 移动底盘 | `jcheng-mobile` | 0.1.0 | 静态 `/scan`、`/odom`、`/map` | **实验性 · 休眠** |
 | 学习 | `jcheng-learning` | 0.2.0 | M1 数据集契约；正式 M2 SmolVLA checkpoint + seed-0 复跑 + 留出评估（benchmark 不确定）；M3 Mock 闭环；K27 导入与补料包络 | **实验性 · 离线** |
 | 遥操作 | `jcheng-teleop` | 0.3.0 | M1 ROS-free 核心；Mock / 仿真 L3；异常退出停止/释放；D17 PICO 适配器 | **实验性 · 离线** |
-| 设备库 | `jcheng-devices` | 0.1.0 | 10 个设备 / 7 个能力；协议感知 v2；校验器与 CI | **实验性 · 离线** |
-| 场景库 | `jcheng-scenarios` | 0.1.0 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
+| 设备库 | `jcheng-devices` | 0.2.0 | 10 个设备 / 7 个能力；协议感知 v2；校验器与 CI | **实验性 · 离线** |
+| 场景库 | `jcheng-scenarios` | 0.1.1 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
 | 仿真 | `jcheng-simulation` | 0.1.0 | 域 43；Mock 已验证，Gazebo 部分 | **实验性 · 离线** |
 | 操作台 | `jcheng-studio` | 0.10.0 | 设备优先工作区；M4 受监督 `JOINT_STEP` 通过；失败关闭切换 | **实验性 · 部分硬件** |
 | 任务编排 | `jcheng-applications` | 0.1.0 | v0.8.0 契约；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试 | **实验性 · 无硬件** |

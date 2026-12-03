@@ -29,9 +29,9 @@ Releases with `SHA256SUMS`; neither is published.
 |---|---|---|
 | L1 contracts | `jcheng-interfaces` | 0.8.0 (`v0.8.0`) |
 | L2 runtime | `jcheng-system` | 0.3.0 |
-| L3 capabilities | perception 0.2.0, mobile 0.1.0, teleop 0.4.0, learning 0.2.0, devices 0.2.0, manipulation 1.0.0 (frozen) | mixed |
+| L3 capabilities | perception 0.2.0, mobile 0.1.0, teleop 0.4.0, learning 0.3.0, devices 0.2.0, manipulation 1.0.0 (frozen) | mixed |
 | L4 applications | studio 0.11.0, applications 0.2.0 | mixed |
-| Side planes | scenarios 0.1.1, simulation 0.1.0, benchmark 0.2.0, research 0.1.0, ops 0.1.0 | mixed |
+| Side planes | scenarios 0.1.1, simulation 0.2.0, benchmark 0.2.0, research 0.1.0, ops 0.1.0 | mixed |
 
 The ecosystem version is deliberately **not** the maximum or minimum of the
 repository versions. It follows the roadmap phase: 0.3.0 is "initial hardware
@@ -54,6 +54,24 @@ Wave C and D release candidates merged: `jcheng-studio` 0.11.0,
 `jcheng-simulation` 0.2.0 remain open PRs. No tag or Release was created for
 these versions; the manifest pins the current main commits.
 
+## Tags recorded (2026-12-03)
+
+| Repository | Tag | Commit |
+|---|---|---|
+| `jcheng-devices` | `v0.2.0` | `d5ec428` |
+| `jcheng-scenarios` | `v0.1.1` | `370b5a5` |
+| `jcheng-benchmark` | `v0.2.0` | `db281be` |
+| `jcheng-applications` | `v0.2.0` | `b3f1bca` |
+| `jcheng-teleop` | `v0.4.0` | `b696eac` |
+| `jcheng-learning` | `v0.3.0` | `5c31ed3` |
+| `jcheng-simulation` | `v0.2.0` | `faf7e12` |
+| `jcheng-studio` | `v0.11.0` | `89e32ef` |
+| `jcheng-system` | `v0.3.0` | `4e33e69` |
+
+Each tag has a draft GitHub Release with `SHA256SUMS`; none is published.
+Studio and system main carry one post-tag commit each; the manifest pins main
+and records the tag as the rollback reference.
+
 ## Known limitations (release blockers)
 
 1. No cross-repository release QA; every repository acceptance is self-assessed
@@ -65,7 +83,7 @@ these versions; the manifest pins the current main commits.
 5. Five consumers pin an older interfaces release (0.3 or 0.5).
 6. ~~`jcheng-devices` and `jcheng-scenarios` declare a `system_api` range that
    excludes the current API `0.1.0`.~~ Fixed on 2026-12-03.
-7. No Git tags exist for 8 of 16 repositories.
+7. Perception, mobile and research remain untagged; all other repositories now carry a SemVer tag.
 
 ## Promotion rule
 

@@ -5,7 +5,7 @@
   "channel": "release-candidate",
   "generated_from": {
     "source": "manual reconciliation REVR-01; schema jcheng-ops release/manifest (read-only)",
-    "audited_at": "2026-12-03T04:00:00Z",
+    "audited_at": "2026-12-03T05:10:00Z",
     "git_baseline": "remote-default",
     "predecessor": "docs/baseline1/42-baseline1-manifest.md"
   },
@@ -13,7 +13,7 @@
     {
       "repository": "jcheng-interfaces",
       "repository_version": "0.8.0",
-      "git_tag": "v0.8.0",
+      "git_tag": null,
       "commit_sha": "be465b5a432a0cb415af8acd04a24ddcaed7f3ab",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
@@ -31,13 +31,13 @@
         "ACCEPTANCE.md"
       ],
       "deployment_readiness": "not_applicable",
-      "rollback_reference": "v0.2.0"
+      "rollback_reference": "v0.8.0"
     },
     {
       "repository": "jcheng-system",
       "repository_version": "0.3.0",
-      "git_tag": "v0.1.0",
-      "commit_sha": "4e33e693d8da48a98b31d58a54d5ce66031c413b",
+      "git_tag": null,
+      "commit_sha": "cb419f130e25145b981fa0667e56bb6be9cc2104",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
       "dependency_constraints": {
@@ -64,13 +64,13 @@
         "e2e/reports/20261128_piper_readonly"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": "v0.1.0"
+      "rollback_reference": "v0.3.0"
     },
     {
       "repository": "jcheng-perception",
       "repository_version": "0.2.0",
       "git_tag": null,
-      "commit_sha": "187c96488cb13157d0cae0285e1b73f52222d264",
+      "commit_sha": "e1b51d3ff06250b75fdb5fa546ce2952d0bee1ad",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
@@ -99,7 +99,7 @@
     {
       "repository": "jcheng-manipulation",
       "repository_version": "1.0.0",
-      "git_tag": "v1.0.0",
+      "git_tag": null,
       "commit_sha": "8bd58f23dea03c689ddf17761d075d7eca70d072",
       "contract_version": null,
       "contract_hash": null,
@@ -153,7 +153,7 @@
       "repository": "jcheng-studio",
       "repository_version": "0.11.0",
       "git_tag": null,
-      "commit_sha": "89e32efb1c13b47238f6b83f3ac4e67b1cc44ee0",
+      "commit_sha": "199aa993c016f9e2c6dcc529a2d8d291aaaff129",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
       "dependency_constraints": {
@@ -179,12 +179,12 @@
         "evidence/20261126_gateway_ws"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": null
+      "rollback_reference": "v0.11.0"
     },
     {
       "repository": "jcheng-teleop",
       "repository_version": "0.4.0",
-      "git_tag": "v0.3.0",
+      "git_tag": "v0.4.0",
       "commit_sha": "b696eacd558ad30099eada8678c3af1b0b139c5a",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
@@ -205,13 +205,13 @@
         "evidence/20261127_m8_authority"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": "v0.3.0"
+      "rollback_reference": "v0.4.0"
     },
     {
       "repository": "jcheng-learning",
-      "repository_version": "0.2.0",
-      "git_tag": null,
-      "commit_sha": "19a1c35def73cc0fdd2fababf0bad44e39a09735",
+      "repository_version": "0.3.0",
+      "git_tag": "v0.3.0",
+      "commit_sha": "5c31ed3b8bb3c97627ed5c2155fc6089ed835555",
       "contract_version": "0.5.0",
       "contract_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
       "dependency_constraints": {
@@ -232,12 +232,12 @@
         "evidence/20261126_m1"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": null
+      "rollback_reference": "v0.3.0"
     },
     {
       "repository": "jcheng-applications",
       "repository_version": "0.2.0",
-      "git_tag": null,
+      "git_tag": "v0.2.0",
       "commit_sha": "b3f1bcab2fb0de26f8cf7bc6595439d69bf48b57",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
@@ -261,7 +261,7 @@
         "evidence/20261127_m4_target"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": null
+      "rollback_reference": "v0.2.0"
     },
     {
       "repository": "jcheng-devices",
@@ -292,7 +292,7 @@
         "evidence/20261128_agilex_piper_x"
       ],
       "deployment_readiness": "not_applicable",
-      "rollback_reference": null
+      "rollback_reference": "v0.2.0"
     },
     {
       "repository": "jcheng-scenarios",
@@ -320,13 +320,13 @@
         "evidence/integration_20261201_reagent_pick_place"
       ],
       "deployment_readiness": "not_applicable",
-      "rollback_reference": "v0.1.0"
+      "rollback_reference": "v0.1.1"
     },
     {
       "repository": "jcheng-simulation",
-      "repository_version": "0.1.0",
-      "git_tag": null,
-      "commit_sha": "8a46e830db4bf379760e53cf609644aba581687a",
+      "repository_version": "0.2.0",
+      "git_tag": "v0.2.0",
+      "commit_sha": "faf7e12e49cd3d2322cbe680004f7360ff642751",
       "contract_version": "0.3.0",
       "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
       "dependency_constraints": {
@@ -352,12 +352,12 @@
         "evidence/20261126_multi_robot_engine"
       ],
       "deployment_readiness": "not_applicable",
-      "rollback_reference": null
+      "rollback_reference": "v0.2.0"
     },
     {
       "repository": "jcheng-benchmark",
       "repository_version": "0.2.0",
-      "git_tag": "v0.1.0",
+      "git_tag": "v0.2.0",
       "commit_sha": "db281be6aa0c31c72b96ebb4ab344c1412514335",
       "contract_version": null,
       "contract_hash": null,
@@ -373,7 +373,7 @@
         "evidence/host_benchmark_20261117_session4"
       ],
       "deployment_readiness": "not_applicable",
-      "rollback_reference": "v0.1.0"
+      "rollback_reference": "v0.2.0"
     },
     {
       "repository": "jcheng-research",
@@ -400,8 +400,8 @@
     {
       "repository": "jcheng-ops",
       "repository_version": "0.1.0",
-      "git_tag": "v0.1.0",
-      "commit_sha": "f94e93cdad0a7eb3df24f602965471abb37def1a",
+      "git_tag": null,
+      "commit_sha": "0dcf04ecb35d70b68df223ca240bd2b70401e7f0",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
@@ -424,7 +424,7 @@
       "repository": ".github",
       "repository_version": "0.0.0-governance",
       "git_tag": null,
-      "commit_sha": "5169fd649876dcbb59742b67219b45fb97737fd7",
+      "commit_sha": "969505ac21a5b0f680357fb32a8dc9cef3f5f35c",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},

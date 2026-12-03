@@ -13,6 +13,11 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Release tags (2026-12-03):** annotated tags created for devices `v0.2.0`,
+  scenarios `v0.1.1`, benchmark `v0.2.0`, applications `v0.2.0`, teleop
+  `v0.4.0`, learning `v0.3.0`, simulation `v0.2.0`, studio `v0.11.0` and system
+  `v0.3.0`, each with a draft Release and `SHA256SUMS`. No Release is published.
+
 - **Wave C/D release preparation (2026-12-03):** studio 0.11.0, teleop 0.4.0,
   applications 0.2.0, benchmark 0.2.0, system 0.3.0 and perception 0.2.0 merged
   as release candidates; learning 0.3.0 and simulation 0.2.0 remain open. The

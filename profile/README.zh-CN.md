@@ -120,7 +120,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | 安全、权威、运动、硬件桥、网关 | 0.3.0；ArmPi 范围已验证；PiPER P2 + 受监督 P3/SERVO 证据 |
 | [`jcheng-manipulation`](https://github.com/JCHENG-Robotics/jcheng-manipulation) | L3 | 冻结的 `v1.0.0` 实验基线与证据 | 冻结；MIT；只读参考 |
 | [`jcheng-mobile`](https://github.com/JCHENG-Robotics/jcheng-mobile) | L3 | 移动底盘：激光里程计、SLAM、Nav2 意图 | v0.1.0；静态启动；休眠 |
-| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.2.0；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
+| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.2.0（`v0.2.0`）；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.3.0；M1 基础设施 + M3 Mock 闭环；K27 导入与补料 |
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.4.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.2.0；10 个设备 / 7 个能力；协议感知 v2；离线 |

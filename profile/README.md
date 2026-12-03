@@ -78,7 +78,7 @@ for the schema and channels.
 |---|---|---|---|
 | `jcheng-interfaces` | 0.8.0 | `v0.8.0` | verified (contracts) |
 | `jcheng-system` | 0.3.0 | `v0.3.0` | partially verified (single-session hardware) |
-| `jcheng-perception` | 0.2.0 | none | partially verified (single-session hardware) |
+| `jcheng-perception` | 0.2.0 | `v0.2.0` | partially verified (single-session hardware) |
 | `jcheng-manipulation` | 1.0.0 | `v1.0.0` | verified (frozen baseline) |
 | `jcheng-mobile` | 0.1.0 | none | partially verified (static only) |
 | `jcheng-studio` | 0.11.0 | `v0.11.0` | partially verified |

@@ -13,6 +13,11 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Perception tag (2026-12-03):** `jcheng-perception v0.2.0` annotated tag
+  created at `5966847`, with a draft Release and `SHA256SUMS`. The interfaces
+  waiver is retained by owner decision and recorded in the manifest; no
+  contract or runtime change.
+
 - **Manifest sync (2026-12-03):** refreshed `.github`, `jcheng-system`,
   `jcheng-studio` and `jcheng-ops` entries to their current mains. The ops entry
   now includes the repository version-source policy (`release-policy.yaml`)

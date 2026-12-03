@@ -112,18 +112,22 @@ The following are **not claimed**:
   (51 episodes); the formal M2 run produced a hashed SmolVLA checkpoint and a
   held-out evaluation, but the benchmark gate is inconclusive and there is no
   policy-quality claim. M3 intent is mock/local only; no policy has run on
-  hardware.
+  hardware. The 2026-12-03 K27 annotation extra is offline, ships no weights or
+  datasets, and its YOLO-World detector is AGPL-3.0 and opt-in.
 - **Teleoperation.** M0/M1 and mock/simulation only; no hardware streaming. The
   2026-12-02 abnormal-exit stop/release fixes and PICO adapter are offline tests.
 - **Simulation.** Offline domain 43; Gazebo partial; no ore-sorting world asset.
-- **Studio / applications.** Studio v0.10.0 has device-first workspaces, a
-  partially verified PiPER replay and 2026-12-02 fail-closed device switching;
-  applications has an offline reference and an eight-case mock task. Neither
-  has a hardware acceptance.
+- **Studio / applications.** Studio v0.11.0 has device-first workspaces, a
+  partially verified PiPER replay, 2026-12-02 fail-closed device switching and
+  the 2026-12-03 removal of the independent camera preview relay; applications
+  v0.2.0 has an offline reference and an eight-case mock task. Neither has a
+  hardware acceptance.
 - **PiPER X / AR5.** PiPER P2 is read-only; P3 has one single-trial pick/place
   pass and one failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`,
-  one lease-loss hold, five `SERVO` sessions and one two-view fused servo run,
-  with no stop-latency, seating-verification or repeatable pick/place result.
+  one lease-loss hold, five `SERVO` sessions and one two-view fused servo run;
+  the 2026-12-03 20 Hz servo stream is offline/test-only, with no hardware
+  streaming result. There is no stop-latency, seating-verification or
+  repeatable pick/place result.
   AR5 has registry profiles, a read-only xCore probe, an opt-in RT backend with
   one 1 s hold and a dual-arm profile; its identity gate and motion claim
   remain open.
@@ -131,6 +135,10 @@ The following are **not claimed**:
   teleop pin it, learning remains on v0.5.0, mobile/devices/scenarios/simulation
   on v0.3.0, and the ArmPi runtime on v0.2.0. The generation and stop-kind
   fields are transported but not exercised on hardware.
+- **Release candidates are not authorization.** The 2026-12-03 ecosystem
+  candidate `0.3.0-rc.1` and the ten repository tags are records for a
+  validated offline/mock combination. They create no deployment authority and
+  no GitHub Release; post-tag main commits are not contained in the tags.
 
 ### 5.3 Deployment gaps
 

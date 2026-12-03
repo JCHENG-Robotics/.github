@@ -69,7 +69,7 @@
 <text x="64" y="892" font-size="11" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">Side planes</text>
 <rect x="160" y="198" width="494" height="64" rx="9" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="173" y="220" font-size="14.5" fill="#0F1720" font-weight="650" text-anchor="start" opacity="1.0">jcheng-studio</text>
-<text x="641" y="220" font-size="9.5" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">0.10.0</text>
+<text x="641" y="220" font-size="9.5" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">0.11.0</text>
 <text x="173" y="238" font-size="9.8" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">operator console · sessions · replay</text>
 <circle cx="176" cy="248" r="3.5" fill="#1F5FE0"/>
 <text x="186" y="252" font-size="8.8" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="0.5" opacity="1.0">OFFLINE VERIFIED</text>
@@ -128,7 +128,7 @@
 <text x="296" y="540" font-size="10" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">sole runtime authority</text>
 <rect x="1000" y="524" width="98" height="22" rx="11.0" fill="#E6F4EA" opacity="1.0"/>
 <text x="1008" y="538.42" font-size="9.5" fill="#1A7F37" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">SCOPE VERIFIED</text>
-<text x="1162" y="540" font-size="9.5" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">0.3.0-dev0</text>
+<text x="1162" y="540" font-size="9.5" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">0.3.0</text>
 <rect x="178" y="556" width="235" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="188" y="570" font-size="11.5" fill="#0F1720" font-weight="650" text-anchor="start" class="mono" opacity="1.0">gateway</text>
 <text x="188" y="584" font-size="8.8" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">HTTP/WS only</text>

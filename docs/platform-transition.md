@@ -1,11 +1,11 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-02.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-03.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
 >
-> **Progress note (2026-12-02).** `jcheng-interfaces` v0.5.0 was tagged on
+> **Progress note (2026-12-03).** `jcheng-interfaces` v0.5.0 was tagged on
 > 2026-11-30 (`SkillIntent`; `sha256:d2185f40…`), v0.6.0 on 2026-12-01
 > (`ethernet_arm`; `sha256:60e9afd2…`), and v0.7.0 (`SERVO` and the
 > `ethernet_arm` backend; `sha256:6919c437…`) and v0.8.0 (generation-bound
@@ -18,8 +18,12 @@
 > 2026-12-02: one single-trial pick/place passed and a later tray retry failed
 > at the seat; 10/10 hover repeats, one clean 3.0 s `JOINT_STEP`, a mid-motion
 > lease-loss hold, a depth-target dry run, five `SERVO` sessions and one
-> two-view fused Cartesian servo run are recorded. Stop latency, seating
-> verification and repeatability are not measured. AR5/AR5L/AR5R profiles carry
+> two-view fused Cartesian servo run are recorded. On 2026-12-03 the ecosystem
+> recorded candidate `0.3.0-rc.1` (no stable release), release-candidate tags
+> for the ten product repositories, and an opt-in gateway-hosted 20 Hz servo
+> stream in `jcheng-system` (offline, no hardware streaming run); perception
+> also extended the wrist kinematic package into the j4 band. Stop latency,
+> seating verification and repeatability are not measured. AR5/AR5L/AR5R profiles carry
 > official URDF data with `data_status: partial`; a read-only xCore joint-state
 > probe ran on both controllers and an opt-in RT backend held one 1 s
 > impedance pose, but the six-fact identity gate remains open and there is no
@@ -50,7 +54,7 @@ continue to evolve. `jcheng-manipulation` stays `Frozen` at `v1.0.0`.
 | `jcheng-system/deploy/armpi-ultra/` | Frozen banner | Files and image lock retained |
 | `jcheng-ops` ArmPi probes | `legacy` | No new installs |
 | `jcheng-mobile` | `Experimental`, dormant | No chassis work in P0–P6; P7 is deferred |
-| PiPER X | **P2 read-only + supervised P3 evidence** | Two CAN channels; leader read-only; one single-trial pick/place pass, a failed tray retry, 10/10 hovers and a clean `JOINT_STEP` recorded |
+| PiPER X | **P2 read-only + supervised P3 evidence** | Two CAN channels; leader read-only; one single-trial pick/place pass, a failed tray retry, 10/10 hovers and a clean `JOINT_STEP` recorded; five `SERVO` sessions and one fused run; 20 Hz servo stream and wrist j4 extension offline only |
 | AR5 | **Read-only xCore probe / identity gate** | No realtime slice, URDF qualification, calibration or motion before P4/P5 |
 
 ## 3. What the ArmPi freeze retains
@@ -173,7 +177,7 @@ the `rokae.ar5*` registry entries or claim dual-arm capability.
 | **P0** | ArmPi freeze; motion-authority revocation | **In progress** | Freeze record; read-only demo; publisher set recorded |
 | **P1** | Contracts: v0.3.0, then v0.5.0–v0.8.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30), v0.6.0 (2026-12-01), v0.7.0 and v0.8.0 (2026-12-02) tagged; system/studio/applications/teleop on v0.8.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
 | **P2** | PiPER X read-only: two CAN channels, zero writes | **In progress** | 30 min read-only; `writes=0`; SDK agreement |
-| **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold, a depth-target dry run, five `SERVO` sessions and one two-view fused servo run; stop latency, seating verification and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
+| **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold, a depth-target dry run, five `SERVO` sessions and one two-view fused servo run; 2026-12-03 adds an opt-in gateway-hosted 20 Hz servo stream (offline only) and a wrist j4 extension; stop latency, seating verification, streaming and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
 | **P4** | AR5 identity gate: six facts | **In progress** (parallel with P1–P3); read-only xCore probe and an opt-in RT backend with one 1 s hold | Every fact sourced or explicitly unknown |
 | **P5** | AR5 read-only and dual-arm | **Gated** | Dual-arm read-only; plan-only; single-arm L5 |
 | **P6** | Fixed-cell close: lock, evidence, release notes | **Planned** | Per-platform evidence and a new lock |

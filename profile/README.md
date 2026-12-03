@@ -45,11 +45,11 @@ Two rules have not changed:
 | Area | State | Evidence / next step |
 |---|---|---|
 | **Frozen baseline** | **Frozen** — `jcheng-manipulation v1.0.0` @ `b3411e4`; MIT; baseline full G8 recorded 2026-11-23 | Scoped L5 hardware evidence on one ArmPi Ultra; the platform as a whole was never validated end to end. [Evidence](#experimental-evidence) |
-| **Platform** | **ArmPi Ultra: Frozen** (2026-11-28) · **PiPER X: P2 read-only + supervised P3 evidence** · **AR5: read-only xCore probe / identity gate** | One single-trial PiPER pick/place passed and a tray retry failed at the seat; 10/10 hover repeats, a clean 3.0 s `JOINT_STEP`, a lease-loss hold and a depth-target dry run are recorded; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz) and one two-view fused run (100/100, 5 Hz, settled 0.84 mm / 0.16 deg) are single-run evidence; stop latency, seating verification and repeatability are unmeasured. [Transition](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
+| **Platform** | **ArmPi Ultra: Frozen** (2026-11-28) · **PiPER X: P2 read-only + supervised P3 evidence** · **AR5: read-only xCore probe / identity gate** | One single-trial PiPER pick/place passed and a tray retry failed at the seat; 10/10 hover repeats, a clean 3.0 s `JOINT_STEP`, a lease-loss hold and a depth-target dry run are recorded; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz) and one two-view fused run (100/100, 5 Hz, settled 0.84 mm / 0.16 deg) are single-run evidence; 2026-12-03 adds an opt-in gateway-hosted 20 Hz servo stream (offline, 19 tests) and a wrist j4 kinematic extension; stop latency, seating verification, streaming and repeatability are unmeasured. [Transition](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
 | **Ecosystem Baseline 1** | **Offline integration: COMPLETE** (record #40 merged) | `BASELINE 1 COMPLETE: YES` · `DEPLOYMENT READY: NO`. [Record](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) |
 | **Ecosystem release** | **No stable release.** Candidate `0.3.0-rc.1` (release-candidate, partially verified) | Records the validated cross-repository combination, not a product claim. [Manifest](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.json) · [Notes](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md) |
 | **Contracts** | `jcheng-interfaces v0.8.0` tagged 2026-12-02 (safety generations and classified stop kinds), after v0.7.0 (`SERVO` + `ethernet_arm` backend); **system, studio, applications and teleop pin v0.8.0**; learning pins v0.5.0, mobile/devices/scenarios/simulation v0.3.0; **v0.2.0 remains the signed ArmPi deployment pin** | Baseline 1 was recorded against v0.2.0; perception carries a waiver; the generation fields are not yet exercised on hardware. [Contracts](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
-| **Runtime** | `jcheng-system 0.3.0-dev0` — ArmPi M4/M5.2/S13/S17 verified; PiPER P2 read-only and supervised P3 evidence; 2026-12-02 adds generation leases, CAN health, observation masks, refill and an opt-in ROKAE RT backend; R3 streaming is offline-only | One single-trial pick/place, 10/10 hovers, five `SERVO` sessions and one fused run; no production deployment. [System](https://github.com/JCHENG-Robotics/jcheng-system) |
+| **Runtime** | `jcheng-system 0.3.0` — ArmPi M4/M5.2/S13/S17 verified; PiPER P2 read-only and supervised P3 evidence; 2026-12-02 adds generation leases, CAN health, observation masks, refill and an opt-in ROKAE RT backend; 2026-12-03 adds the ROS-free 20 Hz `ServoStream` core and an opt-in gateway-hosted host; R3 and the 20 Hz stream are offline-only | One single-trial pick/place, 10/10 hovers, five `SERVO` sessions and one fused run; no 20 Hz hardware run; no production deployment. [System](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **Capabilities** | Perception, mobile, learning, teleop, devices, scenarios, simulation, studio, applications — **Experimental** | Strongest evidence per repository is in the [capability matrix](#core-capabilities). |
 | **Deployment** | **Not ready** — PiPER P3 is single-run (no stop-latency, seating or repeatability), the base bridge and certificate-based DDS authority are absent, and the target cell has no bench/hardware acceptance | This is not a production system. |
 | **Safety** | **No certification.** No e-stop, brake, independent encoder, torque sensing or self-collision model | A software stop is a hold/zero command, not a safety-rated stop. |
@@ -95,6 +95,15 @@ for the schema and channels.
 > This table is derived from the candidate manifest. If a module version changes,
 > the manifest is regenerated; the profile is not edited independently.
 
+**2026-12-03 progress beyond the tags.** The tags are release candidates, not a
+published or production release. Post-tag main adds an opt-in gateway-hosted
+20 Hz servo stream in `jcheng-system` (offline, no hardware streaming run), a
+wrist j4 kinematic extension and preview-service retirement in perception, the
+JCR identity standard v0.2.0 in devices, the optional K27 annotation extra in
+learning, the PiPER X MuJoCo pipeline in simulation, and read-only
+5090/π₀.₅-RLT/Thor source records in research. `jcheng-interfaces` reconciled
+its stale `pyproject.toml` to `0.8.0` without changing the contract hash.
+Deployment remains **NOT READY**.
 
 ## Ecosystem Architecture
 
@@ -140,20 +149,20 @@ Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/W
 |---|---|---|---|
 | [`.github`](https://github.com/JCHENG-Robotics/.github) | L0 | Governance, templates, reusable CI, ecosystem records | M1 complete; documentation standard v1.0 |
 | [`jcheng-interfaces`](https://github.com/JCHENG-Robotics/jcheng-interfaces) | L1 | ROS IDL, HTTP/WS schemas, contract hashes | v0.8.0 tagged; system/studio/applications/teleop pin it; v0.2.0 ArmPi pin |
-| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | Safety, authority, motion, hardware bridge, gateway | 0.3.0-dev0; ArmPi scopes verified; PiPER P2 + supervised P3/SERVO evidence |
+| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | Safety, authority, motion, hardware bridge, gateway | 0.3.0; ArmPi scopes verified; PiPER P2 + supervised P3/SERVO evidence; 20 Hz servo stream offline |
 | [`jcheng-manipulation`](https://github.com/JCHENG-Robotics/jcheng-manipulation) | L3 | Frozen `v1.0.0` experimental baseline and evidence | Frozen; MIT; read-only reference |
 | [`jcheng-mobile`](https://github.com/JCHENG-Robotics/jcheng-mobile) | L3 | Mobile base: laser odometry, SLAM, Nav2 intent | v0.1.0; static bring-up; dormant |
-| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | Distributed edge/GPU perception, advisory poses | v0.2.0; partial; depth target + one dual-view run + 2026-12-02 tracker/shadow |
-| [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | Datasets, offline training and policy artifacts | v0.2.0; M1 infrastructure + M3 mock loop; K27 import and refill |
+| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | Distributed edge/GPU perception, advisory poses | v0.2.0 tagged; partial; depth target + one dual-view run + 2026-12-02 tracker/shadow + 2026-12-03 wrist j4 |
+| [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | Datasets, offline training and policy artifacts | v0.3.0; M1 infrastructure + M3 mock loop; K27 import, annotation and refill |
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | Operator input to bounded, lease-gated intent | v0.4.0; M0/M1 + mock intake; abnormal-exit fixes; no hardware |
-| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | Declarative device and capability profiles | v0.2.0; 10 profiles / 7 capabilities; protocol-aware v2; offline |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.11.0; device-first workspaces; M4 supervised step passed; v0.8.0 pin |
+| [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | Declarative device and capability profiles | v0.2.0; 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; offline |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.11.0; device-first workspaces; M4 supervised step passed; preview relay removed; v0.8.0 pin |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Recipe validation, deterministic planning, fail-closed intent | v0.2.0; v0.8.0 contract, offline reference and 8-case mock task; no hardware |
-| [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Multi-robot plant on domain 43 | v0.1.0; mock verified, Gazebo partial |
+| [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Multi-robot plant on domain 43 | v0.2.0; mock verified, Gazebo partial; PiPER X MuJoCo pipeline absorbed post-tag |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | Declarative scenario catalog and validation | v0.1.1; 3 scenarios; 8 schemas; offline only |
 | [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | Read-only benchmark harness and reports | v0.2.0; synthetic self-test; inconclusive |
 | [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | Health checks, watchdog, service self-healing | v0.1.0; deployed on ArmPi; Engineering Ops evidence plane; probes legacy |
-| [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | Literature, root cause, experiment design and reports | v0.1.0; 15 draft reports, 9 experiment records; no product claim |
+| [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | Literature, root cause, experiment design and reports | v0.1.0; 18 draft reports, 12 experiment records; 5090/RLT/Thor records; no product claim |
 
 `jcheng-design`, `jcheng-system-r5`, `jcheng-system-v020` and `jcheng-ecosystem-bootstrap` are working checkouts or staging; `jcheng-mobile-bench` is a non-git bench sandbox. None is a repository in the runtime or release matrix.
 
@@ -166,20 +175,20 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 | Capability | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|---|
 | Manipulation baseline | `jcheng-manipulation` | 1.0.0 | L5 full G8 on ArmPi; intervention 24/24 in both paired trials | **Frozen baseline** |
-| System runtime | `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only and supervised P3 (one pick/place pass, failed tray retry, 10/10 hovers, clean `JOINT_STEP`, five `SERVO` sessions, one fused servo run) | **Experimental · scoped hardware** |
+| System runtime | `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only and supervised P3 (one pick/place pass, failed tray retry, 10/10 hovers, clean `JOINT_STEP`, five `SERVO` sessions, one fused servo run); 20 Hz servo stream offline | **Experimental · scoped hardware** |
 | Contracts | `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi deployment pin | **Verified contract · migration** |
-| Perception | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | **Experimental · partial** |
+| Perception | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; wrist j4 extension; offline tray benchmark (P1 not met) | **Experimental · partial** |
 | Mobile base | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | **Experimental · dormant** |
-| Learning | `jcheng-learning` | 0.2.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock closed loop; K27 import and refill envelope | **Experimental · offline** |
+| Learning | `jcheng-learning` | 0.3.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock closed loop; K27 import, annotation and refill envelope | **Experimental · offline** |
 | Teleoperation | `jcheng-teleop` | 0.4.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | **Experimental · offline** |
-| Device library | `jcheng-devices` | 0.2.0 | 10 profiles / 7 capabilities; protocol-aware v2; validator and CI | **Experimental · offline** |
+| Device library | `jcheng-devices` | 0.2.0 | 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; validator and CI | **Experimental · offline** |
 | Scenario catalog | `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline only; 12-01 task record | **Experimental · offline** |
-| Simulation | `jcheng-simulation` | 0.1.0 | Domain 43; mock verified, Gazebo partial | **Experimental · offline** |
-| Operator console | `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching | **Experimental · partial hardware** |
+| Simulation | `jcheng-simulation` | 0.2.0 | Domain 43; mock verified, Gazebo partial; PiPER X MuJoCo pipeline (post-tag) | **Experimental · offline** |
+| Operator console | `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed | **Experimental · partial hardware** |
 | Task orchestration | `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | **Experimental · no hardware** |
 | Benchmark | `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | **Inconclusive** |
 | Operations | `jcheng-ops` | 0.1.0 | Guards installed and verified; Engineering Ops M1.2 evidence plane; watchdog never fired | **Deployed · legacy** |
-| Research | `jcheng-research` | 0.1.0 | 15 draft reports; 9 experiment records; none reviewed | **Experimental · no product claim** |
+| Research | `jcheng-research` | 0.1.0 | 18 draft reports; 12 experiment records; 5090/RLT/Thor source records; none reviewed | **Experimental · no product claim** |
 
 ### Data collection and robot learning
 
@@ -312,7 +321,7 @@ The platform has **no hardware e-stop, brake, independent encoder, torque sensin
 - **Residual unverified items.** S7 stale-state injection and S9 runtime publisher detection remain unverified.
 - **PiPER P3 is partial.** One single-trial pick/place passed and a later tray retry failed at the seat; 10/10 hover repeats, one clean `JOINT_STEP`, one lease-loss hold, a depth-target dry run, five `SERVO` sessions and one fused servo run are recorded. There is no stop-latency, seating-verification or repeatable pick/place result, and the deployed gateway needs the current fix.
 - **Contract re-pin pending.** v0.8.0 is tagged; system, studio, applications and teleop pin it, learning remains on v0.5.0, mobile/devices/scenarios/simulation on v0.3.0, and the ArmPi runtime on v0.2.0. The generation and stop-kind fields are transported but not exercised on hardware.
-- **Partial capabilities.** Mobile has only a static bring-up and is dormant; perception has one dual-view run, a depth target, a camera-only tracker/shadow run and a wrist depth reader that can still wedge; devices and scenarios are declarations only; benchmark has no suite result; ops has never fired its watchdog in a real wedge; research reports are unreviewed drafts.
+- **Partial capabilities.** Mobile has only a static bring-up and is dormant; perception has one dual-view run, a depth target, a camera-only tracker/shadow run, a wrist j4 extension and a wrist depth reader that can still wedge; the system 20 Hz servo stream and the devices JCR identity are offline/test-only; learning K27 annotation is offline with an AGPL-3.0 opt-in detector; simulation's MuJoCo pipeline is post-tag and unvalidated on hardware; devices and scenarios are declarations only; benchmark has no suite result; ops has never fired its watchdog in a real wedge; research reports are unreviewed drafts, including the 5090/RLT/Thor source records.
 - **License status.** The frozen baseline and `jcheng-mobile` carry MIT (mobile retained pending review). **14 repositories — including this one — have no `LICENSE`** and grant no reuse until the review closes. See [license status](https://github.com/JCHENG-Robotics/.github/blob/main/docs/safety-and-limitations.md#8-license-status).
 
 ### Governance

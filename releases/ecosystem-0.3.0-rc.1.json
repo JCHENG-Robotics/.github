@@ -5,7 +5,7 @@
   "channel": "release-candidate",
   "generated_from": {
     "source": "manual reconciliation REVR-01; schema jcheng-ops release/manifest (read-only)",
-    "audited_at": "2026-12-03T06:00:00Z",
+    "audited_at": "2026-12-03T06:40:00Z",
     "git_baseline": "remote-default",
     "predecessor": "docs/baseline1/42-baseline1-manifest.md"
   },
@@ -69,8 +69,8 @@
     {
       "repository": "jcheng-perception",
       "repository_version": "0.2.0",
-      "git_tag": null,
-      "commit_sha": "e1b51d3ff06250b75fdb5fa546ce2952d0bee1ad",
+      "git_tag": "v0.2.0",
+      "commit_sha": "5966847695236978bf513b4f633b1b00493a40ac",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
@@ -82,10 +82,10 @@
         "reagent_transfer"
       ],
       "known_limitations": [
-        "No interfaces pin; explicit contract waiver",
         "Translucent tray is not depth-measurable",
         "Repeatability, multi-pose and motion are unverified",
-        "All results are single-site/single-session"
+        "All results are single-site/single-session",
+        "Interfaces contract waiver retained by owner decision (2026-12-03); perception messages are not promoted to jcheng-interfaces"
       ],
       "evidence_references": [
         "evidence/hardware_20261124_dualview",
@@ -94,7 +94,7 @@
         "evidence/eval_track_20261202"
       ],
       "deployment_readiness": "not_ready",
-      "rollback_reference": null
+      "rollback_reference": "v0.2.0"
     },
     {
       "repository": "jcheng-manipulation",
@@ -210,8 +210,8 @@
     {
       "repository": "jcheng-learning",
       "repository_version": "0.3.0",
-      "git_tag": "v0.3.0",
-      "commit_sha": "5c31ed3b8bb3c97627ed5c2155fc6089ed835555",
+      "git_tag": null,
+      "commit_sha": "857e8e8665c6aae697e8dccd99a4ad018a78cc73",
       "contract_version": "0.5.0",
       "contract_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
       "dependency_constraints": {
@@ -424,7 +424,7 @@
       "repository": ".github",
       "repository_version": "0.0.0-governance",
       "git_tag": null,
-      "commit_sha": "83c7423a6ccfa138f21247291236564461b5f08e",
+      "commit_sha": "5c65e5e9cd8b476cddbbdf032989197c5c728719",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},

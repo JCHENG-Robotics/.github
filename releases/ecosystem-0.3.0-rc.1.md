@@ -67,6 +67,7 @@ these versions; the manifest pins the current main commits.
 | `jcheng-simulation` | `v0.2.0` | `faf7e12` |
 | `jcheng-studio` | `v0.11.0` | `89e32ef` |
 | `jcheng-system` | `v0.3.0` | `4e33e69` |
+| `jcheng-perception` | `v0.2.0` | `5966847` |
 
 Each tag has a draft GitHub Release with `SHA256SUMS`; none is published.
 Studio and system main carry one post-tag commit each; the manifest pins main
@@ -83,7 +84,7 @@ and records the tag as the rollback reference.
 5. Five consumers pin an older interfaces release (0.3 or 0.5).
 6. ~~`jcheng-devices` and `jcheng-scenarios` declare a `system_api` range that
    excludes the current API `0.1.0`.~~ Fixed on 2026-12-03.
-7. Perception, mobile and research remain untagged; all other repositories now carry a SemVer tag.
+7. Mobile and research remain untagged. Perception is tagged with an explicit interfaces waiver (owner decision, 2026-12-03).
 
 ## Promotion rule
 

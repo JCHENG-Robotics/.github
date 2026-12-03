@@ -13,6 +13,11 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Manifest sync (2026-12-03):** refreshed `.github`, `jcheng-system`,
+  `jcheng-studio` and `jcheng-ops` entries to their current mains. The ops entry
+  now includes the repository version-source policy (`release-policy.yaml`)
+  support from `jcheng-ops` #35.
+
 - **Release tags (2026-12-03):** annotated tags created for devices `v0.2.0`,
   scenarios `v0.1.1`, benchmark `v0.2.0`, applications `v0.2.0`, teleop
   `v0.4.0`, learning `v0.3.0`, simulation `v0.2.0`, studio `v0.11.0` and system

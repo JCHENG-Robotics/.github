@@ -5,7 +5,7 @@
   "channel": "release-candidate",
   "generated_from": {
     "source": "manual reconciliation REVR-01; schema jcheng-ops release/manifest (read-only)",
-    "audited_at": "2026-12-03T00:30:00Z",
+    "audited_at": "2026-12-03T01:05:00Z",
     "git_baseline": "remote-default",
     "predecessor": "docs/baseline1/42-baseline1-manifest.md"
   },
@@ -14,7 +14,7 @@
       "repository": "jcheng-interfaces",
       "repository_version": "0.8.0",
       "git_tag": "v0.8.0",
-      "commit_sha": "0ab4a77b17895b498d0bd1d90cc7591c61f5c925",
+      "commit_sha": "be465b5a432a0cb415af8acd04a24ddcaed7f3ab",
       "contract_version": "0.8.0",
       "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
       "dependency_constraints": {},
@@ -44,8 +44,14 @@
         "interfaces": ">=0.8,<0.9"
       },
       "validation_status": "partially_verified",
-      "supported_devices": ["hiwonder.armpi-ultra", "agilex.piper-x", "rokae.ar5"],
-      "supported_scenarios": ["reagent_transfer"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra",
+        "agilex.piper-x",
+        "rokae.ar5"
+      ],
+      "supported_scenarios": [
+        "reagent_transfer"
+      ],
       "known_limitations": [
         "Hardware evidence is single-session (one pick/place, 10/10 hover, five SERVO sessions, one fused run)",
         "Stop latency, seating verification and repeatability unmeasured",
@@ -70,8 +76,12 @@
       "contract_hash": null,
       "dependency_constraints": {},
       "validation_status": "partially_verified",
-      "supported_devices": ["intel.realsense-d435i"],
-      "supported_scenarios": ["reagent_transfer"],
+      "supported_devices": [
+        "intel.realsense-d435i"
+      ],
+      "supported_scenarios": [
+        "reagent_transfer"
+      ],
       "known_limitations": [
         "No interfaces pin; explicit contract waiver",
         "Translucent tray is not depth-measurable",
@@ -96,8 +106,12 @@
       "contract_hash": null,
       "dependency_constraints": {},
       "validation_status": "verified",
-      "supported_devices": ["hiwonder.armpi-ultra"],
-      "supported_scenarios": ["ore_sorting"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra"
+      ],
+      "supported_scenarios": [
+        "ore_sorting"
+      ],
       "known_limitations": [
         "Frozen baseline; no further releases",
         "Error-budget bound gates failed and remain a recorded limitation",
@@ -122,7 +136,9 @@
         "system_api": ">=0.1,<0.2"
       },
       "validation_status": "partially_verified",
-      "supported_devices": ["hiwonder.armpi-ultra"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra"
+      ],
       "supported_scenarios": [],
       "known_limitations": [
         "Static bring-up only; motion, mount pose and navigation unverified",
@@ -146,8 +162,14 @@
         "system_api": ">=0.1,<0.2"
       },
       "validation_status": "partially_verified",
-      "supported_devices": ["hiwonder.armpi-ultra", "agilex.piper-x", "rokae.ar5"],
-      "supported_scenarios": ["reagent_transfer"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra",
+        "agilex.piper-x",
+        "rokae.ar5"
+      ],
+      "supported_scenarios": [
+        "reagent_transfer"
+      ],
       "known_limitations": [
         "One supervised JOINT_STEP only; no general hardware acceptance",
         "Frontend has no automated tests",
@@ -226,8 +248,12 @@
         "system_api": ">=0.1,<0.2"
       },
       "validation_status": "partially_verified",
-      "supported_devices": ["hiwonder.armpi-ultra"],
-      "supported_scenarios": ["ore_sorting"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra"
+      ],
+      "supported_scenarios": [
+        "ore_sorting"
+      ],
       "known_limitations": [
         "Offline core only; HTTP/WS client and intent submission absent",
         "No hardware; evidence last updated 2026-11-27"
@@ -243,7 +269,7 @@
       "repository": "jcheng-devices",
       "repository_version": "0.1.0",
       "git_tag": null,
-      "commit_sha": "355d2c14f555fd65bc63a3c1178a1df0645149ee",
+      "commit_sha": "6a710a56fd53bb84b54fb77e8b0e910d6e38192d",
       "contract_version": "0.3.0",
       "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
       "dependency_constraints": {
@@ -275,7 +301,7 @@
       "repository": "jcheng-scenarios",
       "repository_version": "0.1.0",
       "git_tag": "v0.1.0",
-      "commit_sha": "936833146d96b386da2123ee22a3aedff02dec56",
+      "commit_sha": "56b40752c728ac6a53448661e7f67c73d7758b2c",
       "contract_version": "0.3.0",
       "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
       "dependency_constraints": {
@@ -284,7 +310,11 @@
       },
       "validation_status": "verified",
       "supported_devices": [],
-      "supported_scenarios": ["ore_sorting", "reagent_transfer", "merchandise_organizing"],
+      "supported_scenarios": [
+        "ore_sorting",
+        "reagent_transfer",
+        "merchandise_organizing"
+      ],
       "known_limitations": [
         "Declaration-only; scenarios remain In progress/Unverified",
         "Declares system_api >=0.2,<0.4 while the system API is 0.1.0 (declaration error C-01)"
@@ -308,8 +338,14 @@
         "system_api": ">=0.1,<0.2"
       },
       "validation_status": "verified",
-      "supported_devices": ["hiwonder.armpi-ultra", "gate2_arm"],
-      "supported_scenarios": ["ore_sorting", "reagent_transfer"],
+      "supported_devices": [
+        "hiwonder.armpi-ultra",
+        "gate2_arm"
+      ],
+      "supported_scenarios": [
+        "ore_sorting",
+        "reagent_transfer"
+      ],
       "known_limitations": [
         "Gazebo Harmonic partially verified; mock verified",
         "Domain 43 only; outside the runtime dependency graph",
@@ -369,7 +405,7 @@
       "repository": "jcheng-ops",
       "repository_version": "0.1.0",
       "git_tag": "v0.1.0",
-      "commit_sha": "ab02b1b541828ebb1fe385ea7f258f7d9b2b94e6",
+      "commit_sha": "443b373c6863047df49bb1b2bccc6d9992230fe6",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
@@ -392,7 +428,7 @@
       "repository": ".github",
       "repository_version": "0.0.0-governance",
       "git_tag": null,
-      "commit_sha": "d5b57066ede49bb65058628e573bc103646a0197",
+      "commit_sha": "db0d60f1abac8bed51b6716662d3f83bde244c62",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
@@ -431,11 +467,35 @@
     "The ecosystem has no independent, cross-repository release QA yet."
   ],
   "evidence_references": [
-    { "repository": ".github", "path": "docs/baseline1/41-baseline1-final-acceptance.md", "kind": "report" },
-    { "repository": ".github", "path": "docs/baseline1/ratification/05-acceptance-report.md", "kind": "report" },
-    { "repository": "jcheng-system", "path": "deploy/piper-cell/evidence/20261201_pick_place", "kind": "hardware" },
-    { "repository": "jcheng-perception", "path": "evidence/servo_fusion_20261202", "kind": "integration" },
-    { "repository": "jcheng-learning", "path": "evidence/20261130_m3-closed-loop", "kind": "mock" },
-    { "repository": "jcheng-studio", "path": "evidence/20261201_piper_m4", "kind": "hardware" }
+    {
+      "repository": ".github",
+      "path": "docs/baseline1/41-baseline1-final-acceptance.md",
+      "kind": "report"
+    },
+    {
+      "repository": ".github",
+      "path": "docs/baseline1/ratification/05-acceptance-report.md",
+      "kind": "report"
+    },
+    {
+      "repository": "jcheng-system",
+      "path": "deploy/piper-cell/evidence/20261201_pick_place",
+      "kind": "hardware"
+    },
+    {
+      "repository": "jcheng-perception",
+      "path": "evidence/servo_fusion_20261202",
+      "kind": "integration"
+    },
+    {
+      "repository": "jcheng-learning",
+      "path": "evidence/20261130_m3-closed-loop",
+      "kind": "mock"
+    },
+    {
+      "repository": "jcheng-studio",
+      "path": "evidence/20261201_piper_m4",
+      "kind": "hardware"
+    }
   ]
 }

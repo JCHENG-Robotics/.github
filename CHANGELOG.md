@@ -11,6 +11,14 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Release governance merged (2026-12-03):** `jcheng-ops` #32 adds the read-only
+  `release` command group; `jcheng-interfaces` #34 reconciles `pyproject.toml`
+  to 0.8.0; `jcheng-devices` #14 and `jcheng-scenarios` #13 correct the
+  `system_api` range to `>=0.1,<0.2` (C-01). The candidate manifest is rebound
+  to the merged `origin/main` SHAs and `release verify` reports 0 errors.
+
 ### Added
 
 - **Ecosystem release registry (REVR-01, 2026-12-03):** added

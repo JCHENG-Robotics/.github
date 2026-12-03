@@ -10,6 +10,14 @@ This is the first machine-readable ecosystem release record. It does not create
 or move a Git tag, and it does not publish a GitHub Release. It records the
 cross-repository combination that the release audit evaluated.
 
+## Post-merge rebind (2026-12-03)
+
+The manifest was rebound to the merged `origin/main` SHAs after the release
+governance, ops tooling, interfaces declaration repair and C-01 fixes merged:
+`.github` `db0d60f`, `jcheng-ops` `443b373`, `jcheng-interfaces` `be465b5`,
+`jcheng-devices` `6a710a5`, `jcheng-scenarios` `56b4075`. `release verify`
+reports 0 errors.
+
 ## What this candidate contains
 
 | Layer | Repositories | Version |
@@ -42,8 +50,8 @@ integration and data loop", which is in progress, hence `rc.1`.
    unmeasured.
 4. Perception carries an explicit interfaces contract waiver.
 5. Five consumers pin an older interfaces release (0.3 or 0.5).
-6. `jcheng-devices` and `jcheng-scenarios` declare a `system_api` range that
-   excludes the current API `0.1.0`.
+6. ~~`jcheng-devices` and `jcheng-scenarios` declare a `system_api` range that
+   excludes the current API `0.1.0`.~~ Fixed on 2026-12-03.
 7. No Git tags exist for 8 of 16 repositories.
 
 ## Promotion rule

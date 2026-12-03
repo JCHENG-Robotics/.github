@@ -48,11 +48,12 @@ upgrade and does not replace a runtime test.
 C-01 was fixed on 2026-12-03 (`jcheng-devices` #14, `jcheng-scenarios` #13).
 The corrected range is `>=0.1,<0.2`.
 
-## 4. Lockfile drift (C-02)
+## 4. Lockfile (C-02)
 
-`jcheng-system/locks/ecosystem.lock.yaml` records stale commits for
-`jcheng-applications`, `jcheng-studio` and `jcheng-teleop`. It must be
-regenerated from real `origin/main` SHAs before any ecosystem release.
+`jcheng-system` #142 regenerated `locks/ecosystem.lock.yaml` for the
+2026-12-03 baseline: `jcheng-applications`, `jcheng-studio` and
+`jcheng-teleop` now pin their current `origin/main` commits, and
+`tools/verify_lock.py` reports `LOCK OK`. C-02 is closed.
 
 ## 5. Runtime relationships
 

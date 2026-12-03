@@ -18,8 +18,7 @@ tooling, declaration, lock and devices-candidate merges: `.github` `5ecd5b9`,
 `d5ec428` (0.2.0), `jcheng-scenarios` `56b4075`, `jcheng-system` `bdd5c9e`,
 `jcheng-perception` `a5a0fc9`. `release verify` reports 0 errors.
 
-The system lock refresh (#142) closes C-02. `jcheng-devices` 0.2.0 is on main
-but has no tag yet; `jcheng-scenarios` stays at 0.1.0 pending B-15
+The system lock refresh (#142) closes C-02. `jcheng-devices` 0.2.0 is tagged `v0.2.0` at `d5ec428`; `jcheng-scenarios` stays at 0.1.0 pending B-15
 (repository version is coupled to scenario content versions).
 
 ## What this candidate contains

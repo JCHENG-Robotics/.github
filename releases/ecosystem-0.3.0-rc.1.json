@@ -5,7 +5,7 @@
   "channel": "release-candidate",
   "generated_from": {
     "source": "manual reconciliation REVR-01; schema jcheng-ops release/manifest (read-only)",
-    "audited_at": "2026-12-03T02:00:00Z",
+    "audited_at": "2026-12-03T02:30:00Z",
     "git_baseline": "remote-default",
     "predecessor": "docs/baseline1/42-baseline1-manifest.md"
   },
@@ -268,7 +268,7 @@
     {
       "repository": "jcheng-devices",
       "repository_version": "0.2.0",
-      "git_tag": null,
+      "git_tag": "v0.2.0",
       "commit_sha": "d5ec428d355d8e82c71f3925aa0449ef6a5327ac",
       "contract_version": "0.3.0",
       "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
@@ -287,8 +287,7 @@
       "supported_scenarios": [],
       "known_limitations": [
         "Offline registry only; no adapter or runtime",
-        "No profile has been hardware-verified",
-        "v0.2.0 release candidate is on main but has no Git tag yet"
+        "No profile has been hardware-verified"
       ],
       "evidence_references": [
         "evidence/20261127_scaffold",

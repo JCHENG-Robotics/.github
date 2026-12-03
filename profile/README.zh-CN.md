@@ -49,7 +49,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **生态基线 1** | **离线集成：COMPLETE**（记录 #40 已合并） | `BASELINE 1 COMPLETE: YES` · `DEPLOYMENT READY: NO`。[记录](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) |
 | **生态发布** | **无稳定发布。** 候选 `0.3.0-rc.1`（release-candidate，部分验证） | 记录经过验证的跨仓组合，不是产品声明。[清单](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.json) · [发布说明](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md) |
 | **契约** | `jcheng-interfaces v0.8.0` 于 2026-12-02 打标签（安全代际与分类停止 kind），此前 v0.7.0（`SERVO` + `ethernet_arm` backend）；**system、studio、applications 与 teleop 固定 v0.8.0**；learning 固定 v0.5.0，mobile/devices/scenarios/simulation 固定 v0.3.0；**v0.2.0 仍是已签名的 ArmPi 部署 pin** | 基线 1 使用 v0.2.0 记录；感知仓有已记录豁免；代际字段尚未在硬件上演练。[契约仓](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
-| **运行时** | `jcheng-system 0.3.0-dev0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；2026-12-02 增加代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、五次 `SERVO` 会话与一次融合运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
+| **运行时** | `jcheng-system 0.3.0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；2026-12-02 增加代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、五次 `SERVO` 会话与一次融合运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **能力** | 感知、移动、学习、遥操作、设备、场景、仿真、操作台、任务编排 —— **实验性** | 每个仓库的最强证据见[能力矩阵](#核心能力)。 |
 | **部署** | **未就绪** —— PiPER P3 为单次运行（无停止时延、坐入或重复性），底盘桥与基于证书的 DDS 权威缺失，目标单元没有台架/硬件验收 | 这不是生产系统。 |
 | **安全** | **未认证。** 无急停、抱闸、独立编码器、力矩感知或自碰撞模型 | 软件停止是保持 / 零指令，不是安全等级停止。 |
@@ -117,18 +117,18 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 |---|---|---|---|
 | [`.github`](https://github.com/JCHENG-Robotics/.github) | L0 | 治理、模板、复用 CI、生态记录 | M1 完成；文档标准 v1.0 |
 | [`jcheng-interfaces`](https://github.com/JCHENG-Robotics/jcheng-interfaces) | L1 | ROS IDL、HTTP/WS Schema、契约哈希 | v0.8.0 已打标签；system/studio/applications/teleop 固定；v0.2.0 ArmPi pin |
-| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | 安全、权威、运动、硬件桥、网关 | 0.3.0-dev0；ArmPi 范围已验证；PiPER P2 + 受监督 P3/SERVO 证据 |
+| [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | 安全、权威、运动、硬件桥、网关 | 0.3.0；ArmPi 范围已验证；PiPER P2 + 受监督 P3/SERVO 证据 |
 | [`jcheng-manipulation`](https://github.com/JCHENG-Robotics/jcheng-manipulation) | L3 | 冻结的 `v1.0.0` 实验基线与证据 | 冻结；MIT；只读参考 |
 | [`jcheng-mobile`](https://github.com/JCHENG-Robotics/jcheng-mobile) | L3 | 移动底盘：激光里程计、SLAM、Nav2 意图 | v0.1.0；静态启动；休眠 |
-| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.1.0；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
+| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | 边云分布式感知、建议位姿 | v0.2.0；部分验证；深度目标 + 单次双视图 + 12-02 跟踪/影子 |
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.2.0；M1 基础设施 + M3 Mock 闭环；K27 导入与补料 |
-| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.3.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
+| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.4.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.2.0；10 个设备 / 7 个能力；协议感知 v2；离线 |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.10.0；设备优先工作区；M4 受监督 step 通过；v0.8.0 pin |
-| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.1.0；v0.8.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.11.0；设备优先工作区；M4 受监督 step 通过；v0.8.0 pin |
+| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.2.0；v0.8.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 域 43 上的多机器人被控对象 | v0.1.0；Mock 已验证，Gazebo 部分 |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | 声明式场景库与校验 | v0.1.1；3 个场景；8 个 Schema；仅离线 |
-| [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | 只读基准框架与报告 | v0.1.0；合成自测；结论不确定 |
+| [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | 只读基准框架与报告 | v0.2.0；合成自测；结论不确定 |
 | [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | 健康检查、看门狗、服务自愈 | v0.1.0；ArmPi 已部署；Engineering Ops 证据面；探针为 legacy |
 | [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | 文献、根因、实验设计与报告 | v0.1.0；15 份草案、9 份实验记录；无产品结论 |
 

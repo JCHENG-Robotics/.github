@@ -77,18 +77,18 @@ for the schema and channels.
 | Module | Version | Tag | Validation |
 |---|---|---|---|
 | `jcheng-interfaces` | 0.8.0 | `v0.8.0` | verified (contracts) |
-| `jcheng-system` | 0.3.0-dev0 | `v0.1.0` | partially verified (single-session hardware) |
-| `jcheng-perception` | 0.1.0 | none | partially verified (single-session hardware) |
+| `jcheng-system` | 0.3.0 | `v0.1.0` | partially verified (single-session hardware) |
+| `jcheng-perception` | 0.2.0 | none | partially verified (single-session hardware) |
 | `jcheng-manipulation` | 1.0.0 | `v1.0.0` | verified (frozen baseline) |
 | `jcheng-mobile` | 0.1.0 | none | partially verified (static only) |
-| `jcheng-studio` | 0.10.0 | none | partially verified |
-| `jcheng-teleop` | 0.3.0 | `v0.3.0` | partially verified (offline) |
+| `jcheng-studio` | 0.11.0 | none | partially verified |
+| `jcheng-teleop` | 0.4.0 | `v0.3.0` | partially verified (offline) |
 | `jcheng-learning` | 0.2.0 | none | partially verified (mock) |
-| `jcheng-applications` | 0.1.0 | none | partially verified (offline) |
+| `jcheng-applications` | 0.2.0 | none | partially verified (offline) |
 | `jcheng-devices` | 0.2.0 | `v0.2.0` | verified (offline registry) |
 | `jcheng-scenarios` | 0.1.1 | `v0.1.1` | verified (offline declaration) |
 | `jcheng-simulation` | 0.1.0 | none | verified (offline simulation) |
-| `jcheng-benchmark` | 0.1.0 | `v0.1.0` | verified (harness; no suite result) |
+| `jcheng-benchmark` | 0.2.0 | `v0.1.0` | verified (harness; no suite result) |
 | `jcheng-research` | 0.1.0 | none | verified (research docs) |
 | `jcheng-ops` | 0.1.0 | `v0.1.0` | partially verified |
 
@@ -143,15 +143,15 @@ Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/W
 | [`jcheng-system`](https://github.com/JCHENG-Robotics/jcheng-system) | L2 | Safety, authority, motion, hardware bridge, gateway | 0.3.0-dev0; ArmPi scopes verified; PiPER P2 + supervised P3/SERVO evidence |
 | [`jcheng-manipulation`](https://github.com/JCHENG-Robotics/jcheng-manipulation) | L3 | Frozen `v1.0.0` experimental baseline and evidence | Frozen; MIT; read-only reference |
 | [`jcheng-mobile`](https://github.com/JCHENG-Robotics/jcheng-mobile) | L3 | Mobile base: laser odometry, SLAM, Nav2 intent | v0.1.0; static bring-up; dormant |
-| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | Distributed edge/GPU perception, advisory poses | v0.1.0; partial; depth target + one dual-view run + 2026-12-02 tracker/shadow |
+| [`jcheng-perception`](https://github.com/JCHENG-Robotics/jcheng-perception) | L3 | Distributed edge/GPU perception, advisory poses | v0.2.0; partial; depth target + one dual-view run + 2026-12-02 tracker/shadow |
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | Datasets, offline training and policy artifacts | v0.2.0; M1 infrastructure + M3 mock loop; K27 import and refill |
-| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | Operator input to bounded, lease-gated intent | v0.3.0; M0/M1 + mock intake; abnormal-exit fixes; no hardware |
+| [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | Operator input to bounded, lease-gated intent | v0.4.0; M0/M1 + mock intake; abnormal-exit fixes; no hardware |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | Declarative device and capability profiles | v0.2.0; 10 profiles / 7 capabilities; protocol-aware v2; offline |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.10.0; device-first workspaces; M4 supervised step passed; v0.8.0 pin |
-| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Recipe validation, deterministic planning, fail-closed intent | v0.1.0; v0.8.0 contract, offline reference and 8-case mock task; no hardware |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.11.0; device-first workspaces; M4 supervised step passed; v0.8.0 pin |
+| [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Recipe validation, deterministic planning, fail-closed intent | v0.2.0; v0.8.0 contract, offline reference and 8-case mock task; no hardware |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Multi-robot plant on domain 43 | v0.1.0; mock verified, Gazebo partial |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | Declarative scenario catalog and validation | v0.1.1; 3 scenarios; 8 schemas; offline only |
-| [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | Read-only benchmark harness and reports | v0.1.0; synthetic self-test; inconclusive |
+| [`jcheng-benchmark`](https://github.com/JCHENG-Robotics/jcheng-benchmark) | BENCH | Read-only benchmark harness and reports | v0.2.0; synthetic self-test; inconclusive |
 | [`jcheng-ops`](https://github.com/JCHENG-Robotics/jcheng-ops) | OPS | Health checks, watchdog, service self-healing | v0.1.0; deployed on ArmPi; Engineering Ops evidence plane; probes legacy |
 | [`jcheng-research`](https://github.com/JCHENG-Robotics/jcheng-research) | RESEARCH | Literature, root cause, experiment design and reports | v0.1.0; 15 draft reports, 9 experiment records; no product claim |
 
@@ -166,18 +166,18 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 | Capability | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|---|
 | Manipulation baseline | `jcheng-manipulation` | 1.0.0 | L5 full G8 on ArmPi; intervention 24/24 in both paired trials | **Frozen baseline** |
-| System runtime | `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only and supervised P3 (one pick/place pass, failed tray retry, 10/10 hovers, clean `JOINT_STEP`, five `SERVO` sessions, one fused servo run) | **Experimental · scoped hardware** |
+| System runtime | `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only and supervised P3 (one pick/place pass, failed tray retry, 10/10 hovers, clean `JOINT_STEP`, five `SERVO` sessions, one fused servo run) | **Experimental · scoped hardware** |
 | Contracts | `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi deployment pin | **Verified contract · migration** |
-| Perception | `jcheng-perception` | 0.1.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | **Experimental · partial** |
+| Perception | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | **Experimental · partial** |
 | Mobile base | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | **Experimental · dormant** |
 | Learning | `jcheng-learning` | 0.2.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock closed loop; K27 import and refill envelope | **Experimental · offline** |
-| Teleoperation | `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | **Experimental · offline** |
+| Teleoperation | `jcheng-teleop` | 0.4.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | **Experimental · offline** |
 | Device library | `jcheng-devices` | 0.2.0 | 10 profiles / 7 capabilities; protocol-aware v2; validator and CI | **Experimental · offline** |
 | Scenario catalog | `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline only; 12-01 task record | **Experimental · offline** |
 | Simulation | `jcheng-simulation` | 0.1.0 | Domain 43; mock verified, Gazebo partial | **Experimental · offline** |
-| Operator console | `jcheng-studio` | 0.10.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching | **Experimental · partial hardware** |
-| Task orchestration | `jcheng-applications` | 0.1.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | **Experimental · no hardware** |
-| Benchmark | `jcheng-benchmark` | 0.1.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | **Inconclusive** |
+| Operator console | `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching | **Experimental · partial hardware** |
+| Task orchestration | `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | **Experimental · no hardware** |
+| Benchmark | `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | **Inconclusive** |
 | Operations | `jcheng-ops` | 0.1.0 | Guards installed and verified; Engineering Ops M1.2 evidence plane; watchdog never fired | **Deployed · legacy** |
 | Research | `jcheng-research` | 0.1.0 | 15 draft reports; 9 experiment records; none reviewed | **Experimental · no product claim** |
 

@@ -28,10 +28,10 @@ Releases with `SHA256SUMS`; neither is published.
 | Layer | Repositories | Version |
 |---|---|---|
 | L1 contracts | `jcheng-interfaces` | 0.8.0 (`v0.8.0`) |
-| L2 runtime | `jcheng-system` | 0.3.0-dev0 |
-| L3 capabilities | perception 0.1.0, mobile 0.1.0, teleop 0.3.0, learning 0.2.0, devices 0.1.0, manipulation 1.0.0 (frozen) | mixed |
-| L4 applications | studio 0.10.0, applications 0.1.0 | mixed |
-| Side planes | scenarios 0.1.0, simulation 0.1.0, benchmark 0.1.0, research 0.1.0, ops 0.1.0 | mixed |
+| L2 runtime | `jcheng-system` | 0.3.0 |
+| L3 capabilities | perception 0.2.0, mobile 0.1.0, teleop 0.4.0, learning 0.2.0, devices 0.2.0, manipulation 1.0.0 (frozen) | mixed |
+| L4 applications | studio 0.11.0, applications 0.2.0 | mixed |
+| Side planes | scenarios 0.1.1, simulation 0.1.0, benchmark 0.2.0, research 0.1.0, ops 0.1.0 | mixed |
 
 The ecosystem version is deliberately **not** the maximum or minimum of the
 repository versions. It follows the roadmap phase: 0.3.0 is "initial hardware
@@ -45,6 +45,14 @@ integration and data loop", which is in progress, hence `rc.1`.
   (one supervised pick/place, 10/10 hover, five SERVO sessions, one fused run,
   one Studio `JOINT_STEP`).
 - CI: all 16 repositories have workflows; recent default-branch runs are green.
+
+## Wave C/D rebind (2026-12-03)
+
+Wave C and D release candidates merged: `jcheng-studio` 0.11.0,
+`jcheng-teleop` 0.4.0, `jcheng-applications` 0.2.0, `jcheng-benchmark` 0.2.0,
+`jcheng-system` 0.3.0, `jcheng-perception` 0.2.0. `jcheng-learning` 0.3.0 and
+`jcheng-simulation` 0.2.0 remain open PRs. No tag or Release was created for
+these versions; the manifest pins the current main commits.
 
 ## Known limitations (release blockers)
 

@@ -13,6 +13,12 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Wave C/D release preparation (2026-12-03):** studio 0.11.0, teleop 0.4.0,
+  applications 0.2.0, benchmark 0.2.0, system 0.3.0 and perception 0.2.0 merged
+  as release candidates; learning 0.3.0 and simulation 0.2.0 remain open. The
+  candidate manifest is rebound to the current mains. No tag or Release was
+  created; `release verify` reports 0 errors.
+
 - **Wave A tags (2026-12-03):** `jcheng-devices v0.2.0` (`872dd57` -> `d5ec428`)
   and `jcheng-scenarios v0.1.1` (`13fabca` -> `370b5a5`) are annotated tags with
   draft Releases and `SHA256SUMS`. Scenarios decouples the catalog version via

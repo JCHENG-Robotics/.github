@@ -54,7 +54,7 @@
       ],
       "evidence_references": [
         "deploy/piper-cell/evidence/20261201_pick_place",
-        "deploy/piper-cell/evidence/20261202_servo_minimal",
+        "deploy/piper-cell/evidence/20261202_servo_minimum",
         "deploy/piper-cell/evidence/20261202_servo_fused",
         "e2e/reports/20261128_piper_readonly"
       ],
@@ -81,7 +81,7 @@
       "evidence_references": [
         "evidence/hardware_20261124_dualview",
         "evidence/depth_target_node_20261201",
-        "evidence/servo_fused_20261202",
+        "evidence/servo_fusion_20261202",
         "evidence/eval_track_20261202"
       ],
       "deployment_readiness": "not_ready",
@@ -266,7 +266,7 @@
       ],
       "evidence_references": [
         "evidence/20261127_scaffold",
-        "registry/identity.yaml"
+        "evidence/20261128_agilex_piper_x"
       ],
       "deployment_readiness": "not_applicable",
       "rollback_reference": null
@@ -434,7 +434,7 @@
     { "repository": ".github", "path": "docs/baseline1/41-baseline1-final-acceptance.md", "kind": "report" },
     { "repository": ".github", "path": "docs/baseline1/ratification/05-acceptance-report.md", "kind": "report" },
     { "repository": "jcheng-system", "path": "deploy/piper-cell/evidence/20261201_pick_place", "kind": "hardware" },
-    { "repository": "jcheng-perception", "path": "evidence/servo_fused_20261202", "kind": "integration" },
+    { "repository": "jcheng-perception", "path": "evidence/servo_fusion_20261202", "kind": "integration" },
     { "repository": "jcheng-learning", "path": "evidence/20261130_m3-closed-loop", "kind": "mock" },
     { "repository": "jcheng-studio", "path": "evidence/20261201_piper_m4", "kind": "hardware" }
   ]

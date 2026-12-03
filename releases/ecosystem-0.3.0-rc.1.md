@@ -12,11 +12,15 @@ cross-repository combination that the release audit evaluated.
 
 ## Post-merge rebind (2026-12-03)
 
-The manifest was rebound to the merged `origin/main` SHAs after the release
-governance, ops tooling, interfaces declaration repair and C-01 fixes merged:
-`.github` `db0d60f`, `jcheng-ops` `443b373`, `jcheng-interfaces` `be465b5`,
-`jcheng-devices` `6a710a5`, `jcheng-scenarios` `56b4075`. `release verify`
-reports 0 errors.
+The manifest is rebound to the merged `origin/main` SHAs after the governance,
+tooling, declaration, lock and devices-candidate merges: `.github` `5ecd5b9`,
+`jcheng-ops` `f94e93c`, `jcheng-interfaces` `be465b5`, `jcheng-devices`
+`d5ec428` (0.2.0), `jcheng-scenarios` `56b4075`, `jcheng-system` `bdd5c9e`,
+`jcheng-perception` `a5a0fc9`. `release verify` reports 0 errors.
+
+The system lock refresh (#142) closes C-02. `jcheng-devices` 0.2.0 is on main
+but has no tag yet; `jcheng-scenarios` stays at 0.1.0 pending B-15
+(repository version is coupled to scenario content versions).
 
 ## What this candidate contains
 

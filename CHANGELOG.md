@@ -13,6 +13,11 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Wave A closure (2026-12-03):** `jcheng-system` #142 regenerates the
+  ecosystem lock (`verify_lock` LOCK OK), closing C-02. `jcheng-devices` #15
+  lands the 0.2.0 release candidate on main (untagged). The candidate manifest
+  is rebound to the new `origin/main` SHAs and `release verify` reports
+  0 errors.
 - **Release governance merged (2026-12-03):** `jcheng-ops` #32 adds the read-only
   `release` command group; `jcheng-interfaces` #34 reconciles `pyproject.toml`
   to 0.8.0; `jcheng-devices` #14 and `jcheng-scenarios` #13 correct the

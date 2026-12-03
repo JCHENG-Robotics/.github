@@ -43,7 +43,12 @@ records the gap instead of fabricating history.
     mode (already true: pick/place pass + tray retry failure);
   - Studio single-joint acceptance linked;
   - no unresolved contract mismatch.
-- Current blockers: independent QA, lock regeneration, declaration repairs.
+- Current status: the `jcheng-system` lock was regenerated on 2026-12-03
+  (`release 2026.12.3`; `verify_lock` reports `LOCK OK`), the devices/scenarios
+  `system_api` range was repaired (C-01) and the interfaces `pyproject.toml`
+  version was reconciled to `0.8.0`. The remaining blocker is independent
+  cross-repository release QA; every repository acceptance is still
+  self-assessed with `Reviewer: pending`.
 - Deployment: **not ready**.
 
 ### 0.4.0 — Reproducible task loop

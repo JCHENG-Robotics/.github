@@ -70,14 +70,16 @@ these versions; the manifest pins the current main commits.
 | `jcheng-perception` | `v0.2.0` | `5966847` |
 
 Each tag has a draft GitHub Release with `SHA256SUMS`; none is published.
-Studio and system main carry one post-tag commit each; the manifest pins main
-and records the tag as the rollback reference.
+The main branches carry post-tag commits (studio 3, system 5, perception 12,
+learning 2, devices 1 at this writing); the manifest pins main and records the
+tag as the rollback reference, so a tag citation must state its commit.
 
 ## Known limitations (release blockers)
 
 1. No cross-repository release QA; every repository acceptance is self-assessed
    with `Reviewer: pending`.
-2. `jcheng-system` lockfile module SHAs are stale.
+2. ~~`jcheng-system` lockfile module SHAs are stale.~~ Closed on 2026-12-03 by
+   #142; `verify_lock` reports `LOCK OK`.
 3. Hardware evidence is single-run; stop latency, seating and repeatability are
    unmeasured.
 4. Perception carries an explicit interfaces contract waiver.

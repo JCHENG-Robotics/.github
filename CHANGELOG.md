@@ -56,6 +56,43 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
   manifest `releases/ecosystem-0.3.0-rc.1.json` and its release notes. The
   registry is the machine-readable second version layer; it pins exact commits
   and contract hashes and never overrides a repository version.
+- **System servo streaming (P5, 2026-12-03):** `jcheng-system` adds the
+  ROS-free 20 Hz `ServoStream` loop core (`servo_stream.py`) and an opt-in
+  gateway-hosted host (`servo_stream_target`). The loop keeps the lease,
+  safety veto and step/duration limits in-process, holds on a stale target and
+  stops with a latched hold on a lost lease, latched safety, refused setpoint
+  or exhausted hold budget. Tests: 9 core + 10 host. No hardware 20 Hz
+  streaming run; the docs record the runbook and acceptance criteria.
+- **Perception 2026-12-03 post-tag main:** wrist kinematic package extended
+  into the j4 working band (board spread 43.46 → 4.32 mm; leave-one-out max
+  5.10 mm over 13 poses; j4 55–56° still extrapolated), the independent
+  operator preview service retired (producer is the only camera owner and
+  writes `<top|wrist>.jpg` taps), and a wrist tray audit showing the P3
+  two-view residual (52.6 mm) is the wrist depth/plane fit, not the extrinsic.
+  Camera-only; no motion claim.
+- **Camera preview removal (2026-12-03):** `jcheng-studio` removes the
+  independent PiPER camera preview relay added on 2026-12-02 (backend route,
+  frontend card and tests deleted; overview feeds remain). No device access or
+  motion authority change.
+- **Devices JCR identity v0.2.0 (2026-12-03, post-tag main):**
+  `jcheng-devices` adds the JCR-NAMING-001 identity index (`registry/
+  identity.yaml`) and standard v0.2.0 — component roles/counts, `kind: asset`,
+  enforced category↔profile mapping, `JCR-MMR-003` dual-PiPER capture platform
+  and `JCR-EDGE-001` AGX Thor asset. Additive; 34 identity tests, 159 total.
+- **Learning K27 annotation (2026-12-03, post-tag main):** `jcheng-learning`
+  adds the optional `annot` extra for K27 offline bottle annotation and dataset
+  QA (five modules, config, JSONL→parquet; 6 tests, suite 222). Ultralytics
+  YOLO-World is AGPL-3.0 and opt-in; no weights, reference images or datasets
+  are committed.
+- **Simulation MuJoCo absorption (2026-12-03):** `jcheng-simulation` absorbs
+  the PiPER X MuJoCo replay/RL/DSRL pipeline and records the owner permission
+  for the `agx_arm_sim`-derived code, the baseline-scene caveat and the
+  provenance blocker. The `v0.2.0` tag predates the absorption.
+- **Research 5090 / RLT / Thor (2026-12-03):** `jcheng-research` adds read-only
+  source records for π₀.₅ + RL-token stage 1, the Jetson Thor FP16
+  π₀.₅/FlashRT deployment notes and the Piper X v1.1 geometry sync. Nothing
+  was executed; no weights, caches or vendor assets were copied. 18 draft
+  reports and 12 experiment records now exist, none independently reviewed.
 - `docs/release-management-policy.md`: repository release rules, readiness
   states, PR checklist, manifest rules and the advisory → gate rollout.
 - `docs/ecosystem-version-roadmap.md`: revised candidate 0.2.0–1.0.0 route

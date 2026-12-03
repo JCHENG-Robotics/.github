@@ -8,7 +8,57 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## 生态进展（2026-12-02）
+## 生态进展（2026-12-03）
+
+- **发布登记册：** 首个机器可读的生态候选 `0.3.0-rc.1`（release-candidate，
+  部分验证；部署 **NOT READY**）记录在
+  [`releases/ecosystem-0.3.0-rc.1.json`](releases/ecosystem-0.3.0-rc.1.json)。
+  **没有稳定生态发布**，也没有 v1.0。清单固定提交与契约哈希，不覆盖任何仓库
+  版本。
+- **仓库候选版本：** 以下注解标签与草稿 Release 已创建：
+  `jcheng-perception v0.2.0`（`5966847`）、`jcheng-system v0.3.0`（`4e33e69`）、
+  `jcheng-studio v0.11.0`（`89e32ef`）、`jcheng-teleop v0.4.0`（`b696eac`）、
+  `jcheng-learning v0.3.0`（`5c31ed3`）、`jcheng-applications v0.2.0`
+  （`b3f1bca`）、`jcheng-benchmark v0.2.0`（`db281be`）、`jcheng-devices v0.2.0`
+  （`d5ec428`）、`jcheng-simulation v0.2.0`（`faf7e12`）与
+  `jcheng-scenarios v0.1.1`（`370b5a5`）。Release 均未发布；这些标签是候选，
+  不是生产或部署验收。
+- **契约版本对齐：** `jcheng-interfaces` #34 将 `pyproject.toml` 中陈旧的
+  `0.2.0` 声明修正为 `0.8.0`；IDL、Schema 与契约哈希均未改变
+  （`sha256:bbaf1edc…`）。
+- **系统伺服流（P5，离线）：** `jcheng-system` 增加 ROS-free 的 20 Hz
+  `ServoStream` 循环核心与可选的网关内 `servo_stream_target` 宿主。循环在进程内
+  保留租约、安全否决、步长与时长限制，并在租约丢失、安全锁存、setpoint 被拒或
+  保持预算耗尽时以锁存保持停止。这是软件与测试证据（19 项测试）；
+  **没有硬件 20 Hz 流运行**。
+- **PiPER X 与标定（2026-12-03，标签后主线）：** perception 将腕部运动学包扩展到
+  j4 工作带（标定板离散 43.46 → 4.32 mm；13 个位姿上留一最大 5.10 mm；j4
+  55–56° 仍为外推）。P3 双视角托盘判据仍未达成（顶视-腕视残差 52.6 mm；原因在
+  腕部深度/平面拟合，而非外参），半透明托盘仍不可深度测量。
+- **Studio 与 perception 相机预览：** Studio 移除 2026-12-02 加入的独立 PiPER
+  相机预览中继（后端路由、前端卡片与测试删除；总览相机画面保留）。perception
+  退役独立操作员预览服务，改由 producer 独占相机并发布 `<top|wrist>.jpg` 供其他
+  工具读取。两项变更都不在 Studio 打开设备，也不增加运动权威。
+- **设备 JCR 身份 v0.2.0：** `jcheng-devices` 主线加入 JCR-NAMING-001 身份索引与
+  v0.2.0 标准：组件角色/数量、`kind: asset`、强制 category↔profile 映射、
+  `JCR-MMR-003`（双 PiPER X 采集平台）与 `JCR-EDGE-001`（Jetson AGX Thor
+  资产）。仅增量；34 项身份测试，总计 159 项。它位于 `v0.2.0` 标签之后的主线。
+- **学习 K27 标注：** `jcheng-learning` 主线增加可选 `annot` extra，用于 K27
+  离线瓶体标注与数据集 QA（配置、检测、标注、组装、QA；6 项测试，总计 222）。
+  Ultralytics YOLO-World 为 AGPL-3.0 且需显式启用；仓库不提交权重、参考图像或
+  数据集。
+- **仿真：** `jcheng-simulation` 吸收 PiPER X MuJoCo replay/RL/DSRL 管线，并记录
+  其来源与 baseline-scene 限制（`agx_arm_sim` 派生代码已获所有者许可）。
+  `v0.2.0` 标签早于该吸收，因此标签不包含它。
+- **调研 5090 / RLT / Thor：** `jcheng-research` 吸收来自所有者 5090 工作树的
+  只读源记录：π₀.₅ + RL-token 第一阶段（视觉塔键不匹配、teacher forcing 捷径、
+  逐样本 `prev_dropout`）、Jetson Thor FP16 π₀.₅/FlashRT 记录（828 与 968 掩码
+  陷阱、双 PiPER 14 键驱动接口）以及 Piper X v1.1 几何同步（真实 57.0 mm 与
+  仿真 81.26 mm 夹持开度；0/101 回放抓取）。未执行任何操作，也未复制权重或厂商
+  资产。现有 18 份草案报告与 12 份实验记录，均未经独立评审。
+- **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
+
+## 上一进展（2026-12-02）
 
 - **契约：** `jcheng-interfaces` **v0.7.0**（新增 `SERVO` 运动 kind，以及可选的
   `ethernet_arm` backend 控制模式/阻抗块；manifest `sha256:6919c437…`；
@@ -171,8 +221,12 @@
 | [ROADMAP.md](ROADMAP.md) | 生态里程碑 M0–M8、Baseline 1 与当前状态 |
 | [CHANGELOG.md](CHANGELOG.md) | 生态级变更记录 |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | 生态级验收状态与证据 |
-| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 当前机器可读验收（schema v1；reviewer pending） |
-| [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | 上一版机器可读验收（历史） |
+| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | 生态候选发布清单（机器可读） |
+| [docs/release-management-policy.md](docs/release-management-policy.md) | 仓库发布规则与生态发布登记册 |
+| [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | 候选生态 0.2.0–1.0.0 路线 |
+| [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | 声明的契约与 system-API 兼容性 |
+| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-26.json](acceptance/ecosystem-2026-11-26.json) | 更早的机器可读验收（历史） |

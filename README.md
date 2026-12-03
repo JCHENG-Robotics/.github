@@ -9,7 +9,68 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## Ecosystem progress (2026-12-02)
+## Ecosystem progress (2026-12-03)
+
+- **Release registry:** the first machine-readable ecosystem candidate,
+  `0.3.0-rc.1` (release-candidate, partially verified; deployment **NOT
+  READY**), records the exact cross-repository combination in
+  [`releases/ecosystem-0.3.0-rc.1.json`](releases/ecosystem-0.3.0-rc.1.json).
+  There is **no stable ecosystem release** and no v1.0. The manifest pins
+  commits and contract hashes; it never overrides a repository version.
+- **Repository release candidates:** annotated tags and draft Releases were
+  created for `jcheng-perception v0.2.0` (`5966847`), `jcheng-system v0.3.0`
+  (`4e33e69`), `jcheng-studio v0.11.0` (`89e32ef`), `jcheng-teleop v0.4.0`
+  (`b696eac`), `jcheng-learning v0.3.0` (`5c31ed3`), `jcheng-applications
+  v0.2.0` (`b3f1bca`), `jcheng-benchmark v0.2.0` (`db281be`), `jcheng-devices
+  v0.2.0` (`d5ec428`), `jcheng-simulation v0.2.0` (`faf7e12`) and
+  `jcheng-scenarios v0.1.1` (`370b5a5`). No Release is published. These tags
+  are release candidates, not a production or deployment acceptance.
+- **Interfaces reconciliation:** `jcheng-interfaces` #34 reconciles
+  `pyproject.toml` from the stale `0.2.0` declaration to `0.8.0`; no IDL,
+  schema or contract hash changed (`sha256:bbaf1edc…`).
+- **System servo streaming (system phase P5, offline):** `jcheng-system` adds the ROS-free
+  20 Hz `ServoStream` loop core and an opt-in gateway-hosted
+  `servo_stream_target` host. The loop keeps the lease, safety veto, step and
+  duration limits in-process and stops with a latched hold on a lost lease,
+  latched safety, refused setpoint or exhausted hold budget. This is software
+  and test evidence (19 tests); **no hardware 20 Hz streaming run exists**.
+- **PiPER X and calibration (2026-12-03, post-tag main):** perception extends
+  the wrist kinematic package into the j4 working band (board spread 43.46 →
+  4.32 mm; leave-one-out max 5.10 mm over 13 poses; j4 55–56° remains
+  extrapolation). The P3 two-view tray bound is still unmet (52.6 mm
+  top-vs-wrist residual; the cause is the wrist depth/plane fit, not the
+  extrinsic), and the translucent tray remains not depth-measurable.
+- **Studio and perception camera previews:** Studio removes the independent
+  PiPER camera preview relay added on 2026-12-02 (backend route, frontend card
+  and tests deleted; the overview camera feeds remain). Perception retires its
+  separate operator preview service and makes the producer the only camera
+  owner, publishing `<top|wrist>.jpg` taps for other tools. Neither change
+  opens a device in Studio or adds motion authority.
+- **Devices JCR identity v0.2.0:** `jcheng-devices` main adds the JCR-NAMING-001
+  identity index and standard v0.2.0: component roles/counts, `kind: asset`,
+  enforced category↔profile mapping, `JCR-MMR-003` (dual PiPER X capture
+  platform) and `JCR-EDGE-001` (Jetson AGX Thor asset). Additive only; 34
+  identity tests, 159 total. It is on main after the `v0.2.0` tag.
+- **Learning K27 annotation:** `jcheng-learning` main adds an optional `annot`
+  extra for the K27 offline bottle annotation and dataset QA (config, detector,
+  annotation, assembly, QA; 6 tests, suite 222). Ultralytics YOLO-World is
+  AGPL-3.0 and opt-in; no weights, reference images or datasets are committed.
+- **Simulation:** `jcheng-simulation` absorbs the PiPER X MuJoCo replay/RL/DSRL
+  pipeline and records its provenance and baseline-scene caveats (owner
+  permission for the `agx_arm_sim`-derived code). The `v0.2.0` tag predates the
+  absorption, so the tag does not contain it.
+- **Research 5090 / RLT / Thor:** `jcheng-research` absorbs read-only source
+  records from the owner's 5090 trees: π₀.₅ + RL-token stage 1 (vision-tower
+  key mismatch, teacher-forcing shortcut, per-sample `prev_dropout`), Jetson
+  Thor FP16 π₀.₅/FlashRT notes (828-vs-968 mask trap, dual-PiPER 14-key driver
+  interface) and the Piper X v1.1 geometry sync (real 57.0 mm vs simulated
+  81.26 mm grasp opening; 0/101 replay pickup). Nothing was executed, and no
+  weights or vendor assets were copied. 18 draft reports and 12 experiment
+  records exist; none is independently reviewed.
+- **Deployment remains NOT READY.** No real motion or hardware output is
+  authorized by this repository.
+
+## Previous progress (2026-12-02)
 
 - **Contracts:** `jcheng-interfaces` **v0.7.0** (additive `SERVO` motion kind
   and the optional `ethernet_arm` backend control-mode/impedance block;
@@ -209,7 +270,12 @@ promised.
 | [ROADMAP.md](ROADMAP.md) | Ecosystem milestones M0–M8, Baseline 1 and current state |
 | [CHANGELOG.md](CHANGELOG.md) | Ecosystem-level change record |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | Ecosystem acceptance status and evidence |
-| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | Ecosystem release candidate manifest (machine-readable) |
+| [docs/release-management-policy.md](docs/release-management-policy.md) | Repository release rules and the ecosystem release registry |
+| [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | Candidate ecosystem 0.2.0–1.0.0 route |
+| [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | Declared contract and system-API compatibility |
+| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | Previous machine-readable acceptance (history) |

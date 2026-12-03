@@ -1,6 +1,6 @@
 # Evidence and status
 
-> Status: **v1.1** as of 2026-12-02. English canonical.
+> Status: **v1.2** as of 2026-12-03. English canonical.
 > This document defines how claims in the organization profile are read. It does
 > not replace a repository-level `ACCEPTANCE.md`, a signed tag or an evidence
 > bundle. Where this summary and an evidence bundle disagree, the bundle wins.
@@ -234,25 +234,54 @@ contract-related rows are historical and are not a later-version acceptance.
 These are **PiPER X** results. They do not transfer to ArmPi or AR5. The ArmPi
 frozen-baseline results in §4 are separate and unchanged.
 
+### 6.5 2026-12-03 progress: release candidates and post-tag work
+
+The ecosystem recorded its first machine-readable candidate, `0.3.0-rc.1`
+(release-candidate, partially verified, deployment NOT READY), under
+[`releases/`](../releases/README.md). Ten annotated repository tags exist:
+perception `v0.2.0` (`5966847`), system `v0.3.0` (`4e33e69`), studio `v0.11.0`
+(`89e32ef`), teleop `v0.4.0` (`b696eac`), learning `v0.3.0` (`5c31ed3`),
+applications `v0.2.0` (`b3f1bca`), benchmark `v0.2.0` (`db281be`), devices
+`v0.2.0` (`d5ec428`), simulation `v0.2.0` (`faf7e12`) and scenarios `v0.1.1`
+(`370b5a5`). Each has a draft Release and `SHA256SUMS`; **none is published**
+and a tag is not a deployment authorization.
+
+| Item | Result | Level / reading |
+|---|---|---|
+| System 20 Hz servo stream (P5) | ROS-free `ServoStream` core + opt-in gateway host; 9 + 10 tests | L1, offline; no hardware 20 Hz run |
+| Perception wrist j4 extension | Board spread 43.46 → 4.32 mm; leave-one-out max 5.10 mm over 13 poses | L1/L5 partial; j4 55–56° extrapolated |
+| Perception P3 wrist tray | Top-vs-wrist residual 52.6 mm; cause is the wrist depth/plane fit | Unverified; bound not met |
+| Studio camera preview | Independent relay removed; overview feeds remain | L0; no device or motion authority |
+| Devices JCR identity v0.2.0 | Index + standard; 34 identity tests / 159 total | L1, offline; additive; post-tag main |
+| Learning K27 annotation | Optional `annot` extra; 6 tests / 222 total | L1, offline; AGPL detector opt-in |
+| Simulation MuJoCo | PiPER X replay/RL/DSRL pipeline absorbed | Offline; v0.2.0 tag predates it |
+| Research 5090/RLT/Thor | Read-only source records; nothing executed | L0; 18 drafts / 12 experiments, unreviewed |
+| Interfaces version | `pyproject.toml` reconciled 0.2.0 → 0.8.0 | L0; contract hash unchanged |
+
+The tags do not contain every post-tag commit. In particular, perception main
+is 12 commits ahead of `v0.2.0`, system main 5 ahead, studio main 3 ahead,
+learning main 2 ahead and devices main 1 ahead. Cite the commit when citing a
+capability, not only the tag.
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|
 | `jcheng-manipulation` | 1.0.0 | L5 full G8; paired trials; frozen | Frozen baseline |
-| `jcheng-system` | 0.3.0-dev0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run) | Experimental; scoped hardware |
-| `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi pin | Verified contract; migration |
-| `jcheng-perception` | 0.1.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; offline tray benchmark (P1 not met) | Experimental; partial |
+| `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run); 20 Hz servo stream offline | Experimental; scoped hardware |
+| `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi pin; pyproject reconciled | Verified contract; migration |
+| `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; wrist j4 extension; offline tray benchmark (P1 not met) | Experimental; partial |
 | `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | Experimental; dormant |
-| `jcheng-learning` | 0.2.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock loop; K27 import/refill | Experimental; offline |
-| `jcheng-teleop` | 0.3.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | Experimental; offline |
-| `jcheng-devices` | 0.1.0 | 10 profiles / 7 capabilities; protocol-aware v2; validator | Experimental; offline |
-| `jcheng-scenarios` | 0.1.0 | 3 scenarios; 8 schemas; offline validation; 12-01 task record | Experimental; offline |
-| `jcheng-simulation` | 0.1.0 | Domain 43; mock verified, Gazebo partial | Experimental; offline |
-| `jcheng-studio` | 0.10.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching | Experimental; partial hardware |
-| `jcheng-applications` | 0.1.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
-| `jcheng-benchmark` | 0.1.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | Inconclusive |
+| `jcheng-learning` | 0.3.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock loop; K27 import/annotation/refill | Experimental; offline |
+| `jcheng-teleop` | 0.4.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | Experimental; offline |
+| `jcheng-devices` | 0.2.0 | 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; validator | Experimental; offline |
+| `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline validation; 12-01 task record | Experimental; offline |
+| `jcheng-simulation` | 0.2.0 | Domain 43; mock verified, Gazebo partial; PiPER X MuJoCo pipeline post-tag | Experimental; offline |
+| `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed | Experimental; partial hardware |
+| `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
+| `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | Inconclusive |
 | `jcheng-ops` | 0.1.0 | Guards installed; Engineering Ops M1.2 evidence plane; watchdog never fired | Deployed; legacy |
-| `jcheng-research` | 0.1.0 | 15 draft reports; 9 experiment records; none reviewed | Experimental; no product claim |
+| `jcheng-research` | 0.1.0 | 18 draft reports; 12 experiment records; none reviewed | Experimental; no product claim |
 
 ## 8. Evidence index
 

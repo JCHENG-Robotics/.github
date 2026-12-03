@@ -10,7 +10,7 @@
 **Reproducible, safety-bounded robot manipulation.**  
 An engineering organization for measured motion, explicit contracts and auditable evidence — from a frozen 5-DoF baseline to a fixed-cell PiPER X platform.
 
-**Status data:** 2026-12-02 · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
+**Status data:** 2026-12-03 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
 **Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
 
 ---
@@ -47,6 +47,7 @@ Two rules have not changed:
 | **Frozen baseline** | **Frozen** — `jcheng-manipulation v1.0.0` @ `b3411e4`; MIT; baseline full G8 recorded 2026-11-23 | Scoped L5 hardware evidence on one ArmPi Ultra; the platform as a whole was never validated end to end. [Evidence](#experimental-evidence) |
 | **Platform** | **ArmPi Ultra: Frozen** (2026-11-28) · **PiPER X: P2 read-only + supervised P3 evidence** · **AR5: read-only xCore probe / identity gate** | One single-trial PiPER pick/place passed and a tray retry failed at the seat; 10/10 hover repeats, a clean 3.0 s `JOINT_STEP`, a lease-loss hold and a depth-target dry run are recorded; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz) and one two-view fused run (100/100, 5 Hz, settled 0.84 mm / 0.16 deg) are single-run evidence; stop latency, seating verification and repeatability are unmeasured. [Transition](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
 | **Ecosystem Baseline 1** | **Offline integration: COMPLETE** (record #40 merged) | `BASELINE 1 COMPLETE: YES` · `DEPLOYMENT READY: NO`. [Record](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) |
+| **Ecosystem release** | **No stable release.** Candidate `0.3.0-rc.1` (release-candidate, partially verified) | Records the validated cross-repository combination, not a product claim. [Manifest](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.json) · [Notes](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md) |
 | **Contracts** | `jcheng-interfaces v0.8.0` tagged 2026-12-02 (safety generations and classified stop kinds), after v0.7.0 (`SERVO` + `ethernet_arm` backend); **system, studio, applications and teleop pin v0.8.0**; learning pins v0.5.0, mobile/devices/scenarios/simulation v0.3.0; **v0.2.0 remains the signed ArmPi deployment pin** | Baseline 1 was recorded against v0.2.0; perception carries a waiver; the generation fields are not yet exercised on hardware. [Contracts](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
 | **Runtime** | `jcheng-system 0.3.0-dev0` — ArmPi M4/M5.2/S13/S17 verified; PiPER P2 read-only and supervised P3 evidence; 2026-12-02 adds generation leases, CAN health, observation masks, refill and an opt-in ROKAE RT backend; R3 streaming is offline-only | One single-trial pick/place, 10/10 hovers, five `SERVO` sessions and one fused run; no production deployment. [System](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **Capabilities** | Perception, mobile, learning, teleop, devices, scenarios, simulation, studio, applications — **Experimental** | Strongest evidence per repository is in the [capability matrix](#core-capabilities). |
@@ -54,6 +55,46 @@ Two rules have not changed:
 | **Safety** | **No certification.** No e-stop, brake, independent encoder, torque sensing or self-collision model | A software stop is a hold/zero command, not a safety-rated stop. |
 
 **Status vocabulary:** `Frozen` · `Hardware verified` · `Offline verified` · `Experimental` · `Planned` · `Dormant` · `Conditional` · `Not ready`. Definitions and evidence classes are in [docs/evidence.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md#2-status-vocabulary).
+
+### Release status
+
+The ecosystem version is independent of the module versions. It records the
+exact combination that was validated together; it never overrides a module
+version. See [releases/README.md](https://github.com/JCHENG-Robotics/.github/blob/main/releases/README.md)
+for the schema and channels.
+
+| Item | Current value |
+|---|---|
+| Stable ecosystem release | **None** |
+| Release candidate | `0.3.0-rc.1` — partially verified, deployment not ready |
+| Development baseline | `origin/main` at the SHAs in the candidate manifest |
+| Contracts | `jcheng-interfaces 0.8.0` · `sha256:bbaf1edc…` |
+| Compatibility matrix | [Cross-repository compatibility](https://github.com/JCHENG-Robotics/.github/blob/main/docs/compatibility-matrix.md) |
+| Hardware scope | ArmPi Ultra (frozen) and PiPER X (single-session supervised); AR5 read-only |
+| Known limitations | [Manifest limitations](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md#known-limitations-release-blockers) |
+| Release policy | [Release Management Policy](https://github.com/JCHENG-Robotics/.github/blob/main/docs/release-management-policy.md) |
+
+| Module | Version | Tag | Validation |
+|---|---|---|---|
+| `jcheng-interfaces` | 0.8.0 | `v0.8.0` | verified (contracts) |
+| `jcheng-system` | 0.3.0-dev0 | `v0.1.0` | partially verified (single-session hardware) |
+| `jcheng-perception` | 0.1.0 | none | partially verified (single-session hardware) |
+| `jcheng-manipulation` | 1.0.0 | `v1.0.0` | verified (frozen baseline) |
+| `jcheng-mobile` | 0.1.0 | none | partially verified (static only) |
+| `jcheng-studio` | 0.10.0 | none | partially verified |
+| `jcheng-teleop` | 0.3.0 | `v0.3.0` | partially verified (offline) |
+| `jcheng-learning` | 0.2.0 | none | partially verified (mock) |
+| `jcheng-applications` | 0.1.0 | none | partially verified (offline) |
+| `jcheng-devices` | 0.1.0 | none | verified (offline registry) |
+| `jcheng-scenarios` | 0.1.0 | `v0.1.0` | verified (offline declaration) |
+| `jcheng-simulation` | 0.1.0 | none | verified (offline simulation) |
+| `jcheng-benchmark` | 0.1.0 | `v0.1.0` | verified (harness; no suite result) |
+| `jcheng-research` | 0.1.0 | none | verified (research docs) |
+| `jcheng-ops` | 0.1.0 | `v0.1.0` | partially verified |
+
+> This table is derived from the candidate manifest. If a module version changes,
+> the manifest is regenerated; the profile is not edited independently.
+
 
 ## Ecosystem Architecture
 

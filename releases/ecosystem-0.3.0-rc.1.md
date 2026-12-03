@@ -1,0 +1,53 @@
+# JCHENG Ecosystem 0.3.0-rc.1
+
+- **Channel:** release-candidate
+- **Date:** 2026-12-03
+- **Manifest:** [`ecosystem-0.3.0-rc.1.json`](ecosystem-0.3.0-rc.1.json)
+- **Predecessor:** Baseline 1 offline integration (2026-11-28)
+- **Deployment readiness:** **NOT READY**
+
+This is the first machine-readable ecosystem release record. It does not create
+or move a Git tag, and it does not publish a GitHub Release. It records the
+cross-repository combination that the release audit evaluated.
+
+## What this candidate contains
+
+| Layer | Repositories | Version |
+|---|---|---|
+| L1 contracts | `jcheng-interfaces` | 0.8.0 (`v0.8.0`) |
+| L2 runtime | `jcheng-system` | 0.3.0-dev0 |
+| L3 capabilities | perception 0.1.0, mobile 0.1.0, teleop 0.3.0, learning 0.2.0, devices 0.1.0, manipulation 1.0.0 (frozen) | mixed |
+| L4 applications | studio 0.10.0, applications 0.1.0 | mixed |
+| Side planes | scenarios 0.1.0, simulation 0.1.0, benchmark 0.1.0, research 0.1.0, ops 0.1.0 | mixed |
+
+The ecosystem version is deliberately **not** the maximum or minimum of the
+repository versions. It follows the roadmap phase: 0.3.0 is "initial hardware
+integration and data loop", which is in progress, hence `rc.1`.
+
+## Verified scope
+
+- Offline and mock integration: complete for the Baseline 1 scope.
+- Contracts: `jcheng-interfaces` 0.8.0 tagged with a reproducible manifest hash.
+- Hardware: single-session, platform-scoped evidence on ArmPi Ultra and PiPER X
+  (one supervised pick/place, 10/10 hover, five SERVO sessions, one fused run,
+  one Studio `JOINT_STEP`).
+- CI: all 16 repositories have workflows; recent default-branch runs are green.
+
+## Known limitations (release blockers)
+
+1. No cross-repository release QA; every repository acceptance is self-assessed
+   with `Reviewer: pending`.
+2. `jcheng-system` lockfile module SHAs are stale.
+3. Hardware evidence is single-run; stop latency, seating and repeatability are
+   unmeasured.
+4. Perception carries an explicit interfaces contract waiver.
+5. Five consumers pin an older interfaces release (0.3 or 0.5).
+6. `jcheng-devices` and `jcheng-scenarios` declare a `system_api` range that
+   excludes the current API `0.1.0`.
+7. No Git tags exist for 8 of 16 repositories.
+
+## Promotion rule
+
+`0.3.0-rc.1` becomes `stable` only after: a regenerated system lock, an
+independent cross-repository QA pass, hardware repeatability evidence for the
+named scenarios, and owner approval. Until then, deployment remains not ready.

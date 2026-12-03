@@ -1,0 +1,104 @@
+# Ecosystem version roadmap (candidate)
+
+Status: **candidate**, not a commitment. This revises the 0.1.0–1.0.0 proposal
+against the actual 2026-12-03 evidence. It does not create or back-date any
+historical release.
+
+## 1. Assessment of the proposed route
+
+| Version | Proposed goal | Actual state (2026-12-03) | Verdict |
+|---|---|---|---|
+| 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
+| 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration, interfaces 0.8.0 tagged | **Achieved** (recorded as Baseline 1) |
+| 0.3.0 | Initial hardware integration and data loop | Partial: single-trial PiPER pick/place, five SERVO sessions, one fused run; data loop mock only | **In progress → `0.3.0-rc.1`** |
+| 0.4.0 | Reproducible real-machine task loop and cross-repo baseline | Not met: one pass and one failed tray retry; no repeatability; no independent cross-repo QA | **Blocked** |
+| 0.5.0 | Multi-device, multi-scenario adaptation | Not met: 3 declared scenarios, 0 scenario results; devices offline | **Planned** |
+| 0.6.0 | Data, learning, training, evaluation, deployment loop | Not met: learning mock only; M2 benchmark inconclusive | **Planned** |
+| 0.7.0 | Mobile manipulation and complex orchestration | Deferred: mobile dormant, P7 | **Deferred** |
+| 0.8.0 | Cross-scenario generalization and reliability | Not started | **Planned** |
+| 0.9.0 | Release candidate and stability closure | Not started | **Planned** |
+| 1.0.0 | First mature, reproducible, deliverable ecosystem | Not started | **Planned** |
+
+The proposed route is directionally sound but **0.2.0 and 0.3.0 were being used
+as if released when no tag, manifest or GitHub Release existed**. This roadmap
+records the gap instead of fabricating history.
+
+## 2. Revised candidate route
+
+### 0.2.0 — Offline integration baseline (achieved, unrecorded)
+
+- Exit: Baseline 1 offline integration complete; contracts tagged; mock task and
+  regression pass.
+- Evidence: `docs/baseline1/ratification/`, `acceptance/ecosystem-2026-11-28…`.
+- Missing to record it as an ecosystem release: a machine-readable manifest.
+  **Decision: do not back-date a release.** The Baseline 1 record stands as the
+  historical evidence snapshot; the registry starts at the next candidate.
+
+### 0.3.0-rc.1 — Initial hardware integration (current candidate)
+
+- Exit criteria:
+  - interfaces 0.8.0 pinned consistently by the four L2/L4 consumers;
+  - system 0.3.0 release candidate with a regenerated lock;
+  - one named task with a supervised hardware pass **and** a recorded failure
+    mode (already true: pick/place pass + tray retry failure);
+  - Studio single-joint acceptance linked;
+  - no unresolved contract mismatch.
+- Current blockers: independent QA, lock regeneration, declaration repairs.
+- Deployment: **not ready**.
+
+### 0.4.0 — Reproducible task loop
+
+- Exit criteria (not negotiable):
+  - ≥10 consecutive supervised trials of one named task on one named platform;
+  - success rate and failure taxonomy recorded, including seating failures;
+  - stop-latency and repeatability measured with a pre-registered bound;
+  - cross-repository integration pipeline runs from a fixed manifest;
+  - independent QA signs the result.
+- Explicitly not required: multi-device, mobile, policy quality.
+
+### 0.5.0 — Multi-device and multi-scenario adaptation
+
+- Exit: two platforms (PiPER X + one of ArmPi/AR5) and two scenarios with the
+  same declared interface; device profiles promoted through a contract review.
+- Blockers today: AR5 identity gate, device profiles offline-only.
+
+### 0.6.0 — Data/learning/evaluation loop
+
+- Exit: a dataset → training → evaluation → deployment artifact chain with a
+  reproducible evaluation report; benchmark suite result exists.
+- Blockers today: M2 benchmark inconclusive, learning mock-only.
+
+### 0.7.0 — Mobile manipulation
+
+- Deferred by the 2026-11-28 platform pivot (P7). Re-enter only with a new
+  platform decision.
+
+### 0.8.0 — Generalization and reliability
+
+- Exit: cross-scenario success with a reliability bound; no single-run evidence.
+
+### 0.9.0 — Release candidate closure
+
+- Exit: all repositories `Release Ready`; no known release blocker; rollback
+  drill recorded; signing and SBOM complete.
+
+### 1.0.0 — First mature release
+
+- Exit: `Deployment Ready` on a named cell, with an approved stable manifest,
+  runbook, rollback and independent acceptance. Nothing today meets this.
+
+## 3. Rules for moving a version
+
+1. A version moves only when its exit criteria are met and evidenced.
+2. If only a subset is met, publish a smaller version honestly.
+3. Never lower an exit criterion to reach a number.
+4. A failed bound stays failed and is carried into the next version's notes.
+5. No release is back-dated; an unrecorded historical state stays unrecorded.
+
+## 4. Current recommendation
+
+- Record `0.3.0-rc.1` now as a **release candidate** with partial validation.
+- Do **not** record 0.2.0 retroactively.
+- Do **not** promote to `stable` until 0.4.0 exit criteria are met.
+- Keep repository versions independent; the next repository bumps are listed in
+  the REVR-01 version plan, not forced by the ecosystem version.

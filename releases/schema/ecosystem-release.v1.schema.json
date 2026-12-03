@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JCHENG-Robotics/.github/releases/schema/ecosystem-release.v1.schema.json",
+  "title": "JCHENG Ecosystem Release Manifest",
+  "description": "Machine-readable record of a validated cross-repository combination. A manifest never overrides a repository's own VERSION, CHANGELOG or Git tag; it pins the exact combination that was verified together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ecosystem_version",
+    "release_date",
+    "channel",
+    "generated_from",
+    "repositories",
+    "validation_summary",
+    "known_limitations",
+    "evidence_references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "jcheng.ecosystem-release.v1"
+    },
+    "ecosystem_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-(dev|rc|experimental)\\.[0-9]+)?$"
+    },
+    "release_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "channel": {
+      "enum": ["development", "experimental", "release-candidate", "stable"]
+    },
+    "generated_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "audited_at", "git_baseline"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "Producing tool and version, e.g. jcheng-ops release/manifest."
+        },
+        "audited_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "git_baseline": {
+          "const": "remote-default"
+        },
+        "predecessor": {
+          "type": "string",
+          "description": "Previous ecosystem record, e.g. docs/baseline1/42-baseline1-manifest.md."
+        }
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/repository" }
+    },
+    "validation_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "offline_verified", "integration_verified", "hardware_verified", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["verified", "partially_verified", "unverified", "unknown"]
+        },
+        "offline_verified": { "type": "boolean" },
+        "integration_verified": { "type": "boolean" },
+        "hardware_verified": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repository", "path"],
+        "properties": {
+          "repository": { "type": "string" },
+          "path": { "type": "string" },
+          "kind": { "enum": ["offline", "mock", "simulation", "integration", "hardware", "ci", "report"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "repository_version",
+        "commit_sha",
+        "dependency_constraints",
+        "validation_status",
+        "deployment_readiness"
+      ],
+      "properties": {
+        "repository": { "type": "string" },
+        "repository_version": { "type": "string" },
+        "git_tag": { "type": ["string", "null"] },
+        "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "contract_version": { "type": ["string", "null"] },
+        "contract_hash": {
+          "type": ["string", "null"],
+          "pattern": "^(sha256:[0-9a-f]{64})?$"
+        },
+        "dependency_constraints": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "validation_status": {
+          "enum": ["verified", "partially_verified", "unverified", "unknown"]
+        },
+        "supported_devices": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supported_scenarios": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "evidence_references": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "deployment_readiness": {
+          "enum": ["ready", "not_ready", "not_applicable", "unknown"]
+        },
+        "rollback_reference": {
+          "type": ["string", "null"],
+          "description": "Tag or SHA to return to. Must never point at a tag created for this manifest if that tag is unverified."
+        }
+      }
+    }
+  }
+}

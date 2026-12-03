@@ -1,0 +1,441 @@
+{
+  "schema_version": "jcheng.ecosystem-release.v1",
+  "ecosystem_version": "0.3.0-rc.1",
+  "release_date": "2026-12-03",
+  "channel": "release-candidate",
+  "generated_from": {
+    "source": "manual reconciliation REVR-01; schema jcheng-ops release/manifest (read-only)",
+    "audited_at": "2026-12-03T00:30:00Z",
+    "git_baseline": "remote-default",
+    "predecessor": "docs/baseline1/42-baseline1-manifest.md"
+  },
+  "repositories": [
+    {
+      "repository": "jcheng-interfaces",
+      "repository_version": "0.8.0",
+      "git_tag": "v0.8.0",
+      "commit_sha": "0ab4a77b17895b498d0bd1d90cc7591c61f5c925",
+      "contract_version": "0.8.0",
+      "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
+      "dependency_constraints": {},
+      "validation_status": "verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "pyproject.toml still declares 0.2.0; declaration repair pending in Release Preparation PR",
+        "v0.2.0 remains the only signed deployment pin; 0.3.0-0.8.0 are annotated but not signed"
+      ],
+      "evidence_references": [
+        "interface_manifest.json",
+        "tests/",
+        "ACCEPTANCE.md"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": "v0.2.0"
+    },
+    {
+      "repository": "jcheng-system",
+      "repository_version": "0.3.0-dev0",
+      "git_tag": "v0.1.0",
+      "commit_sha": "0d82f3a368ce171a29b09960582142ef40294928",
+      "contract_version": "0.8.0",
+      "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
+      "dependency_constraints": {
+        "interfaces": ">=0.8,<0.9"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": ["hiwonder.armpi-ultra", "agilex.piper-x", "rokae.ar5"],
+      "supported_scenarios": ["reagent_transfer"],
+      "known_limitations": [
+        "Hardware evidence is single-session (one pick/place, 10/10 hover, five SERVO sessions, one fused run)",
+        "Stop latency, seating verification and repeatability unmeasured",
+        "locks/ecosystem.lock.yaml module SHAs are stale",
+        "CHANGELOG declares only 0.1.0; release debt not yet captured"
+      ],
+      "evidence_references": [
+        "deploy/piper-cell/evidence/20261201_pick_place",
+        "deploy/piper-cell/evidence/20261202_servo_minimum",
+        "deploy/piper-cell/evidence/20261202_servo_fused",
+        "e2e/reports/20261128_piper_readonly"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": "v0.1.0"
+    },
+    {
+      "repository": "jcheng-perception",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "138853b3f56a67d3658d5a3a04a040f6de728fac",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "partially_verified",
+      "supported_devices": ["intel.realsense-d435i"],
+      "supported_scenarios": ["reagent_transfer"],
+      "known_limitations": [
+        "No interfaces pin; explicit contract waiver",
+        "Translucent tray is not depth-measurable",
+        "Repeatability, multi-pose and motion are unverified",
+        "All results are single-site/single-session"
+      ],
+      "evidence_references": [
+        "evidence/hardware_20261124_dualview",
+        "evidence/depth_target_node_20261201",
+        "evidence/servo_fusion_20261202",
+        "evidence/eval_track_20261202"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-manipulation",
+      "repository_version": "1.0.0",
+      "git_tag": "v1.0.0",
+      "commit_sha": "8bd58f23dea03c689ddf17761d075d7eca70d072",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "verified",
+      "supported_devices": ["hiwonder.armpi-ultra"],
+      "supported_scenarios": ["ore_sorting"],
+      "known_limitations": [
+        "Frozen baseline; no further releases",
+        "Error-budget bound gates failed and remain a recorded limitation",
+        "No e-stop, brake, encoder or self-collision model"
+      ],
+      "evidence_references": [
+        "evidence/g8_acceptance_20261123",
+        "evidence/studio_validation_20261123"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": "v1.0.0"
+    },
+    {
+      "repository": "jcheng-mobile",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "fef46afcb52af34c27e7da4929b0dabebacc5184",
+      "contract_version": "0.3.0",
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {
+        "interfaces": ">=0.3,<0.4",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": ["hiwonder.armpi-ultra"],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Static bring-up only; motion, mount pose and navigation unverified",
+        "Dormant; P7 deferred; no interfaces pin above 0.3"
+      ],
+      "evidence_references": [
+        "evidence/20261125_static_bringup"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-studio",
+      "repository_version": "0.10.0",
+      "git_tag": null,
+      "commit_sha": "4339a564771bb1efc139d02000506a933525f25c",
+      "contract_version": "0.8.0",
+      "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
+      "dependency_constraints": {
+        "interfaces": ">=0.8,<0.9",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": ["hiwonder.armpi-ultra", "agilex.piper-x", "rokae.ar5"],
+      "supported_scenarios": ["reagent_transfer"],
+      "known_limitations": [
+        "One supervised JOINT_STEP only; no general hardware acceptance",
+        "Frontend has no automated tests",
+        "No Git tag has ever been created"
+      ],
+      "evidence_references": [
+        "evidence/20261201_piper_m4",
+        "evidence/20261201_piper_m2b_step",
+        "evidence/20261126_gateway_ws"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-teleop",
+      "repository_version": "0.3.0",
+      "git_tag": "v0.3.0",
+      "commit_sha": "f1bf9a1d4459fcdfde12fa35eb3f95af35d53788",
+      "contract_version": "0.8.0",
+      "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
+      "dependency_constraints": {
+        "interfaces": ">=0.8,<0.9",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "class: offline; reserved TeleopCommand stream not published",
+        "M2-M6 in progress; no hardware"
+      ],
+      "evidence_references": [
+        "evidence/20261126_m1_core",
+        "evidence/20261126_m2_ros",
+        "evidence/20261127_m8_authority"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": "v0.3.0"
+    },
+    {
+      "repository": "jcheng-learning",
+      "repository_version": "0.2.0",
+      "git_tag": null,
+      "commit_sha": "00050a07981afdf56facdd52a029532cc78b5f3f",
+      "contract_version": "0.5.0",
+      "contract_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
+      "dependency_constraints": {
+        "interfaces": ">=0.5,<0.6",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Mock closed loop only; no policy-quality or hardware claim",
+        "M2 formal training benchmark inconclusive",
+        "Interfaces pin 0.5.0 behind 0.8.0"
+      ],
+      "evidence_references": [
+        "evidence/20261130_m3-closed-loop",
+        "evidence/20261130_m2-formal-train",
+        "evidence/20261126_m1"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-applications",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "3678b75d94825d9de223fddecee3340ba2220ec3",
+      "contract_version": "0.8.0",
+      "contract_hash": "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3",
+      "dependency_constraints": {
+        "interfaces": ">=0.8,<0.9",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": ["hiwonder.armpi-ultra"],
+      "supported_scenarios": ["ore_sorting"],
+      "known_limitations": [
+        "Offline core only; HTTP/WS client and intent submission absent",
+        "No hardware; evidence last updated 2026-11-27"
+      ],
+      "evidence_references": [
+        "evidence/20261126_m3_supervised",
+        "evidence/20261127_m4_target"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-devices",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "355d2c14f555fd65bc63a3c1178a1df0645149ee",
+      "contract_version": "0.3.0",
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {
+        "interfaces": ">=0.3,<0.4",
+        "system_api": ">=0.2,<0.4"
+      },
+      "validation_status": "verified",
+      "supported_devices": [
+        "hiwonder.armpi-ultra",
+        "hiwonder.armpi-ultra-gripper",
+        "intel.realsense-d435i",
+        "agilex.piper-x",
+        "rokae.ar5"
+      ],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Offline registry only; no adapter or runtime",
+        "Declares system_api >=0.2,<0.4 while the system API is 0.1.0 (declaration error C-01)",
+        "No profile has been hardware-verified"
+      ],
+      "evidence_references": [
+        "evidence/20261127_scaffold",
+        "evidence/20261128_agilex_piper_x"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-scenarios",
+      "repository_version": "0.1.0",
+      "git_tag": "v0.1.0",
+      "commit_sha": "936833146d96b386da2123ee22a3aedff02dec56",
+      "contract_version": "0.3.0",
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {
+        "interfaces": ">=0.3,<0.4",
+        "system_api": ">=0.2,<0.4"
+      },
+      "validation_status": "verified",
+      "supported_devices": [],
+      "supported_scenarios": ["ore_sorting", "reagent_transfer", "merchandise_organizing"],
+      "known_limitations": [
+        "Declaration-only; scenarios remain In progress/Unverified",
+        "Declares system_api >=0.2,<0.4 while the system API is 0.1.0 (declaration error C-01)"
+      ],
+      "evidence_references": [
+        "evidence/validation_20261129_catalog",
+        "evidence/integration_20261201_reagent_pick_place"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": "v0.1.0"
+    },
+    {
+      "repository": "jcheng-simulation",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "8a46e830db4bf379760e53cf609644aba581687a",
+      "contract_version": "0.3.0",
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {
+        "interfaces": ">=0.3,<0.4",
+        "system_api": ">=0.1,<0.2"
+      },
+      "validation_status": "verified",
+      "supported_devices": ["hiwonder.armpi-ultra", "gate2_arm"],
+      "supported_scenarios": ["ore_sorting", "reagent_transfer"],
+      "known_limitations": [
+        "Gazebo Harmonic partially verified; mock verified",
+        "Domain 43 only; outside the runtime dependency graph",
+        "No tag; interfaces pin behind 0.8.0"
+      ],
+      "evidence_references": [
+        "evidence/20261126_offline_validation",
+        "evidence/20261126_multi_robot_engine"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-benchmark",
+      "repository_version": "0.1.0",
+      "git_tag": "v0.1.0",
+      "commit_sha": "e214cfe4dfceb98bd751ff743a72e19ddaacb6ba",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "No suite result yet; m2-action-error-v2 is pre-registered but unrun",
+        "Migrated host snapshots are not a benchmark result"
+      ],
+      "evidence_references": [
+        "evidence/host_benchmark_20261117_session4"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": "v0.1.0"
+    },
+    {
+      "repository": "jcheng-research",
+      "repository_version": "0.1.0",
+      "git_tag": null,
+      "commit_sha": "50cbbde734911418011ec4d323cb170b2cb308e8",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Research workspace; reports are drafts and independent review is pending",
+        "No runtime, product or hardware claim"
+      ],
+      "evidence_references": [
+        "reports/",
+        "experiments/"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-ops",
+      "repository_version": "0.1.0",
+      "git_tag": "v0.1.0",
+      "commit_sha": "ab02b1b541828ebb1fe385ea7f258f7d9b2b94e6",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Watchdog has never fired on a real wedge",
+        "ArmPi probes are legacy after the platform pivot",
+        "Engineering Ops release commands are read-only and not yet a CI gate"
+      ],
+      "evidence_references": [
+        "evidence/20261124/verification.txt",
+        "docs/engineering-ops/pilot01/evidence/summary.json"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": "v0.1.0"
+    },
+    {
+      "repository": ".github",
+      "repository_version": "0.0.0-governance",
+      "git_tag": null,
+      "commit_sha": "d5b57066ede49bb65058628e573bc103646a0197",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Governance repository; no product version",
+        "Historical tag v1 is not SemVer and is frozen, not moved"
+      ],
+      "evidence_references": [
+        "docs/baseline1/",
+        "acceptance/"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": null
+    }
+  ],
+  "validation_summary": {
+    "status": "partially_verified",
+    "offline_verified": true,
+    "integration_verified": true,
+    "hardware_verified": true,
+    "notes": [
+      "Offline and mock integration is complete for the recorded Baseline 1 scope.",
+      "Hardware evidence exists but is single-session and platform-scoped; it does not establish repeatability or deployment readiness.",
+      "All repository acceptance records remain self-assessed with Reviewer: pending except the .github independent QA record.",
+      "No repository is Release Ready; no GitHub Release exists."
+    ]
+  },
+  "known_limitations": [
+    "No hardware result transfers between ArmPi Ultra, PiPER X and AR5.",
+    "No e-stop, brake, independent encoder, torque sensing or self-collision model.",
+    "Perception has an explicit interfaces contract waiver.",
+    "locks/ecosystem.lock.yaml in jcheng-system is stale for three modules.",
+    "The ecosystem has no independent, cross-repository release QA yet."
+  ],
+  "evidence_references": [
+    { "repository": ".github", "path": "docs/baseline1/41-baseline1-final-acceptance.md", "kind": "report" },
+    { "repository": ".github", "path": "docs/baseline1/ratification/05-acceptance-report.md", "kind": "report" },
+    { "repository": "jcheng-system", "path": "deploy/piper-cell/evidence/20261201_pick_place", "kind": "hardware" },
+    { "repository": "jcheng-perception", "path": "evidence/servo_fusion_20261202", "kind": "integration" },
+    { "repository": "jcheng-learning", "path": "evidence/20261130_m3-closed-loop", "kind": "mock" },
+    { "repository": "jcheng-studio", "path": "evidence/20261201_piper_m4", "kind": "hardware" }
+  ]
+}

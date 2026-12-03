@@ -5,12 +5,27 @@ All notable ecosystem-level changes are recorded here. Format based on
 [Semantic Versioning](https://semver.org/) per repository.
 Repository-local changes stay in their own `CHANGELOG.md`; this file records
 events that cross repository boundaries or change the ecosystem baseline.
-The ecosystem itself has no version until M8, so entries are dated rather than
-versioned.
+The ecosystem has no stable version and makes no v1.0 claim. Dated entries
+record cross-repository events; candidate ecosystem releases are recorded as
+manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ## [Unreleased]
 
 ### Added
+
+- **Ecosystem release registry (REVR-01, 2026-12-03):** added
+  `releases/schema/ecosystem-release.v1.schema.json`, the first candidate
+  manifest `releases/ecosystem-0.3.0-rc.1.json` and its release notes. The
+  registry is the machine-readable second version layer; it pins exact commits
+  and contract hashes and never overrides a repository version.
+- `docs/release-management-policy.md`: repository release rules, readiness
+  states, PR checklist, manifest rules and the advisory → gate rollout.
+- `docs/ecosystem-version-roadmap.md`: revised candidate 0.2.0–1.0.0 route
+  assessed against the 2026-12-03 evidence.
+- `docs/compatibility-matrix.md`: declared interfaces/system-API compatibility,
+  including C-01 (devices/scenarios `system_api` range) and C-02 (lock drift).
+- Organization profile release-status section generated from the candidate
+  manifest; no module version is claimed as stable.
 
 - Organization profile sync to the 2026-12-02 evidence: learning M2 checkpoint
   and held-out evaluation, PiPER X supervised P3 evidence and an evidence image,

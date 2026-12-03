@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-02 · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-03 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -47,6 +47,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **冻结基线** | **Frozen** —— `jcheng-manipulation v1.0.0` @ `b3411e4`；MIT；基线完整 G8 记录于 2026-11-23 | 单台 ArmPi Ultra 上的范围限定 L5 硬件证据；平台整体从未做过端到端验证。[证据](#实验证据) |
 | **平台** | **ArmPi Ultra：Frozen**（2026-11-28）· **PiPER X：P2 只读 + 受监督 P3 证据** · **AR5：只读 xCore 探测 / 身份门禁** | 一次单次抓放通过、一次托盘重试未坐入；10/10 次悬停重复、干净的 3.0 s `JOINT_STEP`、租约丢失保持与深度目标 dry run 已记录；五次 `SERVO` 会话（10 Hz 下 11/11 或 6/6 个 setpoint）与一次双视角融合运行（100/100，5 Hz，稳定 0.84 mm / 0.16 deg）为单次证据；停止时延、坐入验证与重复性未测量。[平台转向](https://github.com/JCHENG-Robotics/.github/blob/main/docs/platform-transition.md) |
 | **生态基线 1** | **离线集成：COMPLETE**（记录 #40 已合并） | `BASELINE 1 COMPLETE: YES` · `DEPLOYMENT READY: NO`。[记录](https://github.com/JCHENG-Robotics/.github/blob/main/docs/baseline1/README.md) |
+| **生态发布** | **无稳定发布。** 候选 `0.3.0-rc.1`（release-candidate，部分验证） | 记录经过验证的跨仓组合，不是产品声明。[清单](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.json) · [发布说明](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md) |
 | **契约** | `jcheng-interfaces v0.8.0` 于 2026-12-02 打标签（安全代际与分类停止 kind），此前 v0.7.0（`SERVO` + `ethernet_arm` backend）；**system、studio、applications 与 teleop 固定 v0.8.0**；learning 固定 v0.5.0，mobile/devices/scenarios/simulation 固定 v0.3.0；**v0.2.0 仍是已签名的 ArmPi 部署 pin** | 基线 1 使用 v0.2.0 记录；感知仓有已记录豁免；代际字段尚未在硬件上演练。[契约仓](https://github.com/JCHENG-Robotics/jcheng-interfaces) |
 | **运行时** | `jcheng-system 0.3.0-dev0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据；2026-12-02 增加代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；R3 流式执行器仅离线 | 一次单次抓放、10/10 悬停、五次 `SERVO` 会话与一次融合运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **能力** | 感知、移动、学习、遥操作、设备、场景、仿真、操作台、任务编排 —— **实验性** | 每个仓库的最强证据见[能力矩阵](#核心能力)。 |
@@ -54,6 +55,23 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **安全** | **未认证。** 无急停、抱闸、独立编码器、力矩感知或自碰撞模型 | 软件停止是保持 / 零指令，不是安全等级停止。 |
 
 **状态词表：** `Frozen` · `Hardware verified` · `Offline verified` · `Experimental` · `Planned` · `Dormant` · `Conditional` · `Not ready`。定义与证据等级见 [docs/evidence.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md#2-status-vocabulary)。
+
+### 发布状态
+
+生态版本独立于各模块版本，只记录一起验证过的精确组合，不覆盖模块版本。Schema 与渠道见
+[releases/README.md](https://github.com/JCHENG-Robotics/.github/blob/main/releases/README.md)。
+
+| 项目 | 当前值 |
+|---|---|
+| 稳定生态发布 | **无** |
+| 候选发布 | `0.3.0-rc.1` —— 部分验证，部署未就绪 |
+| 开发基线 | 候选清单中记录的 `origin/main` SHA |
+| 契约 | `jcheng-interfaces 0.8.0` · `sha256:bbaf1edc…` |
+| 兼容性矩阵 | [跨仓兼容性](https://github.com/JCHENG-Robotics/.github/blob/main/docs/compatibility-matrix.md) |
+| 硬件范围 | ArmPi Ultra（冻结）与 PiPER X（单会话受监督）；AR5 只读 |
+| 已知限制 | [清单限制](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.3.0-rc.1.md#known-limitations-release-blockers) |
+| 发布政策 | [Release Management Policy](https://github.com/JCHENG-Robotics/.github/blob/main/docs/release-management-policy.md) |
+
 
 ## 生态架构
 

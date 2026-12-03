@@ -1,0 +1,79 @@
+# Cross-repository compatibility matrix
+
+Status: **advisory**, generated from the 2026-12-03 `origin/main` baseline.
+Owner: `.github` (policy) · Verifier: `jcheng-ops release compatibility` (read-only).
+
+This matrix records declared compatibility. It does not authorize a version
+upgrade and does not replace a runtime test.
+
+## 1. Contract versions
+
+| `jcheng-interfaces` | Tag | `contract_hash` |
+|---|---|---|
+| 0.1.0 | `v0.1.0` | `sha256:0b8d72ce…` |
+| 0.2.0 | `v0.2.0` | `sha256:afca22a4…` |
+| 0.3.0 | `v0.3.0` | `sha256:8bc92d18…` |
+| 0.5.0 | `v0.5.0` | `sha256:d2185f40…` |
+| 0.6.0 | `v0.6.0` | `sha256:60e9afd2…` |
+| 0.7.0 | `v0.7.0` | `sha256:6919c437…` |
+| 0.8.0 | `v0.8.0` | `sha256:bbaf1edc…` |
+
+## 2. Consumers
+
+| Repository | Interfaces range | Declared hash | Runtime IDL | Verdict |
+|---|---|---|---|---|
+| `jcheng-system` | `>=0.8,<0.9` | `bbaf1edc…` | full | compatible |
+| `jcheng-studio` | `>=0.8,<0.9` | `bbaf1edc…` | HTTP/WS | compatible |
+| `jcheng-applications` | `>=0.8,<0.9` | `bbaf1edc…` | HTTP/WS | compatible |
+| `jcheng-teleop` | `>=0.8,<0.9` | `bbaf1edc…` | `TeleopCommand` (reserved) | compatible |
+| `jcheng-learning` | `>=0.5,<0.6` | `d2185f40…` | `SkillIntent` | pinned-behind, low risk |
+| `jcheng-mobile` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
+| `jcheng-devices` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
+| `jcheng-scenarios` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
+| `jcheng-simulation` | `>=0.3,<0.4` | `8bc92d18…` | none (domain 43) | pinned-behind, declarative |
+| `jcheng-perception` | no pin | — | own messages | known waiver |
+| `jcheng-benchmark` | none | — | none | no contract |
+| `jcheng-ops` | none | — | HTTP only | no contract |
+| `jcheng-research` | none | — | none | no contract |
+
+## 3. System API
+
+`jcheng-system/configs/api.yaml` declares `api_version: "0.1.0"`.
+
+| Consumer | `system_api` | Verdict |
+|---|---|---|
+| mobile, simulation, learning, studio, applications, teleop | `>=0.1,<0.2` | compatible |
+| **devices, scenarios** | **`>=0.2,<0.4`** | **incompatible declaration (C-01)** |
+
+C-01 has no runtime effect because both repositories are offline, but it must be
+fixed before their next release.
+
+## 4. Lockfile drift (C-02)
+
+`jcheng-system/locks/ecosystem.lock.yaml` records stale commits for
+`jcheng-applications`, `jcheng-studio` and `jcheng-teleop`. It must be
+regenerated from real `origin/main` SHAs before any ecosystem release.
+
+## 5. Runtime relationships
+
+| Relationship | State |
+|---|---|
+| System ↔ Perception | partially verified (single scenario, domain 0) |
+| System ↔ Mobile | unverified; motion/navigation absent |
+| Studio ↔ System gateway | verified for one supervised `JOINT_STEP` |
+| Teleop ↔ System | offline; reserved stream not published |
+| Learning ↔ System | mock closed loop only |
+| Devices/Scenarios ↔ runtime | declaration only |
+| Simulation ↔ Benchmark | offline; benchmark suite unrun |
+
+## 6. Rules
+
+- Compatibility is declared per consumer; the ecosystem does not force a
+  uniform interfaces version.
+- A `pinned-behind` consumer is not a defect by itself. It becomes one when a
+  changed message it imports also changes its ROS 2 type hash.
+- Any contract change requires a new `jcheng-interfaces` tag, a regenerated
+  `interface_manifest.json`, and matching `configs/contract.yaml` and lock
+  updates.
+- `jcheng-ops release compatibility` is the reproducible check; this page is the
+  human summary.

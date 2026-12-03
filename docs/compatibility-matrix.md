@@ -43,10 +43,10 @@ upgrade and does not replace a runtime test.
 | Consumer | `system_api` | Verdict |
 |---|---|---|
 | mobile, simulation, learning, studio, applications, teleop | `>=0.1,<0.2` | compatible |
-| **devices, scenarios** | **`>=0.2,<0.4`** | **incompatible declaration (C-01)** |
+| devices, scenarios | `>=0.1,<0.2` | compatible (C-01 fixed in #14/#13) |
 
-C-01 has no runtime effect because both repositories are offline, but it must be
-fixed before their next release.
+C-01 was fixed on 2026-12-03 (`jcheng-devices` #14, `jcheng-scenarios` #13).
+The corrected range is `>=0.1,<0.2`.
 
 ## 4. Lockfile drift (C-02)
 

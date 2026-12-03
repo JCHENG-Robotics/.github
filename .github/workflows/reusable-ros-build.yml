@@ -8,7 +8,7 @@ on:
         description: ROS 2 distribution
         required: false
         type: string
-        default: humble
+        default: jazzy
       image:
         description: Digest-pinned container image
         required: false

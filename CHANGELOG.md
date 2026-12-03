@@ -13,6 +13,10 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Fixed
 
+- **Wave A tags (2026-12-03):** `jcheng-devices v0.2.0` (`872dd57` -> `d5ec428`)
+  and `jcheng-scenarios v0.1.1` (`13fabca` -> `370b5a5`) are annotated tags with
+  draft Releases and `SHA256SUMS`. Scenarios decouples the catalog version via
+  `CATALOG_VERSION` (`0.1.0`), so scenario content hashes are unchanged.
 - **Wave A closure (2026-12-03):** `jcheng-system` #142 regenerates the
   ecosystem lock (`verify_lock` LOCK OK), closing C-02. `jcheng-devices` #15
   lands the 0.2.0 release candidate on main (untagged). The candidate manifest

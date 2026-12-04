@@ -231,6 +231,10 @@ repo-local → contract 的提升走同一流程；提升前，其他仓不得�
 | B11 | 资产 provenance：模型/数据/资产有来源、版本、哈希 | assets/ + 数据集清单 | Medium |
 | B12 | 文档与状态词汇：四件套、标准词汇、链接可解析 | 文件系统 + 链接检查 | Low |
 
+> 实现映射（2026-12-04）：脚本的 B9=冻结引用（规范 B10）、B10=生成式副本
+> provenance（规范 B11 子集）、B11=Git 工作区审计（规范未定义）。规范 B9/B11/B12
+> 尚未完整实现；见 [`08-check-boundaries-design.md`](boundary-consolidation/08-check-boundaries-design.md) §3.1。
+
 输出：`boundary-report.json`（机器可读）+ `boundary-report.md`（人读）；每项给出
 仓库、证据路径、判定（pass/fail/waived）、豁免理由。第一版不修改任何仓库。
 

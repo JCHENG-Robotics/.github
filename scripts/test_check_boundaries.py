@@ -297,3 +297,22 @@ def test_report_mode_writes_outputs_and_exits_zero(tmp_path):
     assert cb.main(["--root", str(tmp_path), "--out", str(out)]) == 0
     assert (out / "boundary-report.json").is_file()
     assert (out / "boundary-report.md").is_file()
+
+
+def test_finding_exposes_repo_commit():
+    finding = cb.Finding("B1", "High", "repo", "x", "m", "s")
+    finding.repo_commit = "a" * 40
+    assert finding.to_dict()["repo_commit"] == "a" * 40
+
+
+def test_frozen_repo_b11_has_no_git_audit_finding(tmp_path):
+    repo = cb.Repo("jcheng-manipulation", tmp_path / "jcheng-manipulation", "FROZEN", None)
+    assert cb.rule_b11(repo, tmp_path / "missing-audit.md") == []
+
+
+def test_rule_catalog_records_design_mapping_and_gaps():
+    assert cb.RULE_CATALOG["B9"]["design"] == "B10"
+    assert cb.RULE_CATALOG["B10"]["design"] == "B11"
+    assert cb.RULE_CATALOG["B11"]["design"] == "new"
+    gaps = {item["design_rule"] for item in cb.COVERAGE_GAPS}
+    assert {"B9", "B11", "B12"} <= gaps

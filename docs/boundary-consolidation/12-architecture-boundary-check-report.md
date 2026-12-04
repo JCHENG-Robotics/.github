@@ -18,7 +18,9 @@
 
 规则覆盖：B1 依赖方向、B2 硬件访问、B3 运行时面、B4 运动执行旁路、B5 manifest
 合规、B6 契约版本/锁/部署树、B7 Schema 所有权、B8 设备/场景事实源、B9 冻结基线、
-B10 生成式副本 provenance、B11 Git 审计。
+B10 生成式副本 provenance、B11 Git 审计。实现 ID 与规范 ID 的映射及覆盖缺口见
+`08-check-boundaries-design.md` §3.1；报告同时输出 `rule_catalog` 与
+`coverage_gaps`，`repo_commit` 绑定每个 finding 的 HEAD。
 
 ## 2. 结果摘要
 

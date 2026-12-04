@@ -149,6 +149,7 @@ class Finding:
     message: str
     suggestion: str
     waiver: str | None = None
+    repo_commit: str | None = None
 
     @property
     def status(self) -> str:
@@ -163,6 +164,7 @@ class Finding:
             "message": self.message,
             "suggestion": self.suggestion,
             "waiver": self.waiver,
+            "repo_commit": self.repo_commit,
             "status": self.status,
         }
 
@@ -174,6 +176,7 @@ class Repo:
     layer: str
     manifest: dict[str, Any] | None
     manifest_error: str | None = None
+    commit: str | None = None
     findings: list[Finding] = field(default_factory=list)
 
     @property
@@ -639,6 +642,10 @@ def rule_b10(repo: Repo) -> list[Finding]:
 
 
 def rule_b11(repo: Repo, audit_file: Path) -> list[Finding]:
+    if repo.layer == "FROZEN":
+        # Frozen history is evidence; a merge inside the frozen tag lineage is
+        # not a mutable-workspace defect.
+        return []
     if not repo.is_git:
         return []
     findings: list[Finding] = []
@@ -730,6 +737,27 @@ def apply_waivers(findings: list[Finding], waiver_path: Path) -> list[dict[str, 
     return entries
 
 
+RULE_CATALOG = {
+    "B1": {"design": "B1", "name": "dependency direction"},
+    "B2": {"design": "B2", "name": "hardware access"},
+    "B3": {"design": "B3", "name": "runtime surface"},
+    "B4": {"design": "B4", "name": "motion authority"},
+    "B5": {"design": "B5", "name": "manifest compliance"},
+    "B6": {"design": "B6", "name": "contract version"},
+    "B7": {"design": "B7", "name": "schema ownership"},
+    "B8": {"design": "B8", "name": "source-of-truth duplication"},
+    "B9": {"design": "B10", "name": "frozen refs (design B10)"},
+    "B10": {"design": "B11", "name": "generated-copy provenance (subset of design B11)"},
+    "B11": {"design": "new", "name": "Git workspace audit (not in design B1-B12)"},
+}
+
+COVERAGE_GAPS = [
+    {"design_rule": "B9", "name": "evaluation claims", "status": "not_implemented"},
+    {"design_rule": "B11", "name": "asset provenance (non-generative-copy)", "status": "partial"},
+    {"design_rule": "B12", "name": "documentation and status vocabulary", "status": "not_implemented"},
+]
+
+
 def check(root: Path, mode: str) -> dict[str, Any]:
     repos: dict[str, Repo] = {}
     for name in PRODUCT_REPOS:
@@ -738,6 +766,8 @@ def check(root: Path, mode: str) -> dict[str, Any]:
             continue
         repo = Repo(name, path, LAYERS.get(name, "?"), None)
         load_manifest(repo)
+        if repo.is_git:
+            repo.commit = git(repo, "rev-parse", "HEAD") or None
         repos[name] = repo
 
     audit_file = root / ".github/docs/boundary-consolidation/09-git-operation-audit.md"
@@ -754,6 +784,10 @@ def check(root: Path, mode: str) -> dict[str, Any]:
         findings += rule_b9(repo)
         findings += rule_b10(repo)
         findings += rule_b11(repo, audit_file)
+
+    for finding in findings:
+        owner = repos.get(finding.repo)
+        finding.repo_commit = owner.commit if owner else None
 
     apply_waivers(findings, root / ".github/boundary-waivers.yaml")
 
@@ -776,6 +810,8 @@ def check(root: Path, mode: str) -> dict[str, Any]:
         ],
         "findings": [finding.to_dict() for finding in findings],
         "summary": summary,
+        "rule_catalog": RULE_CATALOG,
+        "coverage_gaps": COVERAGE_GAPS,
     }
 
 
@@ -794,12 +830,22 @@ def write_markdown(report: dict[str, Any], path: Path) -> None:
     ]
     for key, value in sorted(report["summary"].items()):
         lines.append(f"| {key} | {value} |")
-    lines += ["", "## Findings", "", "| Rule | Severity | Repo | Evidence | Message | Status |", "|---|---|---|---|---|---|"]
+    lines += ["", "## Findings", "", "| Rule | Severity | Repo | Commit | Evidence | Message | Status |", "|---|---|---|---|---|---|---|"]
     for finding in report["findings"]:
+        commit = (finding.get("repo_commit") or "unknown")[:12]
         lines.append(
-            f"| {finding['rule']} | {finding['severity']} | {finding['repo']} | "
+            f"| {finding['rule']} | {finding['severity']} | {finding['repo']} | `{commit}` | "
             f"`{finding['evidence']}` | {finding['message']} | {finding['status']} |"
         )
+    lines += ["", "## Rule catalog and coverage gaps", ""]
+    lines.append("| Implemented | Design | Name |")
+    lines.append("|---|---|---|")
+    for rule, entry in sorted(report.get("rule_catalog", {}).items()):
+        lines.append(f"| {rule} | {entry['design']} | {entry['name']} |")
+    lines += ["", "| Design gap | Name | Status |", "|---|---|---|"]
+    for gap in report.get("coverage_gaps", []):
+        lines.append(f"| {gap['design_rule']} | {gap['name']} | {gap['status']} |")
+    lines += ["", "A clean rule in this report does not imply the design rule is implemented; see the coverage gaps above."]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

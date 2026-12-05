@@ -40,6 +40,7 @@ PRODUCT_REPOS = (
     "jcheng-learning",
     "jcheng-teleop",
     "jcheng-devices",
+    "jcheng-skills",
     "jcheng-simulation",
     "jcheng-scenarios",
     "jcheng-studio",
@@ -58,6 +59,7 @@ LAYERS = {
     "jcheng-learning": "L3",
     "jcheng-teleop": "L3",
     "jcheng-devices": "DEV",
+    "jcheng-skills": "SKILL",
     "jcheng-simulation": "SIM",
     "jcheng-scenarios": "SCEN",
     "jcheng-studio": "L4",
@@ -96,6 +98,7 @@ MODULE_REPO = {
     "jcheng_teleop": "jcheng-teleop",
     "jcheng_teleop_ros": "jcheng-teleop",
     "jcheng_devices": "jcheng-devices",
+    "jcheng_skills": "jcheng-skills",
     "jcheng_simulation": "jcheng-simulation",
     "jcheng_simulation_robots": "jcheng-simulation",
     "jcheng_simulation_arm": "jcheng-simulation",
@@ -249,7 +252,7 @@ def allowed_edge(source_layer: str, target_layer: str) -> bool:
         return target_layer in {"L1", "L2"}
     if source_layer == "L2":
         return target_layer in {"L1"}
-    if source_layer in {"OPS", "BENCH", "SCEN", "DEV", "SIM", "RESEARCH", "L0", "FROZEN"}:
+    if source_layer in {"OPS", "BENCH", "SCEN", "DEV", "SKILL", "SIM", "RESEARCH", "L0", "FROZEN"}:
         return target_layer in {"L1"}
     return False
 

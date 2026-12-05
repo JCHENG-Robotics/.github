@@ -141,10 +141,12 @@ Organization profile: [profile/README.md](profile/README.md) | [profile/README.z
   not measured. AR5 has a read-only xCore joint-state probe on both controllers
   and a dual-arm profile, but remains behind its identity gate.
 - **New repositories:** `jcheng-devices` v0.1.0 (10 device profiles / 7
-  capability profiles, official PiPER X and AR5 data pulls, offline only) and
+  capability profiles, official PiPER X and AR5 data pulls, offline only),
   `jcheng-scenarios` v0.1.0 (three admitted scenarios, eight schemas, offline
   only; a 2026-12-01 tray pick/place task record links `reagent_transfer`, but
-  is not a scenario result).
+  is not a scenario result) and `jcheng-skills` v0.1.0 candidate (six reference
+  skills, one deterministic mock provider, three mock bindings, eight
+  repository-local schemas; offline, untagged and admission pending review).
 - **Recent versions:** `jcheng-studio` v0.10.0 (one supervised M4
   hardware-acceptance step), `jcheng-system` 0.3.0-dev0, `jcheng-learning`
   v0.2.0 (M3 mock closed loop), `jcheng-applications` v0.1.0,

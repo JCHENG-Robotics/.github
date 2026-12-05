@@ -12,6 +12,7 @@
 | L3 | `jcheng-simulation` | 离线多机器人被控对象，固定在域 43 | 打开设备、加入域 0/41/42、向真实系统发运动 |
 | L3 | `jcheng-teleop` | 遥操作意图：输入调理与 `TeleopCommand` 流（v0.3.0：离线核心；无运行时发布） | 发布厂商话题、打开串口、访问设备、加入硬件域、直接运动 |
 | L3 | `jcheng-devices` | 设备库：显式设备注册、声明式设备/能力描述、型号与能力建模、离线校验（v0.1.0 实验性） | 打开设备、发布厂商话题、加入 DDS 域、运动命令、独立控制通道 |
+| L3 | `jcheng-skills` | 技能库：单技能语义、技能定义/Provider/绑定/调用/结果、离线校验与确定性 mock（v0.1.0 候选，未打标签） | 任务编排、任务成功判定、运动执行、设备事实、感知/学习算法、DDS/ROS 节点 |
 | L4 | `jcheng-studio` | 操作台：连接诊断、关节调试、轨迹检查与实验记录；只调用网关 HTTP/WS | 加入 DDS 域、ROS 硬件话题、rclpy 直连、访问设备、执行运动 |
 | L4 | `jcheng-applications` | 任务编排：配方校验、确定性规划、失败关闭的网关意图序列（v0.1.0：离线核心 + 受监督 mock 网关意图） | ROS 硬件话题、rclpy 直连、加入 DDS 域、直接执行运动 |
 | OPS | `jcheng-ops` | 无人值守巡检、看门狗、服务自愈 | 发送运动命令、加入 DDS 图、访问设备 |
@@ -23,8 +24,8 @@
 依赖方向：L4 -> L2 API；L3 -> L1 + L2 客户端；L2 -> L1；OPS -> 仅 HTTP 健康端点；L0 -> 所有（仅 CI）。
 本表只定义分层与依赖方向；**职责所有权、事实源、运行时权限、Schema 归属与评测归属**以
 [`repo-boundaries.md`](repo-boundaries.md) 为准。
-`jcheng-benchmark`、`jcheng-mobile-bench`、`jcheng-scenarios` 与 `jcheng-research`
-不在运行时依赖图中；`jcheng-simulation` 只使用域 43。
+`jcheng-benchmark`、`jcheng-mobile-bench`、`jcheng-scenarios`、`jcheng-skills`
+与 `jcheng-research` 不在运行时依赖图中；`jcheng-simulation` 只使用域 43。
 `jcheng-studio`（L4，2026-11-26 准入，v0.7.0）只经系统网关的 HTTP/WS 接口
 访问机器人，不加入任何 DDS 域，也不成为运动来源。
 `jcheng-applications`（L4，2026-11-26 准入，v0.1.0 离线核心 + 受监督 mock 网关意图）
@@ -43,6 +44,12 @@ DDS 域、不启动 ROS 2 节点、不打开设备、不执行任务，也不发
 场景约束不能替代 `jcheng-system` 的运行时安全机制；applications、simulation、
 benchmark 与设备库只读取固定版本的声明文件，跨仓库消费前必须走
 `jcheng-interfaces` 评审。
+`jcheng-skills`（L3，2026-12-05 准入提案，v0.1.0 候选，未打标签）是离线技能库：
+显式技能/Provider/绑定注册表、八个仓库内 Schema、能力匹配、结果分类与确定性
+Mock Provider。它不加入 DDS 域、不启动节点、不打开设备、不发布意图或运动，
+也不定义任务成功；任务成功仍归 `jcheng-scenarios`，编排归
+`jcheng-applications`，执行归 `jcheng-system`。八个技能 Schema 在跨仓库消费前
+只是仓库内 v1 文档；首个外部消费者必须先完成 `jcheng-interfaces` 提案。
 
 ## 文档要求
 

@@ -11,6 +11,16 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ## [Unreleased]
 
+### Added
+
+- **Skill library admission proposal (2026-12-05):** `jcheng-skills` is created
+  as a public L3 `SKILL` repository with a v0.1.0 candidate, untagged. It
+  contains six atomic reference skills, one deterministic mock provider, three
+  mock bindings (5-DoF and 6-DoF), eight repository-local schemas, a capability
+  matcher, result classification and an offline gate. It has no DDS domain, ROS
+  node, device access, motion authority or runtime edge; the schemas are not
+  `jcheng-interfaces` contracts. Admission is pending review.
+
 ### Fixed
 
 - **Perception tag (2026-12-03):** `jcheng-perception v0.2.0` annotated tag

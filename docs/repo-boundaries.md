@@ -64,6 +64,7 @@
 | `jcheng-learning` | L3 | 数据集契约、校验、训练、离线评测、策略产物 | 运行时节点、设备、直接运动、生态评测 | L1 | 训练时访问设备、把模型指标当生态结论 |
 | `jcheng-teleop` | L3 | 操作员输入调理、`TeleopCommand` 意图、采集/回放、监督授权 | 输入设备驱动、租约签发、运动执行、数据集契约 | L1 + L2 客户端 | 打开设备、发布厂商话题、直接运动、自建租约 |
 | `jcheng-devices` | L3 DEV | 设备身份、运动学、声明限位、能力、provenance、离线校验 | 运行时 I/O、部署配置、安全覆盖、运动 | 无（离线） | 打开设备、加入 DDS、发布话题、替换部署实例 |
+| `jcheng-skills` | L3 SKILL | 单技能语义、技能定义/Provider/绑定/调用/结果、物理后置条件、离线校验与确定性 mock | 任务编排、任务成功判定、运动执行、设备事实、感知/学习算法、生态评测 | 无（离线） | 加入 DDS、启动节点、打开设备、发布意图/运动、复制设备/场景事实、定义任务成功 |
 | `jcheng-simulation` | SIM | 虚拟 plant、world、mock、域 43、truth 标签 | 任务成功判定、设备目录、真实运动 | L1（只读） | 加入域 0/41/42、向真实系统发运动、声称硬件验证 |
 | `jcheng-scenarios` | SCEN | 场景注册表、环境/语义/任务/约束/评测声明、场景校验 | 执行、编排、测量、仿真、设备目录 | 无（离线） | 加入 DDS、启动节点、执行任务、发布意图、虚构结果 |
 | `jcheng-studio` | L4 | 观察、诊断、会话/轨迹/实验记录、意图转发、停止代理 | DDS、设备访问、租约持有、运动分发、设备/感知/统计算法 | L2 HTTP/WS + L1 | 自建 LeaseManager、调用 `/motion/dispatch`、执行运动 |
@@ -90,6 +91,7 @@
 | 设备身份/运动学/声明限位/能力 | `jcheng-devices/registry/` | system 的部署实例（生成式快照）、simulation 的 plant 引用、learning/studio 的只读引用 | `device_id@profile_version#sha256`；重叠字段不一致即阻断发布 |
 | 某台机器人的部署配置与安全覆盖 | `jcheng-system/configs/robots/<robot>/` | 无（运行时只读本地） | `robot-profile.v1` schema + profile SHA-256 |
 | 配方/步骤编排/重试 | `jcheng-applications/recipes/` | 测试 Fixture | recipe schema + contract hash |
+| 单技能语义/物理后置条件/失败分类 | `jcheng-skills/skills/` 与 `registry/` | applications 的 skill 引用（未来）、benchmark 的结果引用（未来） | `skill_id@version` + 注册表校验 + content hash |
 | 现场观测/scene_state | `jcheng-perception` 的 ROS 消息/输出 | 离线数据集（带 provenance） | 时间戳/TF/来源标签 |
 | 底盘里程计/地图/路径 | `jcheng-mobile` | 无 | 来源必须为真实 scan matching |
 | 数据集契约/训练/策略 | `jcheng-learning/docs/m1/` | teleop 的 capture 适配器、perception 的导出器 | `dataset_id` + `SHA256SUMS` |
@@ -98,6 +100,7 @@
 | 实机运动/租约/仲裁/停止 | `jcheng-system` | 无 | `ExecuteMotion` + 租约 + 停止锁存 |
 | 跨仓通信格式/错误码 | `jcheng-interfaces` | 无（只允许生成绑定） | contract hash + manifest |
 | 生态级测量结果 | `jcheng-benchmark` | 无 | suite + dataset 哈希 + provenance |
+| 技能调用/结果格式 | `jcheng-skills`（repo-local v1） | 未来 applications/benchmark 只读引用 | `skill-result.v1` + evidence class + simulated 标记 |
 | 部署单元/探活/自愈 | `jcheng-ops` | 无 | systemd unit + 健康端点 |
 | 冻结基线 | `jcheng-manipulation@v1.0.0`（`b3411e4`） | 无 | tag + commit SHA + 证据路径 |
 
@@ -123,6 +126,7 @@
 | 部署/重启 | `jcheng-ops` | HTTP 健康端点 | 连续失败 + 运动态检查 | 无业务逻辑 |
 | 设备描述 | `jcheng-devices` | 注册表 | 离线校验 | 无运行时权限 |
 | 场景声明 | `jcheng-scenarios` | 注册表 | 离线校验 | 无运行时权限 |
+| 技能语义声明 | `jcheng-skills` | 注册表/定义 | 离线校验 | 无运行时权限；不定义任务成功或运动 |
 
 ## 6. Schema Ownership Matrix（SCH）
 
@@ -142,6 +146,7 @@
 |---|---|---|---|---|
 | scenario/task/environment/semantics/capability-requirements/operational-constraints/evaluation/registry（8 个） | scenarios | 仅本仓 | repo-local v1 | applications/simulation/benchmark/perception 任一实际解析即触发 |
 | device-profile.v1 / capability-profile.v1 | devices | 仅本仓 | repo-local v1 | simulation/learning/studio 任一实际解析即触发 |
+| skill-definition / skill-registry / provider-registry / binding-registry / embodiment-binding / embodiment-profile / skill-invocation / skill-result（8 个） | skills | 仅本仓与证据 | repo-local v1 | applications/benchmark 任一实际解析即触发 |
 | ore_dataset / ore_dual_view_dataset / ore_evaluation / scene_association / scene_state v1/v2 | perception | 仅本仓与证据 | repo-local v1 | 与其他仓交换实例即触发 |
 | dataset-quality-report.v1 | learning | 仅本仓 | repo-local v1 | benchmark 或其他仓消费即触发 |
 | teleop capture/dataset/status/export（代码内 13 个） | teleop | studio 读 status | repo-local v1 | studio 或其他仓解析即触发 |
@@ -160,6 +165,7 @@
 | 产物 | 所有者 | 可以做 | 不可以做 |
 |---|---|---|---|
 | 任务成功/失败语义 | `jcheng-scenarios` | 声明条件、指标定义、业务阈值策略 | 执行测量、写结果 |
+| 单技能物理后置条件 | `jcheng-skills` | 声明技能后置条件、失败分类、恢复与验证策略 | 定义任务成功、评测阈值、执行测量 |
 | 安全/控制一致性用例 | `jcheng-system` | 定义并运行 conformance cases | 把用例计入任务成功率 |
 | 生态级测量与报告 | `jcheng-benchmark` | 执行 suite、聚合、阈值评估、provenance 报告 | 定义任务成功、自创阈值、生成/回填数据 |
 | 仓库自身验收 | 各仓 `ACCEPTANCE.md` | 声明本仓 L0–L5 结果与限制 | 代替 benchmark 的生态结论 |
@@ -263,6 +269,7 @@ repo-local → contract 的提升走同一流程；提升前，其他仓不得�
 | D-08 | 允许具有明确 provenance、版本、哈希和一致性校验的生成式副本、部署快照及测试 Fixture。 | 2026-11-27 |
 | D-09 | **System** 必须保留独立安全覆盖配置，不得依赖 Devices 的在线可用性。 | 2026-11-27 |
 | D-10 | **Scenarios** 可以声明业务验收阈值，但不得覆盖 System 的安全阈值或虚构实验结果。 | 2026-11-27 |
+| D-11 | **Skills** 是单技能语义与物理后置条件的唯一声明源；任务成功仍归 Scenarios，编排归 Applications，运动归 System。 | 2026-12-05 |
 
 ## 附录 B：已知偏差登记（迁移前）
 

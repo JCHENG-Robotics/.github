@@ -94,7 +94,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | **L0 治理** | `.github` | 策略、模板、复用 CI、生态记录 |
 | **L1 契约** | `jcheng-interfaces` | ROS IDL、HTTP/WS Schema、契约哈希 |
 | **L2 系统** | `jcheng-system` | 安全、租约、仲裁、执行、硬件桥、网关 |
-| **L3 能力** | `jcheng-manipulation`（冻结）、`jcheng-perception`、`jcheng-teleop`、`jcheng-learning`、`jcheng-devices`、`jcheng-mobile`（休眠） | 感知、意图、学习、设备声明 |
+| **L3 能力** | `jcheng-manipulation`（冻结）、`jcheng-perception`、`jcheng-teleop`、`jcheng-learning`、`jcheng-devices`、`jcheng-skills`、`jcheng-mobile`（休眠） | 感知、意图、学习、设备声明、技能语义 |
 | **L4 应用** | `jcheng-studio`、`jcheng-applications` | 操作台、任务编排 |
 | **侧翼平面** | `jcheng-simulation`、`jcheng-scenarios`、`jcheng-benchmark`、`jcheng-ops`、`jcheng-research` | 仿真、声明、测量、运维、调研 |
 
@@ -130,6 +130,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | 数据集、离线训练与策略产物 | v0.3.0；M1 基础设施 + M3 Mock 闭环；K27 导入、标注与补料 |
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.4.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.2.0；10 个设备 / 7 个能力；协议感知 v2；JCR 身份 v0.2.0；离线 |
+| [`jcheng-skills`](https://github.com/JCHENG-Robotics/jcheng-skills) | L3 | 单技能语义、Provider、绑定与 Mock 结果 | v0.1.0 候选；6 个技能；8 个仓库内 Schema；仅 Mock；离线 |
 | [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.11.0；设备优先工作区；M4 受监督 step 通过；预览中继移除；v0.8.0 pin |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.2.0；v0.8.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 域 43 上的多机器人被控对象 | v0.2.0；Mock 已验证，Gazebo 部分；PiPER X MuJoCo 管线在标签后吸收 |
@@ -156,6 +157,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | 学习 | `jcheng-learning` | 0.3.0 | M1 数据集契约；正式 M2 SmolVLA checkpoint + seed-0 复跑 + 留出评估（benchmark 不确定）；M3 Mock 闭环；K27 导入、标注与补料包络 | **实验性 · 离线** |
 | 遥操作 | `jcheng-teleop` | 0.4.0 | M1 ROS-free 核心；Mock / 仿真 L3；异常退出停止/释放；D17 PICO 适配器 | **实验性 · 离线** |
 | 设备库 | `jcheng-devices` | 0.2.0 | 10 个设备 / 7 个能力；协议感知 v2；JCR 身份 v0.2.0；校验器与 CI | **实验性 · 离线** |
+| 技能库 | `jcheng-skills` | 0.1.0 候选 | 6 个参考技能；1 个确定性 Mock Provider；3 个 Mock 绑定；8 个 Schema；无硬件 | **实验性 · 离线** |
 | 场景库 | `jcheng-scenarios` | 0.1.1 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
 | 仿真 | `jcheng-simulation` | 0.2.0 | 域 43；Mock 已验证，Gazebo 部分；PiPER X MuJoCo 管线（标签后） | **实验性 · 离线** |
 | 操作台 | `jcheng-studio` | 0.11.0 | 设备优先工作区；M4 受监督 `JOINT_STEP` 通过；失败关闭切换；预览中继移除 | **实验性 · 部分硬件** |

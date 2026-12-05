@@ -8,7 +8,43 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## 生态进展（2026-12-03）
+## 生态进展（2026-12-06）
+
+- **技能库进入分类表（离线）：** `jcheng-skills` 于 2026-12-05 登记为 L3 SKILL
+  仓库（PR #60，决策 D-11）：6 个参考技能（`pick`、`transport`、`align`、
+  `insert`、`retreat`、`verify_insertion`）、1 个确定性 mock provider、3 个
+  mock 绑定、8 个仓库内 Schema 与 145 项测试。五件套文档齐备；它是 v0.1.0
+  候选、未打标签、离线，且**准入仍在评审中**。它不加入 DDS 图、不启动节点、
+  不打开设备、不定义任务成功；任务成功仍归 `jcheng-scenarios`，编排归
+  `jcheng-applications`，执行归 `jcheng-system`。
+- **边界发现绑定仓库提交（2026-12-04）：** 仅报告的架构检查器为每条发现记录
+  扫描时的仓库 HEAD（`repo_commit`），并输出已实现的 `rule_catalog` 与
+  `coverage_gaps`（设计 B9 评测声明、B11 资产 provenance、B12 文档尚未完整
+  实现）。B11 跳过 `FROZEN` 仓库，消除一个误报（2026-12-04 工作区 27 → 26 条
+  发现）。报告明确说明：一条规则干净不代表设计规则已存在或仓库已合规。23 项
+  检查器测试与 `scripts/check_org_files.sh` 通过；不修改任何目标仓库。
+- **可复用 ROS 构建默认 Jazzy（2026-12-05）：** 组织
+  `reusable-ros-build.yml` 的默认发行版与主页工具链行由 Humble 改为 Jazzy，
+  与 2026-12-02 的生态基线一致。
+- **调研仓库（2026-12-04）：** `jcheng-research` 新增 nanoAstra VLM 评估
+  （仅仿真、协议已暂停；17.8% 标题数字不是实机结果）、K27 历史经验挖掘与整合
+  报告（h8 上经典 CV 优于神经基线；ACT 欠拟合；SE(3) 朝向失败）以及可复现的
+  分析场景回放参考（`jcheng-simulation` PR #13 `--scene-variant analysis`；
+  64 picked / 68 placed / 0 errors，逐局与 2026-12-03 相同）。现有 20 份草案
+  报告与 13 份实验记录，均未经独立评审。
+- **移动底盘 Jazzy 迁移与静态几何（2026-12-03）：** `jcheng-mobile` v0.2.0
+  迁移到 Jazzy Nav2 1.3 —— `nav2_navfn_planner::NavfnPlanner` 与
+  `nav2_behaviors::*` 类名、BT 插件自动发现、`collision_monitor` 保留在速度链、
+  docking/route 参数段，以及移除这两个 server 的裁剪版
+  `navigation_launch_mobile.launch.py`。实测 M10 安装位
+  `(-0.225, +0.200, -0.980) m`、yaw 0 与底盘轮廓 `0.66 x 0.60 m` 已应用到
+  launch、URDF 与代价地图（inflation 0.75 m）。Orin/Jazzy 静态接入已记录
+  （10 Hz 扫描、10 Hz ICP 里程计、亚毫米静态噪声、地图、Nav2 active、仅规划器
+  路径成功）。`collision_monitor` 可配置但**不可用**：自遮挡的 M10 在无障碍时
+  仍报 `STOP (footprint)`。运动、导航、漂移与其余底盘几何仍未验证。
+- **部署仍为 NOT READY。** 本仓库不授权真实运动或硬件输出。
+
+## 上一进展（2026-12-03）
 
 - **发布登记册：** 首个机器可读的生态候选 `0.3.0-rc.1`（release-candidate，
   部分验证；部署 **NOT READY**）记录在
@@ -225,7 +261,8 @@
 | [docs/release-management-policy.md](docs/release-management-policy.md) | 仓库发布规则与生态发布登记册 |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | 候选生态 0.2.0–1.0.0 路线 |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | 声明的契约与 system-API 兼容性 |
-| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-27b.json](acceptance/ecosystem-2026-11-27b.json) | 上一版机器可读验收（历史） |

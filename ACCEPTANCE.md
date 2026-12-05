@@ -2,9 +2,10 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization. The current snapshot is **2026-12-03**;
-> post-Baseline-1 contract, release-candidate and PiPER progress is recorded
-> below but is not retroactively folded into the Baseline 1 result.
+> and not a deployment authorization. The current snapshot is **2026-12-06**;
+> post-Baseline-1 contract, release-candidate, skill-admission and PiPER/mobile
+> progress is recorded below but is not retroactively folded into the Baseline 1
+> result.
 > Operator: JerichoCheng. Independent QA: PASS WITH FINDINGS, P2 fixed. Reviewer
 > for the final record: pending.
 > Scope: the whole ecosystem (governance, contracts, system runtime, frozen
@@ -86,6 +87,11 @@ verification JSON is in the local staging archive
 | Learning K27 annotation | `jcheng-learning` | L1 | pass, offline — optional `annot` extra for bottle annotation/QA; 6 new tests, suite 222; AGPL detector opt-in; no weights or datasets | `src/jcheng_learning/annot/`; `docs/m4/01-OFFLINE-ANNOT.md` |
 | Studio camera preview removal | `jcheng-studio` | L0 | pass — independent PiPER preview relay removed (backend route, frontend card, tests); overview feeds remain; no device or motion authority | `jcheng-studio` #45; `backend/app/`, `frontend/src/pages/devices/PiperOverview.tsx` |
 | Research 5090 / RLT / Thor records | `jcheng-research` | L0 | pass (record only) — read-only source records for π₀.₅/RL-token, Thor FP16 deploy and Piper X v1.1 sync; nothing executed, no weights copied | `references/manipulation/piper-x-rlt.md`; `references/system/piper-x-thor-deploy.md`; `references/manipulation/piper-x-sim-sync-v11.md` |
+| Skill library admission | `jcheng-skills` | L0–L1 | pass (record only), **review pending** — six reference skills, one mock provider, three mock bindings, eight repository-local schemas, 145 tests; offline, untagged, no DDS/node/device/motion; five-document set present | `jcheng-skills/ACCEPTANCE.md`; `capability.yaml`; `evidence/20261205_m0_m3_scaffold/` |
+| Boundary findings commit-bound | `.github` | L0 | pass — every finding carries `repo_commit`; `rule_catalog` + `coverage_gaps`; B11 skips `FROZEN`; 26/26 findings on the 2026-12-04 workspace; 23 tests; report-only | `scripts/check_boundaries.py`; `docs/boundary-consolidation/12-architecture-boundary-check-report.md` |
+| Reusable ROS build default | `.github` | L0 | pass — `reusable-ros-build.yml` defaults to Jazzy; profile toolchain line matches | `.github/workflows/reusable-ros-build.yml`; `profile/README.md` |
+| Research nanoAstra / K27 history / replay | `jcheng-research` | L0–L1 | pass (record only) — nanoAstra draft (simulation-only), K27 historical-experience report and analysis-scene replay reference (64/68, per-episode identical); nothing re-run on the robot; 20 drafts / 13 records, unreviewed | `reports/20261130-nanoastra-vlm-manipulation.md`; `reports/20261203-hxm-historical-experience.md`; `experiments/20261203-piper-v11-replay/repro_analysis_variant.md` |
+| Mobile v0.2.0 Jazzy / geometry / Orin static | `jcheng-mobile` | L0–L5 | partial pass — Jazzy Nav2 migration and measured mount/footprint applied; Orin static scan/ICP/map/Nav2 and planner-only pass; collision_monitor self-occluded; motion/navigation unverified | `jcheng-mobile/ACCEPTANCE.md`; `evidence/20261203_orin_static/` |
 | M3 mock stack and S1–S17 | `jcheng-system` | L2–L3 | pass (15 passed, 2 skipped, 0 required failures; 16 pytest) | `docs/ecosystem/10-m3-execution.md` |
 | M4 read-only hardware integration | `jcheng-system` | L5 | pass (1799/1799 `measured`, `writes=0`, 30 min) | `docs/ecosystem/evidence/m4-readonly-20261123/` |
 | M5.1 mock ROS transport | `jcheng-system` | L2–L3 | pass (5 ROS tests; CI `m5-mock`) | `jcheng-system/tests_ros/` |
@@ -97,7 +103,7 @@ verification JSON is in the local staging archive
 | M6 S14 base / full G8 | `jcheng-system` | L5 | retired with the ArmPi platform | — |
 | Teleop intake + simulation bridge | `jcheng-system`, `jcheng-teleop` | L2–L3 | pass (mock/simulation only) — intake 7+3 tests, ArmPi/Gate-2 domain-43 bridge; no hardware | `jcheng-system/e2e/reports/20261126_teleop_sim/`; `jcheng-teleop/ACCEPTANCE.md` |
 | Frozen baseline v1.0.0 | `jcheng-manipulation` | L5 | pass (G8, build, ops; see its ACCEPTANCE.md) | `evidence/g8_acceptance_20261123/` |
-| Mobile capability v0.1.0 | `jcheng-mobile` | L0–L5 | partial pass — offline + static `/scan`, `/odom`, `/map`; motion, mount pose and navigation unverified | `jcheng-mobile/ACCEPTANCE.md` |
+| Mobile capability v0.2.0 | `jcheng-mobile` | L0–L5 | partial pass — Jazzy Nav2 1.3 migration and measured M10/footprint applied; static `/scan`, `/odom`, `/map`, Nav2 lifecycle and planner-only path pass on the Orin (2026-12-03); collision_monitor self-occluded; motion, navigation and drift unverified | `jcheng-mobile/ACCEPTANCE.md`; `evidence/20261203_orin_static/README.md` |
 | Perception capability v0.2.0 | `jcheng-perception` | L1–L5 | partial — synthetic, data path, aligned depth, split edge, one dual-view run, offline ore-scene S0/S1, the 2026-12-01 depth target and seedless tray search, 2026-12-02 pose tracker, 10 Hz moving-target shadow run and offline tray benchmark (P1 ≤1 px median not met), and 2026-12-03 wrist j4 extension (post-tag main); the translucent tray is not depth-measurable; the P3 two-view residual is 52.6 mm; repeatability, real-ore accuracy, multi-pose and motion unverified | `jcheng-perception/ACCEPTANCE.md`; `evidence/servo_tracker_20261202/`, `servo_shadow_20261202/`, `eval_track_20261202/`, `evidence/kinematic_20261203/` |
 | Operations v0.1.0 | `jcheng-ops` | L5 | partial (installed and verified; watchdog never fired; frozen pose-gateway guard offline/static-tested, live disable pending; Engineering Ops M1/M1.1/M1.2 host-side read-only plane passes 97 tests; runtime ops unchanged) | `jcheng-ops/ACCEPTANCE.md` |
 | Operator console v0.11.0 | `jcheng-studio` | L0–L5 | partial pass — device-first workspaces, PiPER capture/replay relay, the 2026-12-01 M4 supervised `JOINT_STEP` passed; 2026-12-02 adds v0.8.0 adoption, fail-closed unknown device state, serialized switching and a read-only latched stop; 2026-12-03 removes the independent camera preview relay; no general hardware acceptance | `jcheng-studio/ACCEPTANCE.md` |
@@ -105,10 +111,11 @@ verification JSON is in the local staging archive
 | Learning capability v0.3.0 | `jcheng-learning` | L0–L1 | pass — M1 dataset infrastructure, M2 formal run (inconclusive), M3 ROS-free core/`SkillIntent` node and one mock closed loop; 2026-12-02 adds K27 dual-arm import, refill envelope, event-stream adapter and normalized vocabulary; 2026-12-03 adds the optional K27 annotation/QA extra; no consumer, cell deployment or hardware | `jcheng-learning/ACCEPTANCE.md`; `src/jcheng_learning/annot/` |
 | Teleoperation v0.4.0 | `jcheng-teleop` | L0–L3 | pass — M0 design/M1 ROS-free core + system mock intake/simulation bridge; v0.8.0 pin; abnormal-exit stop/release fixes and D17 PICO input adapter; no hardware | `jcheng-teleop/ACCEPTANCE.md` |
 | Device library v0.2.0 | `jcheng-devices` | L0–L1 | pass — 10 device profiles / 7 capability profiles with protocol-aware `device-profile.v2` (v1 still loads), validator and CI; 159 tests; JCR identity v0.2.0 on post-tag main; official PiPER/AR5 data `partial`; offline only | `jcheng-devices/ACCEPTANCE.md`; `registry/identity.yaml` |
+| Skill library v0.1.0 candidate | `jcheng-skills` | L0–L1 | pass (record only), review pending — 6 skills, 1 mock provider, 3 mock bindings, 8 schemas, 145 tests; offline, untagged; no node, DDS, device or motion authority | `jcheng-skills/ACCEPTANCE.md`; `registry/`; `evidence/20261205_m0_m3_scaffold/` |
 | Scenario catalog v0.1.1 | `jcheng-scenarios` | L0 | pass — 3 admitted scenarios, 8 schemas, offline validation; a 2026-12-01 cross-repository tray pick/place record links `reagent_transfer` but is not a scenario result; no consumer or evaluation | `jcheng-scenarios/ACCEPTANCE.md` |
 | Simulation plant v0.2.0 | `jcheng-simulation` | L0–L5 | pass (offline only) — mock verified, Gazebo partial; post-tag main absorbs the PiPER X MuJoCo replay/RL/DSRL pipeline with provenance caveats; no hardware | `jcheng-simulation/ACCEPTANCE.md` |
 | Benchmark harness v0.2.0 | `jcheng-benchmark` | L0–L2 | inconclusive — synthetic self-test only; the `m2-action-error-v2` and K27 cross-session suites are pre-registered but unrun; no suite result | `jcheng-benchmark/ACCEPTANCE.md` |
-| Research workspace v0.1.0 | `jcheng-research` | L0 | pass — structure/gate only; 18 draft reports (including the 2026-12-02 time-quality report and the 2026-12-03 ERCS/K27 report) and 12 experiment records, unreviewed; 5090/RLT/Thor source records add no accepted conclusion | `jcheng-research/ACCEPTANCE.md`; `reports/`; `references/` |
+| Research workspace v0.1.0 | `jcheng-research` | L0 | pass — structure/gate only; 20 draft reports (including nanoAstra, the K27 historical-experience report and the reproducible analysis-scene replay) and 13 experiment records, unreviewed; nothing executed on the robot and no accepted conclusion | `jcheng-research/ACCEPTANCE.md`; `reports/`; `references/`; `experiments/20261203-piper-v11-replay/` |
 
 ## 3. Verified claims
 
@@ -135,6 +142,10 @@ verification JSON is in the local staging archive
 | The rebuilt 7.1 GB image preserves the robot workload and survives reboot | L5 | deploy acceptance 2026-11-25 |
 | The frozen baseline meets its recorded G8 and trial results | L5 | `jcheng-manipulation` `ACCEPTANCE.md` |
 | The mobile capability starts no hardware path and passes a static `/scan`/`/odom`/`/map` bring-up | L0–L5 | `jcheng-mobile/ACCEPTANCE.md` |
+| The mobile capability migrates to Jazzy Nav2 1.3 and applies the measured mount/footprint | L0–L5 | `jcheng-mobile` `config/nav2_params.yaml`, `launch/`, `evidence/20261203_orin_static/`; planner-only path succeeded; collision_monitor blocked by self-occlusion |
+| The skill library is offline and test-covered | L0–L1 | `jcheng-skills` 145 tests, 8 schemas, 6 skills; no node, DDS, device or motion; admission pending review |
+| Boundary findings are commit-bound and report rule-catalog gaps | L0 | `scripts/check_boundaries.py`; 26/26 findings on the 2026-12-04 workspace; 23 tests |
+| The research workspace records nanoAstra, K27 history and a reproducible replay | L0–L1 | `reports/20261130-nanoastra-vlm-manipulation.md`; `reports/20261203-hxm-historical-experience.md`; `experiments/20261203-piper-v11-replay/repro_analysis_variant.md`; drafts only |
 | The perception edge produces timestamp-matched fused targets and a single dual-view run | L3–L5 | `jcheng-perception/ACCEPTANCE.md` |
 | The operations guards are installed and observe the robot | L5 | 2026-11-24 verification; `status.json` green |
 | PiPER X read-only leaves both CAN channels write-free | L3/L5 | P2 two-channel read-only; `tx_packets` unchanged; follower never commanded |
@@ -194,7 +205,10 @@ verification JSON is in the local staging archive
 | Research 5090/RLT/Thor conclusions | Read-only source records; nothing executed; author metrics are recorded, not reproduced | No reproduced RLT, Thor or sim-sync result |
 | Release candidate = production | The ten tags are release candidates with draft Releases; no cross-repository release QA or published Release exists | Do not treat a tag as a deployment authorization |
 | Device and scenario evaluations | Devices are registry-only; scenarios are declarations with no consumer, device match or evaluation | No compatibility or task-accuracy claim |
-| Research conclusions | 18 drafts and 12 experiment records; none independently reviewed | No product or hardware claim |
+| Research conclusions | 20 drafts and 13 experiment records; none independently reviewed | No product or hardware claim |
+| Mobile navigation, drift and mount completeness | Orin/Jazzy is static only; chassis height, wheelbase/track/wheel diameter and arm overhang are unmeasured; `collision_monitor` reports `STOP (footprint)` from self-occlusion | No motion, navigation or obstacle-stop claim |
+| Skill library runtime behavior | Offline only: no DDS graph, node, device, intent or motion; task success is not defined here; admission review is pending | Do not treat the schemas or mock results as a deployed contract |
+| nanoAstra and analysis-replay results | nanoAstra is simulation-only on a paused protocol; the 64/68 replay is MuJoCo with a scene variant, not real-robot evidence | No manipulation result |
 | Perception tracker accuracy in motion | The 10 Hz shadow run is consistency against the next measurement, camera-only, with no in-motion frame saved and no wrist view; the offline tray benchmark misses its P1 ≤1 px median criterion | No moving-target or motion accuracy claim |
 | Teleop PICO adapter behavior | Device-free mapper only; no vendor SDK, device or hardware session | No input-device or hardware claim |
 | Ecosystem v1.0 acceptance | Not run | No v1.0 release claim |
@@ -215,24 +229,26 @@ The ArmPi reach, payload, gripper aperture and camera resolution remain
 unverified. AR5 L/R variant kinematics/SDK/calibration are absent. The mock
 task is not a real grasp. No release or tag exists.
 
-## 4b. Platform pivot and contracts (2026-12-03)
+## 4b. Platform pivot and contracts (2026-12-06)
 
 | Item | Result | Evidence |
 |---|---|---|
 | Platform pivot | ArmPi Ultra **Frozen**; PiPER X **P2 read-only + supervised P3 evidence**; AR5 **read-only xCore probe / identity gate**; mobile **P7 deferred** | [`docs/platform-transition.md`](docs/platform-transition.md) |
 | M6 S14 / ecosystem G8 | **Retired with the platform**, not deferred | ArmPi freeze record |
-| Contract v0.3.0 | Released 2026-11-28 (`sha256:8bc92d18…`): robot-profile v2, `chain_id`, gripper units; mobile, devices, scenarios and simulation remain on it | interfaces #22/#23 |
+| Contract v0.3.0 | Released 2026-11-28 (`sha256:8bc92d18…`): robot-profile v2, `chain_id`, gripper units; devices, scenarios and simulation remain on it | interfaces #22/#23 |
 | Contract v0.4.0 | Superseded before tagging; `intent_source` folded into v0.5.0; no tag | interfaces changelog |
 | Contract v0.5.0 | Released 2026-11-30 (`sha256:d2185f40…`): `SkillIntent`; tag `v0.5.0` → `ffc2272`; learning pins it | interfaces #26 |
 | Contract v0.6.0 | Tagged 2026-12-01 (`sha256:60e9afd2…`): `robot-profile.v2` `ethernet_arm`; tag `v0.6.0` → `29fc545`; superseded | interfaces #28 |
 | Contract v0.7.0 | Tagged 2026-12-02 (`sha256:6919c437…`): `MotionCommand.kind: SERVO` and optional `ethernet_arm` backend control-mode/impedance; tag `v0.7.0` → `63e21a0` | interfaces #30/#31 |
-| Contract v0.8.0 | Tagged 2026-12-02 (`sha256:bbaf1edc…`): `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; tag `v0.8.0` → `a88d261`; system, studio, applications and teleop pin it | interfaces #32 |
+| Contract v0.8.0 | Tagged 2026-12-02 (`sha256:bbaf1edc…`): `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; tag `v0.8.0` → `a88d261`; system, studio, applications, teleop and mobile pin it | interfaces #32 |
 | PiPER X P3 | One single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats; a clean 3.0 s `JOINT_STEP`; a lease-loss hold; a depth-target dry run; five `SERVO` sessions (11/11 or 6/6 setpoints at 10 Hz); one two-view fused run (100/100 at 5 Hz, settled 0.84 mm / 0.16 deg); no stop-latency or repeatable pick/place | system 20261201/20261202 evidence; studio M2b/M4 evidence |
 | AR5 | AR5/AR5L/AR5R profiles with official URDF limits, `data_status: partial`; read-only xCore joint-state probe on both controllers; opt-in RT backend with one 1 s impedance hold; no trajectory integration, calibration or dual-arm motion | `jcheng-devices/registry/`; `jcheng-system/configs/robots/ar5/`; `ros2_ws/src/jcheng_rt_executor/docs/ROKAE-BACKEND.md`, `ROKAE-RT-BACKEND.md` |
 | Device registry | **10 profiles / 7 capabilities**; protocol-aware `device-profile.v2` with v1 still loadable; JCR-NAMING-001 identity v0.2.0 (34 identity tests / 159 total) | `jcheng-devices/registry/`; `schemas/device-profile.v2.schema.json`; `registry/identity.yaml` |
 | Scenario catalog | **3 admitted scenarios / 8 schemas**, offline only; a 2026-12-01 tray task record links `reagent_transfer` | `jcheng-scenarios/registry.yaml`; `evidence/integration_20261201_reagent_pick_place/` |
+| Skill library | **6 skills / 1 mock provider / 3 mock bindings / 8 schemas**, offline; v0.1.0 candidate, untagged, admission review pending; 145 tests | `jcheng-skills/ACCEPTANCE.md`; `registry/` |
 | Ecosystem candidate | **`0.3.0-rc.1`** release-candidate, partially verified, no stable release; ten repository tags with draft Releases | [`releases/ecosystem-0.3.0-rc.1.json`](releases/ecosystem-0.3.0-rc.1.json) |
 | System servo stream | **Offline only** — ROS-free 20 Hz `ServoStream` core and opt-in gateway host; 19 tests; no hardware streaming run | `jcheng-system/docs/SERVO-STREAMING.md`; `tests/test_servo_stream.py`; `tests/test_piper_servo_host.py` |
+| Mobile static stack | Jazzy Nav2 1.3 migration applied; measured mount `(-0.225, +0.200, -0.980) m` and footprint `0.66 x 0.60 m`; Orin static scan/ICP/map/Nav2 and planner-only pass; collision_monitor self-occluded; no motion | `jcheng-mobile/evidence/20261203_orin_static/`; `config/nav2_params.yaml` |
 | Deployment | **NO** — no real motion or hardware output authorized | Baseline 1 §4a; this section |
 
 The pivot changes the platform plan, not the Baseline 1 acceptance. The

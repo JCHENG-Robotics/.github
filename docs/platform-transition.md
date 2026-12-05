@@ -1,6 +1,6 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-03.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-06.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
@@ -10,8 +10,8 @@
 > (`ethernet_arm`; `sha256:60e9afd2…`), and v0.7.0 (`SERVO` and the
 > `ethernet_arm` backend; `sha256:6919c437…`) and v0.8.0 (generation-bound
 > leases and classified stop kinds; `sha256:bbaf1edc…`) on 2026-12-02. System,
-> studio, applications and teleop pin v0.8.0; learning remains on v0.5.0;
-> mobile, devices, scenarios and simulation remain on v0.3.0; perception keeps
+> studio, applications, teleop and mobile pin v0.8.0; learning remains on
+> v0.5.0; devices, scenarios and simulation remain on v0.3.0; perception keeps
 > its waiver. The ArmPi runtime remains on the signed v0.2.0 pin
 > (`sha256:afca22…`); the contract release note in §5 is retained as the
 > 2026-11-28 decision snapshot. PiPER X P3 now has supervised evidence through
@@ -22,7 +22,12 @@
 > recorded candidate `0.3.0-rc.1` (no stable release), release-candidate tags
 > for the ten product repositories, and an opt-in gateway-hosted 20 Hz servo
 > stream in `jcheng-system` (offline, no hardware streaming run); perception
-> also extended the wrist kinematic package into the j4 band. Stop latency,
+> also extended the wrist kinematic package into the j4 band. `jcheng-mobile`
+> v0.2.0 migrated to Jazzy Nav2 1.3 and applied the measured M10
+> mount/footprint; its Orin static scan/ICP/map/Nav2 and planner-only path pass,
+> but motion is unverified and `collision_monitor` is blocked by self-occlusion.
+> `jcheng-skills` entered the taxonomy as an offline L3 skill library (v0.1.0
+> candidate, admission review pending). Stop latency,
 > seating verification and repeatability are not measured. AR5/AR5L/AR5R profiles carry
 > official URDF data with `data_status: partial`; a read-only xCore joint-state
 > probe ran on both controllers and an opt-in RT backend held one 1 s

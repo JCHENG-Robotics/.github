@@ -9,7 +9,54 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
-## Ecosystem progress (2026-12-03)
+## Ecosystem progress (2026-12-06)
+
+- **Skill library admitted to the taxonomy (offline):** `jcheng-skills` is
+  registered as an L3 SKILL repository on 2026-12-05 (PR #60, decision D-11):
+  six reference skills (`pick`, `transport`, `align`, `insert`, `retreat`,
+  `verify_insertion`), one deterministic mock provider, three mock bindings,
+  eight repository-local schemas and 145 tests. Its five-document set is
+  present; it is a v0.1.0 candidate, untagged, offline and **admission is
+  pending review**. It joins no DDS graph, starts no node, opens no device and
+  defines no task success; task success remains with `jcheng-scenarios`,
+  orchestration with `jcheng-applications` and execution with
+  `jcheng-system`.
+- **Boundary findings are commit-bound (2026-12-04):** the report-only
+  architecture checker now stamps every finding with the repository HEAD
+  (`repo_commit`) and emits the implemented `rule_catalog` plus
+  `coverage_gaps` (design B9 evaluation claims, B11 asset provenance and B12
+  docs are not fully implemented). B11 skips `FROZEN` repositories, removing
+  one false positive (27 → 26 findings on the 2026-12-04 workspace). The
+  report states that a clean rule does not imply the design rule exists or the
+  repository is compliant. 23 checker tests and `scripts/check_org_files.sh`
+  pass. No target repository is modified.
+- **Reusable ROS build defaults to Jazzy (2026-12-05):** the organization
+  `reusable-ros-build.yml` default distro and the profile toolchain line moved
+  from Humble to Jazzy, matching the 2026-12-02 ecosystem baseline.
+- **Research workspace (2026-12-04):** `jcheng-research` adds the nanoAstra
+  VLM assessment (simulation-only, paused protocol; the 17.8% headline is not
+  a real-robot result), the K27 historical experience mining/integration report
+  (classical CV beats the neural baseline at h8; ACT underfits; SE(3)
+  orientation fails) and a reproducible analysis-scene replay reference
+  (`jcheng-simulation` PR #13 `--scene-variant analysis`; 64 picked / 68 placed
+  / 0 errors, per-episode identical to 2026-12-03). It now holds 20 draft
+  reports and 13 experiment records; none is independently reviewed.
+- **Mobile Jazzy migration and static geometry (2026-12-03):** `jcheng-mobile`
+  v0.2.0 migrates to Jazzy Nav2 1.3 — `nav2_navfn_planner::NavfnPlanner` and
+  `nav2_behaviors::*` class names, BT plugin auto-discovery, `collision_monitor`
+  kept in the velocity chain, docking/route parameter sections and a trimmed
+  `navigation_launch_mobile.launch.py` without those servers. The measured M10
+  mount `(-0.225, +0.200, -0.980) m`, yaw 0, and chassis footprint
+  `0.66 x 0.60 m` are applied to the launch, URDF and costmaps (inflation
+  0.75 m). The Orin/Jazzy static bring-up (10 Hz scan, 10 Hz ICP odometry with
+  sub-millimetre static noise, map, Nav2 active, planner-only path succeeded)
+  is recorded. `collision_monitor` configures but is **unusable**: the
+  self-occluded M10 reports `STOP (footprint)` with no obstacle. Motion,
+  navigation, drift and the remaining chassis geometry stay unverified.
+- **Deployment remains NOT READY.** No real motion or hardware output is
+  authorized by this repository.
+
+## Previous progress (2026-12-03)
 
 - **Release registry:** the first machine-readable ecosystem candidate,
   `0.3.0-rc.1` (release-candidate, partially verified; deployment **NOT
@@ -276,7 +323,8 @@ promised.
 | [docs/release-management-policy.md](docs/release-management-policy.md) | Repository release rules and the ecosystem release registry |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | Candidate ecosystem 0.2.0–1.0.0 route |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | Declared contract and system-API compatibility |
-| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | Previous machine-readable acceptance (history) |

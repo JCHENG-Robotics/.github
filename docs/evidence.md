@@ -1,6 +1,6 @@
 # Evidence and status
 
-> Status: **v1.2** as of 2026-12-03. English canonical.
+> Status: **v1.3** as of 2026-12-06. English canonical.
 > This document defines how claims in the organization profile are read. It does
 > not replace a repository-level `ACCEPTANCE.md`, a signed tag or an evidence
 > bundle. Where this summary and an evidence bundle disagree, the bundle wins.
@@ -263,6 +263,38 @@ is 12 commits ahead of `v0.2.0`, system main 5 ahead, studio main 3 ahead,
 learning main 2 ahead and devices main 1 ahead. Cite the commit when citing a
 capability, not only the tag.
 
+### 6.6 2026-12-06 progress: skill admission and mobile static work
+
+- **Boundary checker:** every finding now carries `repo_commit`; the report
+  emits `rule_catalog` and `coverage_gaps`; B11 skips `FROZEN` repositories
+  (27 → 26 findings on 2026-12-04). Report-only; 23 tests.
+- **Reusable ROS build:** the organization default distro and profile toolchain
+  line moved to Jazzy.
+- **Skill library:** `jcheng-skills` is in the taxonomy as an offline L3 SKILL
+  library (v0.1.0 candidate, untagged, admission review pending): 6 skills,
+  1 mock provider, 3 mock bindings, 8 repository-local schemas, 145 tests. The
+  five-document set is present. No node, DDS, device, intent or motion.
+- **Mobile:** v0.2.0 migrates to Jazzy Nav2 1.3 and applies the measured M10
+  mount `(-0.225, +0.200, -0.980) m` / footprint `0.66 x 0.60 m` (inflation
+  0.75 m). The Orin static run passes scan/ICP/map/Nav2 lifecycle and a
+  planner-only path; `collision_monitor` reports `STOP (footprint)` from M10
+  self-occlusion. Motion, navigation and drift are unverified.
+- **Research:** nanoAstra (simulation-only), K27 historical-experience mining
+  and a reproducible analysis-scene replay (64/68 picked/placed, per-episode
+  identical to 2026-12-03) raise the metadata-only counts to 20 drafts and 13
+  experiment records; none reviewed.
+
+| Item | Result | Level / reading |
+|---|---|---|
+| Commit-bound boundary findings | `repo_commit` per finding; rule catalog + gaps; B11 skips FROZEN | L0; report-only |
+| Reusable ROS build default | Jazzy | L0; CI configuration |
+| Skill library admission | 6 skills / 1 provider / 3 bindings / 8 schemas / 145 tests | L0–L1, offline; untagged; review pending |
+| Mobile Jazzy Nav2 migration | `::` class names, BT auto-discovery, collision_monitor chain, trimmed launch | L0 (static tests) |
+| Mobile measured geometry | Mount and footprint applied; inflation 0.75 m | L5 static; chassis height/wheels unmeasured |
+| Mobile Orin static bring-up | Scan/ICP/map/Nav2 and planner-only pass | L5; no motion |
+| Mobile collision monitor | Self-occluded; `STOP (footprint)` with no obstacle | Blocked; not a usable stop |
+| Research nanoAstra / K27 / replay | Drafts; replay is MuJoCo, not hardware | L0–L1; unreviewed |
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
@@ -271,17 +303,18 @@ capability, not only the tag.
 | `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run); 20 Hz servo stream offline | Experimental; scoped hardware |
 | `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi pin; pyproject reconciled | Verified contract; migration |
 | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; wrist j4 extension; offline tray benchmark (P1 not met) | Experimental; partial |
-| `jcheng-mobile` | 0.1.0 | Static `/scan`, `/odom`, `/map` | Experimental; dormant |
+| `jcheng-mobile` | 0.2.0 | Static `/scan`, `/odom`, `/map`, Nav2 lifecycle and planner-only on the Orin; Jazzy Nav2 migration; measured mount/footprint; collision_monitor self-occluded | Experimental; static only |
 | `jcheng-learning` | 0.3.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock loop; K27 import/annotation/refill | Experimental; offline |
 | `jcheng-teleop` | 0.4.0 | M1 ROS-free core; mock/simulation L3; abnormal-exit stop/release; D17 PICO adapter | Experimental; offline |
 | `jcheng-devices` | 0.2.0 | 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; validator | Experimental; offline |
+| `jcheng-skills` | 0.1.0 candidate | 6 skills; 1 mock provider; 3 mock bindings; 8 schemas; 145 tests; no runtime edge | Experimental; offline, admission pending |
 | `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline validation; 12-01 task record | Experimental; offline |
 | `jcheng-simulation` | 0.2.0 | Domain 43; mock verified, Gazebo partial; PiPER X MuJoCo pipeline post-tag | Experimental; offline |
 | `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed | Experimental; partial hardware |
 | `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
 | `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | Inconclusive |
 | `jcheng-ops` | 0.1.0 | Guards installed; Engineering Ops M1.2 evidence plane; watchdog never fired | Deployed; legacy |
-| `jcheng-research` | 0.1.0 | 18 draft reports; 12 experiment records; none reviewed | Experimental; no product claim |
+| `jcheng-research` | 0.1.0 | 20 draft reports; 13 experiment records; none reviewed | Experimental; no product claim |
 
 ## 8. Evidence index
 

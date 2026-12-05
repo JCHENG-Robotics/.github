@@ -1,12 +1,12 @@
 # Ecosystem version roadmap (candidate)
 
 Status: **candidate**, not a commitment. This revises the 0.1.0–1.0.0 proposal
-against the actual 2026-12-03 evidence. It does not create or back-date any
+against the actual 2026-12-06 evidence. It does not create or back-date any
 historical release.
 
 ## 1. Assessment of the proposed route
 
-| Version | Proposed goal | Actual state (2026-12-03) | Verdict |
+| Version | Proposed goal | Actual state (2026-12-06) | Verdict |
 |---|---|---|---|
 | 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
 | 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration, interfaces 0.8.0 tagged | **Achieved** (recorded as Baseline 1) |

@@ -1,6 +1,6 @@
 # Cross-repository compatibility matrix
 
-Status: **advisory**, generated from the 2026-12-03 `origin/main` baseline.
+Status: **advisory**, generated from the 2026-12-06 `origin/main` baseline.
 Owner: `.github` (policy) · Verifier: `jcheng-ops release compatibility` (read-only).
 
 This matrix records declared compatibility. It does not authorize a version
@@ -27,8 +27,9 @@ upgrade and does not replace a runtime test.
 | `jcheng-applications` | `>=0.8,<0.9` | `bbaf1edc…` | HTTP/WS | compatible |
 | `jcheng-teleop` | `>=0.8,<0.9` | `bbaf1edc…` | `TeleopCommand` (reserved) | compatible |
 | `jcheng-learning` | `>=0.5,<0.6` | `d2185f40…` | `SkillIntent` | pinned-behind, low risk |
-| `jcheng-mobile` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
+| `jcheng-mobile` | `>=0.8,<0.9` | `bbaf1edc…` | none | compatible (intent-only) |
 | `jcheng-devices` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
+| `jcheng-skills` | `>=0.8,<0.9` | `bbaf1edc…` | none | compatible (offline candidate) |
 | `jcheng-scenarios` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
 | `jcheng-simulation` | `>=0.3,<0.4` | `8bc92d18…` | none (domain 43) | pinned-behind, declarative |
 | `jcheng-perception` | no pin | — | own messages | known waiver |

@@ -25,7 +25,7 @@ invariants. It is a map, not a specification.
 | **L0 Governance** | `.github` | Policy, templates, reusable CI, ecosystem records, organization profile | Contain product code, robot configuration or secrets |
 | **L1 Contracts** | `jcheng-interfaces` | ROS IDL, HTTP/WS schemas, contract hashes, error codes | Contain nodes, device access or business logic |
 | **L2 System** | `jcheng-system` | Safety state machine, lease, arbitration, execution, hardware bridge, gateway, deployment profile, safety overlay | Depend on L3/L4 at runtime; read safety configuration online from declaration repositories |
-| **L3 Capabilities** | `jcheng-manipulation` (frozen), `jcheng-perception`, `jcheng-teleop`, `jcheng-learning`, `jcheng-devices`, `jcheng-mobile` (dormant) | Perception, intent, learning, device declarations, the frozen baseline | Publish vendor topics, open devices outside their declared boundary, or command motion directly |
+| **L3 Capabilities** | `jcheng-manipulation` (frozen), `jcheng-perception`, `jcheng-teleop`, `jcheng-learning`, `jcheng-devices`, `jcheng-skills` (offline), `jcheng-mobile` (static only; P7 deferred) | Perception, intent, learning, device declarations, skill semantics, the frozen baseline | Publish vendor topics, open devices outside their declared boundary, or command motion directly |
 | **L4 Applications** | `jcheng-studio`, `jcheng-applications` | Operator console, task orchestration and fail-closed intent | Join DDS, hold a lease, call `/motion/dispatch` or execute motion |
 | **SIM** | `jcheng-simulation` | Virtual plant, world, mock, domain 43, truth labels | Join domains 0/41/42 or send motion to the real system |
 | **SCEN** | `jcheng-scenarios` | Scenario, task, constraint and evaluation declarations | Execute tasks, start nodes, open devices or publish intent |
@@ -46,6 +46,7 @@ invariants. It is a map, not a specification.
 | `jcheng-learning` | L3 | Dataset contract, validation, training, offline evaluation, policy artifacts; M3 skill-intent node (offline/mock) | Deployed runtime nodes, devices, direct motion, ecosystem benchmark | L1 |
 | `jcheng-teleop` | L3 | Operator input conditioning, `TeleopCommand` intent, capture/replay, supervisory authorization | Input device drivers, lease issuance, motion execution, dataset contract | L1 + L2 client |
 | `jcheng-devices` | L3 DEV | Device identity, kinematics, declared limits, capabilities, provenance, offline validation | Runtime I/O, deployment configuration, safety overlay, motion | None (offline) |
+| `jcheng-skills` | L3 SKILL | Single-skill semantics, skill/provider/binding/invocation/result declarations, capability matching, deterministic mock execution, offline validation | Task orchestration, task success semantics, motion execution, device facts, perception/learning algorithms, ecosystem evaluation | None (offline) |
 | `jcheng-scenarios` | SCEN | Scenario registry, environment/semantics/task/constraint/evaluation declarations, validation | Execution, orchestration, measurement, simulation, device catalogue | None (offline) |
 | `jcheng-studio` | L4 | Observation, diagnostics, session/trajectory/experiment records, intent forwarding, stop proxy | DDS, device access, lease holding, motion dispatch, device/perception/statistics algorithms | L2 HTTP/WS + L1 |
 | `jcheng-applications` | L4 | Recipe validation, deterministic planning, fail-closed intent sequencing, run records | Task success semantics, measurement, device description, motion execution | L1 + L2 HTTP/WS |
@@ -159,8 +160,12 @@ has no motion authority. See [`platform-transition.md`](platform-transition.md).
 | `jcheng-research` | Reports and decisions; no runtime code | Public sources and repository evidence |
 | `jcheng-ops` | HTTP health and systemd only; no motion | Health endpoints and systemd state |
 
-`jcheng-mobile` is L3 but **dormant**: the static bring-up is retained, and P7
-mobile manipulation is deferred. It is not a current runtime consumer.
+`jcheng-mobile` is L3 but **static only**: the Jazzy Nav2 migration and the
+measured 2026-12-03 mount/footprint are applied, the Orin static bring-up and a
+planner-only path pass, motion is unverified, and P7 mobile manipulation is
+deferred. It is not a current runtime consumer. `jcheng-skills` is an offline
+L3 SKILL library (v0.1.0 candidate, admission review pending): it starts no
+node, joins no DDS graph, opens no device and commands no motion.
 
 ## 7. Non-repository checkouts
 

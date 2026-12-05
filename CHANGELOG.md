@@ -13,13 +13,41 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ### Added
 
+- **Commit-bound boundary findings (2026-12-04):** the report-only architecture
+  checker now records `repo_commit` (repository HEAD at scan time) on every
+  finding and emits `rule_catalog` (implemented ID → design ID/semantics) plus
+  `coverage_gaps` for design B9 evaluation claims, B11 asset provenance and B12
+  docs. B11 skips `FROZEN` repositories, removing one false positive (27 → 26
+  findings on the 2026-12-04 workspace). The design docs record that a clean
+  rule does not mean the design rule exists or the repository is compliant. No
+  target repository is modified; 23 checker tests pass.
+- **Mobile v0.2.0 Jazzy migration and measured geometry (2026-12-03):** the
+  capability moves to Jazzy Nav2 1.3 (`::` pluginlib class names, automatic BT
+  plugin discovery, `collision_monitor` in the velocity chain, docking/route
+  parameter sections and a trimmed `navigation_launch_mobile.launch.py`). The
+  measured M10 mount `(-0.225, +0.200, -0.980) m`, yaw 0, and chassis footprint
+  `0.66 x 0.60 m` are applied to the launch, URDF and costmaps, and inflation is
+  raised to 0.75 m. An Orin/Jazzy static bring-up is recorded; motion remains
+  unverified and `collision_monitor` is blocked by M10 self-occlusion.
+- **Research batch (2026-11-30/12-04):** `jcheng-research` adds the nanoAstra
+  VLM assessment (simulation-only, paused protocol), the K27 historical
+  experience mining/integration report and a reproducible analysis-scene replay
+  reference (`jcheng-simulation` PR #13 `--scene-variant analysis`; 64/68
+  picked/placed, per-episode identical to 2026-12-03). Counts are now 20 draft
+  reports and 13 experiment records, none independently reviewed.
 - **Skill library admission proposal (2026-12-05):** `jcheng-skills` is created
   as a public L3 `SKILL` repository with a v0.1.0 candidate, untagged. It
   contains six atomic reference skills, one deterministic mock provider, three
   mock bindings (5-DoF and 6-DoF), eight repository-local schemas, a capability
-  matcher, result classification and an offline gate. It has no DDS domain, ROS
-  node, device access, motion authority or runtime edge; the schemas are not
-  `jcheng-interfaces` contracts. Admission is pending review.
+  matcher, result classification and an offline gate (145 tests). It has no DDS
+  domain, ROS node, device access, motion authority or runtime edge; the
+  schemas are not `jcheng-interfaces` contracts. Admission is pending review.
+
+### Changed
+
+- **Reusable ROS build default (2026-12-05):** `reusable-ros-build.yml` now
+  defaults to Jazzy, and the organization profile's toolchain line matches the
+  2026-12-02 Jazzy baseline.
 
 ### Fixed
 

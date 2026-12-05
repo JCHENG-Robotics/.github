@@ -1,6 +1,6 @@
 # Safety, limitations and governance
 
-> Status: **v1.0** as of 2026-11-28. English canonical.  
+> Status: **v1.1** as of 2026-12-06. English canonical.
 > This document states what the platform does **not** guarantee. It does not
 > replace `jcheng-system/docs/SAFETY.md`, the hardware workflow, the deployment
 > runbooks or a per-session operator authorization.
@@ -100,8 +100,16 @@ The following are **not claimed**:
 
 ### 5.2 Capability gaps
 
-- **Mobile.** Only a static `/scan`, `/odom`, `/map` bring-up; motion, mount pose
-  and navigation are unverified. The repository is dormant and P7 is deferred.
+- **Mobile.** Static only: the Jazzy Nav2 migration and measured M10
+  mount/footprint are applied, and the Orin static scan/ICP/map/Nav2 and
+  planner-only path pass. Motion, navigation and drift are unverified; the
+  chassis height/wheel geometry and arm overhang remain unmeasured.
+  `collision_monitor` reports `STOP (footprint)` from M10 self-occlusion and is
+  not a usable obstacle stop. P7 is deferred.
+- **Skills.** `jcheng-skills` is an offline L3 skill library (v0.1.0 candidate,
+  untagged, admission review pending): no DDS graph, node, device, intent or
+  motion; it does not define task success. Its repository-local schemas are not
+  contracts.
 - **Perception.** One dual-view run; multi-pose accuracy, motion TF and
   repeatability are unverified. The wrist depth reader can still wedge (run 10).
 - **Benchmark.** No suite result; one migrated read-only host/DDS snapshot

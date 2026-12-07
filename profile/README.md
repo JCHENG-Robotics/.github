@@ -11,7 +11,7 @@
 An engineering organization for measured motion, explicit contracts and auditable evidence — from a frozen 5-DoF baseline to a fixed-cell PiPER X platform.
 
 **Status data:** 2026-12-06 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
-**Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
+**Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Data collection](#data-collection) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
 
 ---
 
@@ -227,6 +227,28 @@ The path is offline-first: a hand-guided PiPER leader records demonstrations, th
 **Asset entry points:** [baseline evidence index](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio screenshots](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [perception hardware evidence](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [PiPER cell evidence](https://github.com/JCHENG-Robotics/jcheng-system/tree/main/deploy/piper-cell/evidence) · [legacy 8-week Panda simulation](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif) (archived; not ArmPi hardware).
 
 <sub>Ore overlay source: Mendeley Data, “benchmark for rock blasting”, `40_70mm` subset, CC BY 4.0. The overlay is generated offline by `jcheng-perception`; it is not a metric input.</sub>
+
+## Data Collection
+
+The ecosystem has recorded teleoperation demonstrations on three platforms. Counts are the listed
+corpus; about 2,389 episodes are unique after overlaps. Only the `jcheng.dataset.v1` sets were
+re-validated after the 2026-12 naming migration (53 checks, 0 errors, all `pass`).
+
+| Platform | Scene | Datasets | Episodes |
+|---|---|---:|---:|
+| `JCR-MMR-002` (dual AR5) | shelf pick (Coke / Sprite / BE WTR / Fanta / Vita) | 19 | 1,801 |
+| `JCR-MMR-002` (dual AR5) | tabletop cookie handover → blue box | 1 | 22 |
+| `JCR-MMR-003` (PiPER X) | table tidy, bimanual handover (`bi_piper_follower`) | 3 | 251 |
+| `JCR-MMR-003` (PiPER X) | table tidy, single-arm + DAgger | 9 | 332 |
+
+Totals: **32 datasets · 2,406 listed episodes · 1,384,495 frames**; 16 datasets are readable on the
+operator workstation, the rest are on external storage. The bimanual PiPER X handover corpus is
+`1119` / `1123-50` / `1124-100`; the AR5 cookie-handover set is `jcr-mmr-002-20261109-cookie-22`
+(16-dim, 7 joints per arm).
+
+**Machine-readable inventory:** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/data-collection-inventory.v1.json) ·
+[human summary](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/DATA-COLLECTION.md).
+**Operator view:** `jcheng-studio` → `/data-collection`.
 
 ## Experimental Evidence
 

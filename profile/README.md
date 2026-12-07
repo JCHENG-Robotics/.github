@@ -246,8 +246,8 @@ operator workstation, the rest are on external storage. The bimanual PiPER X han
 `1119` / `1123-50` / `1124-100`; the AR5 cookie-handover set is `jcr-mmr-002-20261109-cookie-22`
 (16-dim, 7 joints per arm).
 
-**Machine-readable inventory:** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/data-collection-inventory.v1.json) ·
-[human summary](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/DATA-COLLECTION.md).
+**Machine-readable inventory:** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/data-collection-inventory.v1.json) ·
+[human summary](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/DATA-COLLECTION.md).
 **Operator view:** `jcheng-studio` → `/data-collection`.
 
 ## Experimental Evidence

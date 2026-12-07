@@ -8,6 +8,12 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-07）
+
+技能消费数据契约 v1 已获接受，接口 [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) 已打附注标签（0dc7f73，sha256:e2688e93…）。System、Studio、Applications、Teleop 和 Skills 主线已固定到该版本。Mobile 的 [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) 仅改动变更日志，清单仍固定为 v0.8.0（intent_source）。Learning 保持 v0.5.0，Devices、Scenarios 和 Simulation 保持 v0.3.0，Perception 保持豁免。ArmPi 仍使用签名部署契约 v0.2.0。
+
+[OCU 第一代报告](docs/programs/OCU-20261206-G1.md)记录离线证据及其限制。[DTC 报告](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md)记录 MuJoCo 结果与 Isaac Sim 启动阻塞。[托盘盲测报告](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。Skills 主线为未打标签的离线 v0.2.0 候选版。生态候选版 0.3.0-rc.1 仍为部分验证，部署未就绪。
+
 ## 生态进展（2026-12-06）
 
 - **技能库进入分类表（离线）：** `jcheng-skills` 于 2026-12-05 登记为 L3 SKILL
@@ -203,7 +209,7 @@
   ArmPi 证据。
 - **契约：** `jcheng-interfaces` v0.7.0（`SERVO` kind 与可选 `ethernet_arm`
   backend）与 v0.8.0（安全代际与分类停止 kind）于 2026-12-02 打标签。
-  system、studio、applications 与 teleop 固定 v0.8.0；learning 固定 v0.5.0；
+  当前 v0.9.0 与各消费仓主线版本见本文「主线进展」；
   mobile、devices、scenarios 与 simulation 仍为 v0.3.0；perception 保留豁免。
   已签名的 v0.2.0（`afca22…`）仍是 ArmPi 运行时的部署契约。设备库现有
   10 个设备 profile / 7 个能力 profile；场景目录有 3 个已准入场景。
@@ -261,7 +267,7 @@
 | [docs/release-management-policy.md](docs/release-management-policy.md) | 仓库发布规则与生态发布登记册 |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | 候选生态 0.2.0–1.0.0 路线 |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | 声明的契约与 system-API 兼容性 |
-| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | 当前机器可读验收（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | 2026-12-06 机器可读验收快照（schema v1；reviewer pending） |
 | [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |

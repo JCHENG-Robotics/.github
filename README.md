@@ -9,6 +9,12 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Main progress (2026-12-07)
+
+The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.
+
+The [OCU Generation-1 report](docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready.
+
 ## Ecosystem progress (2026-12-06)
 
 - **Skill library admitted to the taxonomy (offline):** `jcheng-skills` is
@@ -253,9 +259,7 @@ not the Baseline 1 record:
   deferred. S13/S17 remain valid ArmPi evidence.
 - **Contracts:** `jcheng-interfaces` v0.7.0 (`SERVO` kind and optional
   `ethernet_arm` backend) and v0.8.0 (safety generations and classified stop
-  kinds) were tagged on 2026-12-02. System, studio, applications and teleop pin
-  v0.8.0; learning pins v0.5.0; mobile, devices, scenarios and simulation
-  remain on v0.3.0; perception keeps its waiver. The signed v0.2.0 pin
+  kinds) were tagged on 2026-12-02. See [Main progress](#main-progress-2026-12-07) for v0.9.0 and the current consumer pins. The signed v0.2.0 pin
   (`afca22…`) remains the deployed contract for the ArmPi runtime. The device
   registry holds 10 device profiles / 7 capability profiles; the scenario
   catalog holds three admitted scenarios.
@@ -323,7 +327,7 @@ promised.
 | [docs/release-management-policy.md](docs/release-management-policy.md) | Repository release rules and the ecosystem release registry |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | Candidate ecosystem 0.2.0–1.0.0 route |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | Declared contract and system-API compatibility |
-| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | Current machine-readable acceptance (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | Machine-readable 2026-12-06 acceptance snapshot (schema v1; reviewer pending) |
 | [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Previous machine-readable acceptance (history) |

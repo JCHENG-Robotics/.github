@@ -2,7 +2,7 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization. The current snapshot is **2026-12-06**;
+> and not a deployment authorization. The machine-readable snapshot is dated **2026-12-06**;
 > post-Baseline-1 contract, release-candidate, skill-admission and PiPER/mobile
 > progress is recorded below but is not retroactively folded into the Baseline 1
 > result.
@@ -14,9 +14,7 @@
 > On 2026-12-02 the contract moved to **v0.7.0** (`SERVO` kind and optional
 > `ethernet_arm` backend, tag `63e21a0`) and **v0.8.0** (safety generations and
 > classified stop kinds, tag `a88d261`), after v0.6.0 (`ethernet_arm`, tag
-> `29fc545`, 2026-12-01). System, studio, applications and teleop pin v0.8.0;
-> learning remains on v0.5.0; mobile, devices, scenarios and simulation remain
-> on v0.3.0; perception is waived. The v0.2.0 signed pin remains the ArmPi
+> `29fc545`, 2026-12-01). See the 2026-12-07 main progress below for the current consumer pins. The v0.2.0 signed pin remains the ArmPi
 > deployment contract. On 2026-12-03 the ecosystem recorded its first
 > machine-readable candidate, **`0.3.0-rc.1`** (partially verified; no stable
 > release), and annotated release-candidate tags for perception, system,
@@ -33,6 +31,12 @@
 > deferred. M6 S14 and the ecosystem G8 re-run are retired with the platform.
 > This does not change the Baseline 1 result: offline integration COMPLETE,
 > deployment NOT READY.
+
+## Main progress (2026-12-07)
+
+The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.
+
+The [OCU Generation-1 report](docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready. The dated machine-readable acceptance snapshot retains its original evidence and reviewer status.
 
 ## 1. How to read this report
 

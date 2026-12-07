@@ -4,16 +4,7 @@
 > offline integration baseline, not a v1.0 release or a deployment authorization.
 > **Ecosystem candidate `0.3.0-rc.1`** (2026-12-03) is the first machine-readable
 > cross-repository record; it is partially verified and **not** a stable release.
-> Contract **v0.7.0** (`SERVO` kind and optional `ethernet_arm` backend) and
-> **v0.8.0** (generation-bound leases and classified stop kinds) were tagged
-> 2026-12-02; `jcheng-system`, `jcheng-studio`, `jcheng-applications` and
-> `jcheng-teleop` pin v0.8.0, `jcheng-learning` pins v0.5.0, the older capability
-> repositories stay on v0.3.0, perception keeps its waiver, and the ArmPi runtime
-> remains on the signed v0.2.0 deployment pin. Release-candidate tags exist for
-> perception, system, studio, teleop, learning, applications, benchmark, devices,
-> simulation and scenarios (2026-12-03); no GitHub Release is published.
-> `jcheng-skills` was admitted to the repository taxonomy as an offline L3 SKILL
-> library on 2026-12-05 (v0.1.0 candidate, untagged, admission review pending).
+> Main branch pins and the offline skills candidate are recorded below.
 > **Platform pivot (2026-11-28):** ArmPi Ultra is `Frozen`; the active platform
 > plan is **P0–P7**; M6 S14 and the ecosystem G8 re-run are retired with the
 > platform, not deferred; mobile is P7, deferred. PiPER X has P2 read-only and
@@ -22,6 +13,12 @@
 > probe and a dual-arm profile but remains behind its identity gate.
 > Deployment remains **NOT READY**. No v1.0 release claim; no stable release.
 > English canonical. Repository-local roadmaps live in each repository.
+
+## Main progress (2026-12-07)
+
+The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.
+
+The [OCU Generation-1 report](docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready. P1 consumer migration remains in progress.
 
 ## Platform pivot (2026-11-28)
 
@@ -116,7 +113,7 @@ human-led, with the approved platform pivot as the platform track:
 | Phase | Scope | State |
 |---|---|---|
 | P0 | ArmPi freeze and motion-authority revocation | In progress — the ops pose-gateway no-restart guard is in place; live disable pending |
-| P1 | Contracts: v0.3.0 migration, then v0.5.0/v0.6.0/v0.7.0/v0.8.0 re-pin | In progress — system, studio, applications, teleop and mobile pin v0.8.0; learning pins v0.5.0; devices, scenarios and simulation remain v0.3.0; perception waived |
+| P1 | Skill consumer contract v1 and consumer migration | In progress — five main branches pin v0.9.0; Mobile remains on v0.8.0. |
 | P2 | PiPER X read-only | In progress — two CAN channels, `writes=0`; leader read-only |
 | P3 | PiPER X production: teach → replay → supervised execution | In progress — one single-trial pick/place passed and a tray retry failed at the seat; 10/10 hover repeats, a clean 3.0 s `JOINT_STEP`, lease-loss hold and depth-target dry run recorded; five supervised `SERVO` sessions and one two-view fused run (100/100, 5 Hz); stop-latency, seating verification and repeatability unmeasured |
 | P4 | AR5 identity gate | In progress (parallel with P1–P3); read-only xCore joint-state probe on both AR5 controllers and a dual-arm profile; identity facts and realtime slice remain |

@@ -1,8 +1,8 @@
 # Organization profile assets
 
-> Status: **v1.2** as of 2026-12-03. Version labels in the architecture and
-> dependency SVGs were synced to system 0.3.0 and studio 0.11.0; the release
-> candidate registry is described in [`../../releases/`](../../releases/README.md).
+> Updated 2026-12-07. Architecture, dependencies and roadmap diagrams reflect
+> the current contract and platform status. The learning diagram names the
+> acceptance and data inventory records.
 > These assets support [`../README.md`](../README.md) and
 > [`../README.zh-CN.md`](../README.zh-CN.md). The SVGs are self-contained: no
 > scripts, no external fonts and no third-party service. Photographs are either

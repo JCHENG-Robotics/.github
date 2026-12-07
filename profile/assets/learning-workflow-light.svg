@@ -59,7 +59,7 @@
 <text x="302" y="290.84" font-size="9.2" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">seal/verify. Mock CLI</text>
 <text x="302" y="303.26" font-size="9.2" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">runs recorded.</text>
 <rect x="302" y="328" width="100" height="18" rx="9.0" fill="#FFFFFF" opacity="1.0"/>
-<text x="310" y="340.06" font-size="8.5" fill="#1F5FE0" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">OFFLINE · v0.3.0</text>
+<text x="310" y="340.06" font-size="8.5" fill="#1F5FE0" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">OFFLINE · MOCK</text>
 <line x1="491" y1="278.0" x2="509" y2="278.0" stroke="#1F5FE0" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>
 <rect x="512" y="200" width="200" height="156" rx="10" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="526" y="222" font-size="9" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" opacity="1.0">03</text>
@@ -119,6 +119,6 @@
 <text x="84" y="632" font-size="12" fill="#0F1720" font-weight="600" text-anchor="start" opacity="1.0">Own-real PiPER dataset 51 eps / 25,541 frames  ·  M2 SmolVLA checkpoint 008000  ·  benchmark inconclusive</text>
 <text x="84" y="652" font-size="9.5" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">No policy-quality claim; no policy has run on hardware. M3 intent is mock/local; real-robot generalisation is unverified.</text>
 <line x1="48" y1="718" x2="1552" y2="718" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
-<text x="48" y="736" font-size="10" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Source: jcheng-learning v0.2.0 · docs/m1 · ACCEPTANCE; jcheng-teleop v0.3.0 capture core; ADR-0007 (leader read-only).</text>
+<text x="48" y="736" font-size="10" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Sources: jcheng-learning ACCEPTANCE and data inventory · jcheng-teleop capture core · ADR-0007 (leader read-only).</text>
 <text x="1552" y="736" font-size="10" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">JCHENG ROBOTICS  /  LEARNING</text>
 </svg>

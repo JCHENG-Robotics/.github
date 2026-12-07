@@ -53,9 +53,9 @@
 <rect x="570" y="180" width="3" height="110" rx="1.5" fill="#1F5FE0" opacity="1.0"/>
 <text x="586" y="203" font-size="9" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">L1 CONTRACT</text>
 <text x="586" y="226" font-size="16" fill="#0F1720" font-weight="700" text-anchor="start" opacity="1.0">Cross-repo formats</text>
-<text x="586" y="246" font-size="10.5" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">jcheng-interfaces  v0.2.0</text>
-<text x="586" y="262.0" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">Owns IDL, schemas and hashes. No node, device or</text>
-<text x="586" y="274.09" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">runtime logic.</text>
+<text x="586" y="246" font-size="10.5" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">jcheng-interfaces  v0.9.0</text>
+<text x="586" y="262.0" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">IDL, schemas and hashes. Signed ArmPi pin: v0.2.0.</text>
+<text x="586" y="274.09" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">No node, device or runtime logic.</text>
 <rect x="70" y="380" width="380" height="140" rx="11" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <rect x="70" y="380" width="3" height="140" rx="1.5" fill="#1F5FE0" opacity="1.0"/>
 <text x="86" y="403" font-size="9" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">L4 / L3 INTENT</text>
@@ -77,8 +77,8 @@
 <text x="586" y="438" font-size="10" fill="#0F1720" font-weight="400" text-anchor="start" class="mono" opacity="1.0">lease  ·  safety veto  ·  arbiter</text>
 <text x="586" y="454" font-size="10" fill="#0F1720" font-weight="400" text-anchor="start" class="mono" opacity="1.0">executor  ·  hardware bridge  ·  evidence</text>
 <text x="586" y="476.0" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">No runtime dependency on L3 or L4. ArmPi</text>
-<text x="586" y="487.7" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">scopes verified; PiPER read-only in</text>
-<text x="586" y="499.4" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">progress.</text>
+<text x="586" y="487.7" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">scopes verified. PiPER has read-only</text>
+<text x="586" y="499.4" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">and supervised P3 evidence.</text>
 <rect x="570" y="560" width="300" height="110" rx="11" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <rect x="570" y="560" width="3" height="110" rx="1.5" fill="#8B97A6" opacity="1.0"/>
 <text x="586" y="583" font-size="9" fill="#8B97A6" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">OPS</text>
@@ -90,8 +90,8 @@
 <rect x="70" y="690" width="3" height="120" rx="1.5" fill="#1F5FE0" opacity="1.0"/>
 <text x="86" y="713" font-size="9" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">OFFLINE / MEASUREMENT</text>
 <text x="86" y="736" font-size="16" fill="#0F1720" font-weight="700" text-anchor="start" opacity="1.0">No runtime edge</text>
-<text x="86" y="756" font-size="10.5" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">learning  ·  simulation (domain 43)  ·  benchmark  ·  research</text>
-<text x="86" y="782.0" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">Datasets, plants, suites and reports. None is imported by the runtime or sends motion.</text>
+<text x="86" y="756" font-size="10.5" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">learning  ·  skills  ·  simulation (domain 43)  ·  benchmark  ·  research</text>
+<text x="86" y="782.0" font-size="9.3" fill="#8B97A6" font-weight="400" text-anchor="start" opacity="1.0">Datasets, skill semantics, plants, suites and reports. None grants motion authority.</text>
 <text x="1080" y="172" font-size="10.5" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.6" opacity="1.0">HARDWARE PLANE</text>
 <rect x="1080" y="180" width="450" height="300" rx="11" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <rect x="1098" y="198" width="414" height="80" rx="7" fill="#FFFFFF" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>

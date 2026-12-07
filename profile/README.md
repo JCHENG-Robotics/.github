@@ -42,7 +42,7 @@ Two rules have not changed:
 
 The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.
 
-The [OCU Generation-1 report](../docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready.
+The [OCU Generation-1 report](https://github.com/JCHENG-Robotics/.github/blob/main/docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready.
 
 ## Current Status
 
@@ -123,8 +123,8 @@ remains **NOT READY**.
 ## Ecosystem Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities, L4 applications, side planes and a hardware plane" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities, L4 applications, side planes and a hardware plane" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">Open full-size architecture</a></sub></p>
 
@@ -142,8 +142,8 @@ The architecture separates **declarations**, **contracts**, **privileged executi
 **Dependency rule:** L4 → L2 API; L3 → L1 + L2 client; L2 → L1; L0 → all (CI only). Declaration repositories are outside the runtime graph. A declaration never overrides the system safety envelope; a mismatch is a release blocker, not a preference.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline measurement and hardware; forbidden bypass edges are marked" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline measurement and hardware; forbidden bypass edges are marked" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">Open full-size dependency graph</a></sub></p>
 
@@ -171,7 +171,7 @@ Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/W
 | [`jcheng-learning`](https://github.com/JCHENG-Robotics/jcheng-learning) | L3 | Datasets, offline training and policy artifacts | v0.3.0; M1 infrastructure + M3 mock loop; K27 import, annotation and refill |
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | Operator input to bounded, lease-gated intent | v0.4.0; M0/M1 + mock intake; abnormal-exit fixes; no hardware |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | Declarative device and capability profiles | v0.2.0; 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; offline |
-| [`jcheng-skills`](https://github.com/JCHENG-Robotics/jcheng-skills) | L3 | Single-skill semantics, providers, bindings and mock results | v0.1.0 candidate; 6 skills; 8 repository-local schemas; mock only; offline |
+| [`jcheng-skills`](https://github.com/JCHENG-Robotics/jcheng-skills) | L3 | Single-skill semantics, providers, bindings and mock results | untagged v0.2.0 candidate; 10 skills; 11 repository-local schemas; offline mock and replay |
 | [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.11.0 candidate; device-first workspaces; M4 supervised step passed; v0.9.0 on main |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Recipe validation, deterministic planning, fail-closed intent | v0.2.0 candidate; v0.9.0 on main, offline reference and 8-case mock task; no hardware |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Multi-robot plant on domain 43 | v0.2.0; mock verified, Gazebo partial; PiPER X MuJoCo pipeline absorbed post-tag |
@@ -294,8 +294,8 @@ These are **PiPER X** results. They do not transfer to ArmPi or AR5 and are not 
 ## Research & Development Roadmap
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="Roadmap: P0–P7 fixed-cell platform plan and S0–S8 ore-sorting stages" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="Roadmap: P0–P7 fixed-cell platform plan and S0–S8 ore-sorting stages" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="Roadmap: P0–P7 platform plan including the v0.9.0 contract migration, and S0–S8 ore-sorting stages" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="Roadmap: P0–P7 platform plan including the v0.9.0 contract migration, and S0–S8 ore-sorting stages" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">Open full-size roadmap</a></sub></p>
 
@@ -360,7 +360,7 @@ The platform has **no hardware e-stop, brake, independent encoder, torque sensin
 - **Residual unverified items.** S7 stale-state injection and S9 runtime publisher detection remain unverified.
 - **PiPER P3 is partial.** One single-trial pick/place passed and a later tray retry failed at the seat; 10/10 hover repeats, one clean `JOINT_STEP`, one lease-loss hold, a depth-target dry run, five `SERVO` sessions and one fused servo run are recorded. There is no stop-latency, seating-verification or repeatable pick/place result, and the deployed gateway needs the current fix.
 - **Contract migration is in progress.** Five main branches pin v0.9.0. Mobile remains on v0.8.0.
-- **Partial capabilities.** Mobile has only a static Jazzy bring-up (measured mount/footprint, planner-only path, collision_monitor self-occluded) and no motion; perception has one dual-view run, a depth target, a camera-only tracker/shadow run, a wrist j4 extension and a wrist depth reader that can still wedge; the skill library is an offline v0.1.0 candidate with pending admission; the system 20 Hz servo stream and the devices JCR identity are offline/test-only; learning K27 annotation is offline with an AGPL-3.0 opt-in detector; simulation's MuJoCo pipeline is post-tag and unvalidated on hardware; devices and scenarios are declarations only; benchmark has no suite result; ops has never fired its watchdog in a real wedge; research reports are unreviewed drafts, including nanoAstra, the K27 history and the 5090/RLT/Thor source records.
+- **Partial capabilities.** Mobile has only a static Jazzy bring-up (measured mount/footprint, planner-only path, collision_monitor self-occluded) and no motion; perception has one dual-view run, a depth target, a camera-only tracker/shadow run, a wrist j4 extension and a wrist depth reader that can still wedge; the skill library is an untagged offline v0.2.0 candidate; the system 20 Hz servo stream and the devices JCR identity are offline/test-only; learning K27 annotation is offline with an AGPL-3.0 opt-in detector; simulation's MuJoCo pipeline is post-tag and unvalidated on hardware; devices and scenarios are declarations only; benchmark has a recorded replay gate with one historical trial; ops has never fired its watchdog in a real wedge; research reports are unreviewed drafts, including nanoAstra, the K27 history and the 5090/RLT/Thor source records.
 - **License status.** The frozen baseline and `jcheng-mobile` carry MIT (mobile retained pending review). **14 repositories — including this one — have no `LICENSE`** and grant no reuse until the review closes. See [license status](https://github.com/JCHENG-Robotics/.github/blob/main/docs/safety-and-limitations.md#8-license-status).
 
 ### Governance

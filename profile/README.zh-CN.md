@@ -214,8 +214,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 其余在外置存储。PiPER X 双臂交接语料是 `1119` / `1123-50` / `1124-100`；AR5 的饼干盒交接集是
 `jcr-mmr-002-20261109-cookie-22`（16 维，每臂 7 关节）。
 
-**机读清单：** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/data-collection-inventory.v1.json) ·
-[人类可读摘要](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/DATA-COLLECTION.md)。
+**机读清单：** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/data-collection-inventory.v1.json) ·
+[人类可读摘要](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/DATA-COLLECTION.md)。
 **操作员界面：** `jcheng-studio` → `/data-collection`。
 
 ## 实验证据

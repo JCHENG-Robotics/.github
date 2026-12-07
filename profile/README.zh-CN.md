@@ -11,7 +11,7 @@
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
 **状态数据：** 2026-12-06 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
-**从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
+**从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
 
@@ -197,6 +197,26 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 **资产入口：** [基线证据索引](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence) · [ArmPi Debug Studio 截图](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/main/evidence/studio_g5) · [感知硬件证据](https://github.com/JCHENG-Robotics/jcheng-perception/tree/main/evidence) · [PiPER 单元证据](https://github.com/JCHENG-Robotics/jcheng-system/tree/main/deploy/piper-cell/evidence) · [早期 8 周 Panda 仿真](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/main/docs/demo.gif)（归档；不是 ArmPi 硬件）。
 
 <sub>矿石叠加来源：Mendeley Data，“benchmark for rock blasting”，`40_70mm` 子集，CC BY 4.0。叠加由 `jcheng-perception` 离线生成，不作为指标输入。</sub>
+
+## 数采数据
+
+生态已在三套平台上采集遥操作示教数据。下表为登记语料；去重后约 2,389 个 episode。2026-12 命名迁移后，
+只有 `jcheng.dataset.v1` 数据集重新做过校验（53 项检查、0 错误、全部 `pass`）。
+
+| 平台 | 场景 | 数据集 | Episodes |
+|---|---|---:|---:|
+| `JCR-MMR-002`（AR5 双臂） | 货架取饮料（可乐 / 雪碧 / BE WTR / Fanta / Vita） | 19 | 1,801 |
+| `JCR-MMR-002`（AR5 双臂） | 桌面饼干盒双臂交接 → 蓝盒 | 1 | 22 |
+| `JCR-MMR-003`（PiPER X） | 桌面整理，双臂交接（`bi_piper_follower`） | 3 | 251 |
+| `JCR-MMR-003`（PiPER X） | 桌面整理，单臂 + DAgger | 9 | 332 |
+
+合计 **32 个数据集 · 2,406 listed episodes · 1,384,495 帧**；其中 16 个在操作员工作站上可直接读取，
+其余在外置存储。PiPER X 双臂交接语料是 `1119` / `1123-50` / `1124-100`；AR5 的饼干盒交接集是
+`jcr-mmr-002-20261109-cookie-22`（16 维，每臂 7 关节）。
+
+**机读清单：** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/data-collection-inventory.v1.json) ·
+[人类可读摘要](https://github.com/JCHENG-Robotics/jcheng-learning/blob/docs/data-collection-inventory/docs/DATA-COLLECTION.md)。
+**操作员界面：** `jcheng-studio` → `/data-collection`。
 
 ## 实验证据
 

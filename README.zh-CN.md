@@ -8,6 +8,12 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-08）
+
+- **PiPER X 仿真。** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) 增加离线图像溯源与 Studio 诊断。[GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) 记录特定模型的入座结果。独立的 [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) 中，冻结的悬空接近用例仍未通过 C5。[Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) 仍受阻。
+- **数据与工具。** [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) 追溯到历史图像去重中移除的 586 帧。[KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) 的录制数据溯源和合成求解检查通过。[Studio viewer](https://github.com/JCHENG-Robotics/jcheng-studio/pull/54) 可读取离线诊断导出。
+- **验收。** [retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) 和 [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) 属于试次准备，正式托盘盲测仍缺少可评分试次。实机标定与生态部署尚未验证。
+
 ## 主线进展（2026-12-07）
 
 技能消费数据契约 v1 已获接受，接口 [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) 已打附注标签（0dc7f73，sha256:e2688e93…）。System、Studio、Applications、Teleop 和 Skills 主线已固定到该版本。Mobile 的 [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) 仅改动变更日志，清单仍固定为 v0.8.0（intent_source）。Learning 保持 v0.5.0，Devices、Scenarios 和 Simulation 保持 v0.3.0，Perception 保持豁免。ArmPi 仍使用签名部署契约 v0.2.0。

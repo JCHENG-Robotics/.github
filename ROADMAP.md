@@ -14,6 +14,14 @@
 > Deployment remains **NOT READY**. No v1.0 release claim; no stable release.
 > English canonical. Repository-local roadmaps live in each repository.
 
+## Main progress (2026-12-08)
+
+- **PiPER X simulation.** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage and Studio diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) demonstrates model-specific seating results. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects its frozen C5 air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked.
+- **Data and tools.** The [Learning audit](https://github.com/JCHENG-Robotics/jcheng-learning/pull/73) traced 586 removed frames during historical image deduplication. The [KIC benchmarks](https://github.com/JCHENG-Robotics/jcheng-benchmark/pull/26) passed recorded-lineage and synthetic-solver checks. The [Studio viewer](https://github.com/JCHENG-Robotics/jcheng-studio/pull/54) consumes an offline diagnostic export.
+- **Acceptance.** The [retention preregistration](https://github.com/JCHENG-Robotics/jcheng-research/pull/49) and [MVE2 precollection](https://github.com/JCHENG-Robotics/jcheng-research/pull/52) are preparation for future trials. Formal tray blind scoring still lacks eligible trials. Physical calibration and ecosystem deployment remain unverified.
+
+The P3 scope remains limited to separately recorded supervised hardware trials. The new simulation evidence supports offline follow-up and does not complete P3 or the deployment gates.
+
 ## Main progress (2026-12-07)
 
 The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.

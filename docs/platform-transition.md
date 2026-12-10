@@ -1,9 +1,19 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-06.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-10.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
+>
+> **Progress note (2026-12-10).** `jcheng-interfaces` v0.9.0 (skill consumer
+> data contract; `sha256:e2688e93…`, tag → `0dc7f73`) is the current consumer
+> pin: system, studio, applications, teleop and skills declare
+> `>=0.9,<0.10`; learning remains on v0.5.0, mobile on v0.8.0, and devices,
+> scenarios and simulation on v0.3.0. The ArmPi runtime remains on the signed
+> v0.2.0 pin. Learning added an offline native-dataset quality gate on
+> 2026-12-10; it changes no policy, dataset export or hardware result. P3
+> evidence and the deployment gates are unchanged: PiPER P3 remains single-run,
+> AR5 stays behind its six-fact identity gate, and deployment is **not ready**.
 >
 > **Progress note (2026-12-03).** `jcheng-interfaces` v0.5.0 was tagged on
 > 2026-11-30 (`SkillIntent`; `sha256:d2185f40…`), v0.6.0 on 2026-12-01
@@ -180,7 +190,7 @@ the `rokae.ar5*` registry entries or claim dual-arm capability.
 | Phase | Scope | State | Exit evidence |
 |---|---|---|---|
 | **P0** | ArmPi freeze; motion-authority revocation | **In progress** | Freeze record; read-only demo; publisher set recorded |
-| **P1** | Contracts: v0.3.0, then v0.5.0–v0.8.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30), v0.6.0 (2026-12-01), v0.7.0 and v0.8.0 (2026-12-02) tagged; system/studio/applications/teleop on v0.8.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
+| **P1** | Contracts: v0.3.0, then v0.5.0–v0.9.0 re-pin | **In progress** — v0.3.0 released 2026-11-28; v0.5.0 (2026-11-30), v0.6.0 (2026-12-01), v0.7.0 and v0.8.0 (2026-12-02) and v0.9.0 (2026-12-07) tagged; system/studio/applications/teleop/skills on v0.9.0, mobile on v0.8.0, learning on v0.5.0, older capability repositories on v0.3.0 | v1/v2 load; all gates green; mock runs a v2 profile |
 | **P2** | PiPER X read-only: two CAN channels, zero writes | **In progress** | 30 min read-only; `writes=0`; SDK agreement |
 | **P3** | PiPER X production: teach → replay → supervised execution | **In progress** — one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`, a lease-loss hold, a depth-target dry run, five `SERVO` sessions and one two-view fused servo run; 2026-12-03 adds an opt-in gateway-hosted 20 Hz servo stream (offline only) and a wrist j4 extension; stop latency, seating verification, streaming and repeatability unmeasured | A repeatable pick/place; per-frame CAN confirmation; stop ≤100 ms |
 | **P4** | AR5 identity gate: six facts | **In progress** (parallel with P1–P3); read-only xCore probe and an opt-in RT backend with one 1 s hold | Every fact sourced or explicitly unknown |

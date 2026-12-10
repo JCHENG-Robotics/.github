@@ -9,6 +9,14 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Main progress (2026-12-10)
+
+- **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and batch decisions, and the LeRobot exporter accepts only an approved decision through `--qc-selection`. Offline tooling only; no dataset was re-exported for training and no policy result changed.
+- **Contract state.** The v0.9.0 skill-consumer data contract is now recorded consistently in the roadmap, compatibility matrix and consumer documentation. System, Studio, Applications, Teleop and Skills pin `>=0.9,<0.10` and `sha256:e2688e93…`; Mobile remains on v0.8.0, Learning on v0.5.0, and Devices, Scenarios and Simulation on v0.3.0. The signed ArmPi deployment pin remains v0.2.0.
+- **Records, not results.** Ops published the OCM regression/C5-aperture and fixture-depth replay activity records ([#79](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79), [#81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)) on 2026-12-09; they add evidence records, not new hardware results. Apart from the Learning QC change, no synced repository main moved after 2026-12-08.
+
+These are post-snapshot progress records. Deployment remains **NOT READY**, the ecosystem has no stable release, and the dated machine-readable baseline keeps its original scope.
+
 ## Main progress (2026-12-08)
 
 - **PiPER X simulation.** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage and Studio diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) demonstrates model-specific seating results. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects its frozen C5 air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked.

@@ -1,15 +1,15 @@
 # Ecosystem version roadmap (candidate)
 
 Status: **candidate**, not a commitment. This revises the 0.1.0–1.0.0 proposal
-against the actual 2026-12-06 evidence. It does not create or back-date any
+against the actual 2026-12-10 evidence. It does not create or back-date any
 historical release.
 
 ## 1. Assessment of the proposed route
 
-| Version | Proposed goal | Actual state (2026-12-06) | Verdict |
+| Version | Proposed goal | Actual state (2026-12-10) | Verdict |
 |---|---|---|---|
 | 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
-| 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration, interfaces 0.8.0 tagged | **Achieved** (recorded as Baseline 1) |
+| 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration; Baseline 1 froze interfaces `426f3713` at contract 0.2.0, while current main is at 0.9.0 (tagged) | **Achieved** (recorded as Baseline 1) |
 | 0.3.0 | Initial hardware integration and data loop | Partial: single-trial PiPER pick/place, five SERVO sessions, one fused run; data loop mock only | **In progress → `0.3.0-rc.1`** |
 | 0.4.0 | Reproducible real-machine task loop and cross-repo baseline | Not met: one pass and one failed tray retry; no repeatability; no independent cross-repo QA | **Blocked** |
 | 0.5.0 | Multi-device, multi-scenario adaptation | Not met: 3 declared scenarios, 0 scenario results; devices offline | **Planned** |
@@ -37,16 +37,16 @@ records the gap instead of fabricating history.
 ### 0.3.0-rc.1 — Initial hardware integration (current candidate)
 
 - Exit criteria:
-  - interfaces 0.8.0 pinned consistently by the four L2/L4 consumers;
+  - interfaces 0.9.0 pinned consistently by the five L2/L4/SKILL consumers;
   - system 0.3.0 release candidate with a regenerated lock;
   - one named task with a supervised hardware pass **and** a recorded failure
     mode (already true: pick/place pass + tray retry failure);
   - Studio single-joint acceptance linked;
   - no unresolved contract mismatch.
-- Current status: the `jcheng-system` lock was regenerated on 2026-12-03
-  (`release 2026.12.3`; `verify_lock` reports `LOCK OK`), the devices/scenarios
+- Current status: the `jcheng-system` lock was regenerated for interfaces 0.9.0
+  on 2026-12-07 (`verify_lock` reports `LOCK OK`), the devices/scenarios
   `system_api` range was repaired (C-01) and the interfaces `pyproject.toml`
-  version was reconciled to `0.8.0`. The remaining blocker is independent
+  version was reconciled to `0.9.0`. The remaining blocker is independent
   cross-repository release QA; every repository acceptance is still
   self-assessed with `Reviewer: pending`.
 - Deployment: **not ready**.

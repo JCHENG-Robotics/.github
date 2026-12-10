@@ -2,7 +2,7 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization. The machine-readable snapshot is dated **2026-12-06**;
+> and not a deployment authorization. The machine-readable snapshot is dated **2026-12-10**;
 > post-Baseline-1 contract, release-candidate, skill-admission and PiPER/mobile
 > progress is recorded below but is not retroactively folded into the Baseline 1
 > result.
@@ -31,6 +31,14 @@
 > deferred. M6 S14 and the ecosystem G8 re-run are retired with the platform.
 > This does not change the Baseline 1 result: offline integration COMPLETE,
 > deployment NOT READY.
+
+## Main progress (2026-12-10)
+
+- **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and the LeRobot exporter accepts only an approved decision through `--qc-selection`. Offline tooling only; no dataset was re-exported for training and no policy result changed.
+- **Contract state.** Interfaces v0.9.0 (`sha256:e2688e93…`, tag → `0dc7f73`) is the current data-contract pin for System, Studio, Applications, Teleop and Skills (`>=0.9,<0.10`). Mobile remains on v0.8.0, Learning on v0.5.0, and Devices, Scenarios and Simulation on v0.3.0; the signed ArmPi deployment pin remains v0.2.0. The compatibility matrix and roadmap now match these pins.
+- **Records, not results.** Ops published OCM regression/C5-aperture and fixture-depth replay activity records ([#79](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79), [#81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)) on 2026-12-09. They add evidence records, not new hardware results.
+
+These are post-snapshot progress records. The dated machine-readable baseline and its reviewer status retain their original scope; deployment remains NOT READY.
 
 ## Main progress (2026-12-08)
 

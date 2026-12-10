@@ -40,6 +40,8 @@ Two rules have not changed:
 
 ## Main progress (2026-12-10)
 
+- **OCM offline evidence.** The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.
+
 - **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and the LeRobot exporter accepts only an approved decision through `--qc-selection`. Offline tooling only; no dataset was re-exported for training and no policy result changed.
 - **Contract state.** Interfaces v0.9.0 is recorded consistently as the current data-contract pin for System, Studio, Applications, Teleop and Skills; Mobile remains on v0.8.0, Learning on v0.5.0, and Devices, Scenarios and Simulation on v0.3.0. The signed ArmPi deployment pin remains v0.2.0.
 - **Records, not results.** Ops published OCM regression/C5-aperture and fixture-depth replay activity records on 2026-12-09. They add evidence records, not new hardware results; deployment remains not ready.
@@ -222,8 +224,8 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 ### Data collection and robot learning
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow: teach capture, capture core, dataset contract, offline training, policy artifact and system-gated intent" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow: teach capture, capture core, dataset contract, offline training, policy artifact and system-gated intent" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with optional quality review for LeRobot export" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with optional quality review for LeRobot export" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a></sub></p>
 
@@ -306,8 +308,8 @@ These are **PiPER X** results. They do not transfer to ArmPi or AR5 and are not 
 ## Research & Development Roadmap
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. The tray simulation retains its separate C5 blocker and deployment is not ready" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. The tray simulation retains its separate C5 blocker and deployment is not ready" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. Offline RGB-D replay leaves OCM C5 blocked and deployment is not ready" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. Offline RGB-D replay leaves OCM C5 blocked and deployment is not ready" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">Open full-size roadmap</a></sub></p>
 

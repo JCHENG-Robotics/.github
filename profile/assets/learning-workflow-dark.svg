@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc"><title id="title">Data collection and robot learning workflow</title><desc id="desc">Teach capture, dataset contract, LeRobot import/export, offline training, policy artifact and a system-gated intent. No policy has run on hardware.</desc><style>text{font-family:Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;} .mono{font-family:"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc"><title id="title">Data collection and robot learning workflow</title><desc id="desc">Teach capture, dataset contract, LeRobot import/export with optional offline dataset QC, offline training, policy artifact and a system-gated intent. No policy has run on hardware.</desc><style>text{font-family:Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;} .mono{font-family:"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;}</style>
 <rect x="0" y="0" width="1600" height="760" rx="8" fill="#0B0F14" opacity="1.0"/>
 <line x1="0" y1="0" x2="0" y2="760" stroke="#18222D" stroke-width="1" opacity="0.14"/>
 <line x1="80" y1="0" x2="80" y2="760" stroke="#18222D" stroke-width="1" opacity="0.14"/>
@@ -104,6 +104,7 @@
 <text x="506" y="444" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">public data, read-only adapters</text>
 <text x="506" y="464" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">PushT 206 eps / 25,650 frames</text>
 <text x="506" y="480" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">SO-101 50 eps / 11,939 frames</text>
+<text x="506" y="496" font-size="9" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Optional QC: export approved episodes</text>
 <rect x="774" y="416" width="73" height="18" rx="9.0" fill="#10231A" opacity="1.0"/>
 <text x="782" y="428.06" font-size="8.5" fill="#3FB950" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">M1 VERIFIED</text>
 <rect x="1184" y="402" width="352" height="150" rx="10" fill="#13233D" stroke="#5B9BFF" stroke-width="1.6" opacity="1.0"/>

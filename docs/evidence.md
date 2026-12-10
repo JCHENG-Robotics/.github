@@ -215,8 +215,9 @@ simulation remain on it. v0.4.0 was superseded before tagging. v0.5.0
 (`SkillIntent`, `d2185f40…`) was tagged on 2026-11-30, v0.6.0 (`ethernet_arm`,
 `60e9afd2…`) on 2026-12-01, and v0.7.0 (`SERVO` and the `ethernet_arm` backend,
 `6919c437…`) and v0.8.0 (generation leases and classified stops,
-`bbaf1edc…`) on 2026-12-02; system, studio, applications and teleop pin v0.8.0
-and learning pins v0.5.0. Perception keeps its waiver. Baseline 1's
+`bbaf1edc…`) on 2026-12-02, and v0.9.0 (skill consumer data contract,
+`e2688e93…`) on 2026-12-07; system, studio, applications, teleop and skills pin
+v0.9.0, learning pins v0.5.0, mobile v0.8.0. Perception keeps its waiver. Baseline 1's
 contract-related rows are historical and are not a later-version acceptance.
 
 ### 6.4 PiPER X supervised evidence (2026-12-01/02)

@@ -14,6 +14,14 @@
 > Deployment remains **NOT READY**. No v1.0 release claim; no stable release.
 > English canonical. Repository-local roadmaps live in each repository.
 
+## Main progress (2026-12-10)
+
+- **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and the LeRobot exporter accepts only an approved decision through `--qc-selection`. It is offline tooling; no dataset was re-exported for training and no policy result changed.
+- **Contract pins.** The v0.9.0 skill-consumer data contract is recorded consistently across the ecosystem documents. System, Studio, Applications, Teleop and Skills declare `>=0.9,<0.10` and `sha256:e2688e93…`; Mobile stays on v0.8.0, Learning on v0.5.0, and Devices, Scenarios and Simulation on v0.3.0. The signed ArmPi deployment pin remains v0.2.0.
+- **Records, not results.** Ops published the OCM regression/C5-aperture and fixture-depth replay activity records ([#79](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79), [#81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)) on 2026-12-09. They add evidence records, not new hardware results.
+
+The P3 and deployment gates are unchanged: offline tray simulation retains its C5 blocker, the PiPER P3 evidence remains single-run, and deployment is **NOT READY**.
+
 ## Main progress (2026-12-08)
 
 - **PiPER X simulation.** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) adds offline image lineage and Studio diagnostics. [GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) demonstrates model-specific seating results. The separate [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) still rejects its frozen C5 air-approach cases. [Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) remains blocked.
@@ -50,7 +58,8 @@ See [`docs/platform-transition.md`](docs/platform-transition.md).
 | Contracts `jcheng-interfaces` v0.5.0 | **Released 2026-11-30** — learning pin | Additive `SkillIntent` message; manifest `sha256:d2185f40…`; tagged at `ffc2272`; `jcheng-learning` remains on it |
 | Contracts `jcheng-interfaces` v0.6.0 | Released/tagged 2026-12-01 — superseded consumer pin | Additive `robot-profile.v2` `ethernet_arm` kind (ROKAE xCore AR5); manifest `sha256:60e9afd2…`; tag `v0.6.0` → `29fc545` |
 | Contracts `jcheng-interfaces` v0.7.0 | **Released/tagged 2026-12-02** — intermediate | Additive `SERVO` motion kind and optional `ethernet_arm` backend control-mode/impedance block; manifest `sha256:6919c437…`; tag `v0.7.0` → `63e21a0` |
-| Contracts `jcheng-interfaces` v0.8.0 | **Released/tagged 2026-12-02** — four consumer pins | Additive safety/lease contract: `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; manifest `sha256:bbaf1edc…`; tag `v0.8.0` → `a88d261`; system, studio, applications and teleop pin `>=0.8,<0.9` |
+| Contracts `jcheng-interfaces` v0.8.0 | **Released/tagged 2026-12-02** — superseded consumer pin | Additive safety/lease contract: `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; manifest `sha256:bbaf1edc…`; tag `v0.8.0` → `a88d261` |
+| Contracts `jcheng-interfaces` v0.9.0 | **Released/tagged 2026-12-07 — five consumer pins** | Skill consumer data contract v1 (`schemas/skill-consumer.v1.schema.json`); manifest `sha256:e2688e93…`; annotated tag `v0.9.0` → `0dc7f73`; system, studio, applications, teleop and skills pin `>=0.9,<0.10`; no IDL change |
 | Mock system runtime `jcheng-system` | Complete (M3) | 15 scenarios pass, 2 skipped, 0 required failures |
 | Read-only robot integration | Complete (M4) | 30 min, 1799/1799 `measured`, `writes=0` |
 | Mock ROS transport (lease, safety, ExecuteMotion, stop latch) | Complete (M5.1) | 5 ROS tests; CI `m5-mock` |
@@ -66,10 +75,10 @@ See [`docs/platform-transition.md`](docs/platform-transition.md).
 | Perception capability | Experimental; `v0.2.0` tagged | `jcheng-perception` v0.2.0 (annotated tag `v0.2.0` → `5966847`); aligned depth, split edge, one dual-view run, offline ore-scene S0/S1, partial cell/top/wrist calibration, the 2026-12-01 depth target and seedless tray search, 2026-12-02 pose tracker, 10 Hz moving-target shadow run and offline tray benchmark (P1 ≤1 px median not met), and 2026-12-03 wrist j4 extension plus preview-service retirement (post-tag main); the translucent tray is not depth-measurable; repeatability, real-ore accuracy, multi-pose and motion unverified |
 | Operations | Deployed on ArmPi; legacy | `jcheng-ops` v0.1.0; guards installed and verified; the pose gateway is a frozen no-restart unit (live disable still required); Engineering Ops M1/M1.1/M1.2 add a host-side read-only evidence plane (97 tests); the watchdog has never fired in a real wedge; ArmPi probes are legacy |
 | Benchmark harness | Experimental, inconclusive; `v0.2.0` tagged | `jcheng-benchmark` v0.2.0 (tag `db281be`); offline read-only harness and synthetic self-test; the `m2-action-error-v2` first-step suite and the K27 cross-session suite are pre-registered but unrun; no suite result |
-| Operator console | Experimental; `v0.11.0` tagged | `jcheng-studio` v0.11.0 (tag `89e32ef`) on v0.8.0; device-first workspaces for ArmPi/PiPER X/AR5, PiPER capture and replay relay; the 2026-12-01 M4 supervised `JOINT_STEP` passed; 2026-12-02 adds fail-closed unknown device state, serialized switching and a read-only latched PiPER stop; 2026-12-03 removes the independent camera preview relay (post-tag main); no general hardware acceptance |
-| Application orchestration | Experimental; `v0.2.0` tagged | `jcheng-applications` v0.2.0 (tag `b3f1bca`) on v0.8.0; offline ArmPi × ore_sorting reference, eight-case mock task and acceptance gates; contract adoption changes no runtime behaviour; no hardware |
+| Operator console | Experimental; `v0.11.0` tagged | `jcheng-studio` v0.11.0 (tag `89e32ef`) on v0.9.0; device-first workspaces for ArmPi/PiPER X/AR5, PiPER capture and replay relay; the 2026-12-01 M4 supervised `JOINT_STEP` passed; 2026-12-02 adds fail-closed unknown device state, serialized switching and a read-only latched PiPER stop; 2026-12-03 removes the independent camera preview relay (post-tag main); no general hardware acceptance |
+| Application orchestration | Experimental; `v0.2.0` tagged | `jcheng-applications` v0.2.0 (tag `b3f1bca`) on v0.9.0; offline ArmPi × ore_sorting reference, eight-case mock task and acceptance gates; contract adoption changes no runtime behaviour; no hardware |
 | Learning | Experimental; `v0.3.0` tagged | `jcheng-learning` v0.3.0 (tag `5c31ed3`) on v0.5.0; M1 dataset infrastructure, formal M2 run (inconclusive), M3 ROS-free core/`SkillIntent`/Jazzy node with one mock closed loop, K27 dual-arm import (A17/A18), refill envelope and event-stream adapter; 2026-12-03 adds optional K27 bottle annotation/dataset QA (post-tag main; AGPL detector opt-in); no consumer, cell deployment or hardware |
-| Teleoperation | Experimental; `v0.4.0` tagged | `jcheng-teleop` v0.4.0 (tag `b696eac`) on v0.8.0; M0 design and M1 ROS-free core complete; system mock intake and test-only ArmPi/Gate-2 simulation bridge pass L3; fixes stop/release on abnormal exit and recorder faults and adds the D17 PICO input adapter; no hardware |
+| Teleoperation | Experimental; `v0.4.0` tagged | `jcheng-teleop` v0.4.0 (tag `b696eac`) on v0.9.0; M0 design and M1 ROS-free core complete; system mock intake and test-only ArmPi/Gate-2 simulation bridge pass L3; fixes stop/release on abnormal exit and recorder faults and adds the D17 PICO input adapter; no hardware |
 | Device library | Experimental; `v0.2.0` tagged | `jcheng-devices` v0.2.0 (tag `d5ec428`); offline registry (10 device profiles / 7 capabilities) with protocol-aware `device-profile.v2` (v1 still loads), validator and CI; 2026-12-03 JCR-NAMING-001 identity standard v0.2.0 on post-tag main (34 identity tests / 159 total); no adapter, runtime or hardware |
 | Skill library | Experimental; v0.1.0 candidate, untagged; admitted to the taxonomy 2026-12-05, review pending | `jcheng-skills`: six atomic reference skills, eight repository-local schemas, capability matching, a deterministic mock provider, three mock bindings and 145 tests; offline, outside the runtime graph; no consumer, hardware or task success claim |
 | Simulation | Experimental; `v0.2.0` tagged | `jcheng-simulation` v0.2.0 (tag `faf7e12`); offline multi-robot plant on domain 43; mock verified, Gazebo partial; post-tag main absorbs the PiPER X MuJoCo replay/RL/DSRL pipeline with provenance and baseline-scene caveats; reproducible analysis-scene replay flag (PR #13); no hardware |
@@ -103,7 +112,7 @@ human-led, with the approved platform pivot as the platform track:
    `dev/TASK_ore_target_localization_20261128.md`.
 2. **Keep the Baseline 1 record and current versions aligned.** Baseline 1 is
    complete at its recorded 2026-11-28 snapshot; post-baseline versions
-   (interfaces v0.8.0; 2026-12-03 release candidates for system, perception,
+   (interfaces v0.9.0; 2026-12-03 release candidates for system, perception,
    studio, teleop, learning, applications, benchmark, devices, simulation and
    scenarios; system PiPER, SERVO and 20 Hz servo-stream evidence; devices JCR
    identity; learning M2/M3 and K27 annotation; mobile v0.2.0 Jazzy migration
@@ -146,9 +155,11 @@ No dates are promised. The full exit criteria are in
 
 - `jcheng-interfaces` v0.2.0 is the signed ArmPi deployment pin; contract hash
   `sha256:afca22a42f7163e0351d185d5a8577b0b51f2f3da4b92278f161a4a7d2c35b1c`.
-- `jcheng-interfaces` v0.8.0 (`sha256:bbaf1edc…`, tag `v0.8.0` → `a88d261`) is
-  the current consumer pin: system, studio, applications and teleop declare
-  `>=0.8,<0.9`. v0.7.0 (`sha256:6919c437…`, tag `v0.7.0` → `63e21a0`) added
+- `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`, tag `v0.9.0` → `0dc7f73`) is
+  the current consumer pin: system, studio, applications, teleop and skills
+  declare `>=0.9,<0.10`. v0.8.0 (`sha256:bbaf1edc…`, tag `v0.8.0` → `a88d261`)
+  added the lease/safety generation and stop kinds, and v0.7.0
+  (`sha256:6919c437…`, tag `v0.7.0` → `63e21a0`) added
   `SERVO` and the `ethernet_arm` backend. `jcheng-learning` remains on v0.5.0
   (`sha256:d2185f40…`), and mobile, devices, scenarios and simulation remain on
   v0.3.0 (`sha256:8bc92d18…`). Perception keeps its runtime waiver.

@@ -139,10 +139,11 @@ The following are **not claimed**:
   AR5 has registry profiles, a read-only xCore probe, an opt-in RT backend with
   one 1 s hold and a dual-arm profile; its identity gate and motion claim
   remain open.
-- **Contract migration.** v0.8.0 is tagged; system, studio, applications and
-  teleop pin it, learning remains on v0.5.0, mobile/devices/scenarios/simulation
-  on v0.3.0, and the ArmPi runtime on v0.2.0. The generation and stop-kind
-  fields are transported but not exercised on hardware.
+- **Contract migration.** v0.9.0 is tagged (skill consumer data contract);
+  system, studio, applications, teleop and skills pin it, learning remains on
+  v0.5.0, mobile on v0.8.0, devices/scenarios/simulation on v0.3.0, and the
+  ArmPi runtime on v0.2.0. The generation and stop-kind fields are transported
+  but not exercised on hardware, and v0.9.0 does not add motion authority.
 - **Release candidates are not authorization.** The 2026-12-03 ecosystem
   candidate `0.3.0-rc.1` and the ten repository tags are records for a
   validated offline/mock combination. They create no deployment authority and

@@ -8,6 +8,14 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-10）
+
+- **离线数据集质检。** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) 增加可复现的原生数据集质量门禁：`jcheng-dataset qc plan|decide` 记录 episode 审查与批次决策，LeRobot 导出器只接受经批准的决策（`--qc-selection`）。仅为离线工具；未为训练重新导出数据集，也未改变任何策略结果。
+- **契约状态。** v0.9.0 技能消费数据契约现已在路线图、兼容性矩阵与各消费方文档中一致记录。System、Studio、Applications、Teleop 与 Skills 固定 `>=0.9,<0.10` 与 `sha256:e2688e93…`；Mobile 保持 v0.8.0，Learning 保持 v0.5.0，Devices、Scenarios 与 Simulation 保持 v0.3.0。ArmPi 签名部署契约仍为 v0.2.0。
+- **记录而非结果。** Ops 于 2026-12-09 发布 OCM 回归/C5 孔径与夹具深度回放的 activity 记录（[#79](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79)、[#81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)）；这些是证据记录，不是新的实机结果。除 Learning 质检变更外，本次同步的仓库主线在 2026-12-08 之后均未移动。
+
+以上为快照后的进展记录。部署仍为 **未就绪**，生态没有稳定版本，带日期的机器可读基线保持原有范围。
+
 ## 主线进展（2026-12-08）
 
 - **PiPER X 仿真。** [KIC G1.2](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/28) 增加离线图像溯源与 Studio 诊断。[GSH seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/43) 记录特定模型的入座结果。独立的 [OCM C5 geometry audit](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/44) 中，冻结的悬空接近用例仍未通过 C5。[Isaac Sim diagnosis](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/22) 仍受阻。

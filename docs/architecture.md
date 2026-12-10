@@ -62,8 +62,9 @@ repository and is not in the runtime or release matrix.
 before tagging; v0.5.0 (`SkillIntent`, `d2185f40…`) was tagged on 2026-11-30,
 v0.6.0 (`ethernet_arm`, `60e9afd2…`) on 2026-12-01, and v0.7.0 (`SERVO` and the
 `ethernet_arm` backend, `6919c437…`) and v0.8.0 (generation-bound leases and
-classified stop kinds, `bbaf1edc…`) on 2026-12-02. System, studio, applications
-and teleop pin v0.8.0; learning pins v0.5.0; mobile, devices, scenarios and
+classified stop kinds, `bbaf1edc…`) on 2026-12-02, and v0.9.0 (skill consumer
+data contract, `e2688e93…`) on 2026-12-07. System, studio, applications, teleop
+and skills pin v0.9.0; learning pins v0.5.0; mobile pins v0.8.0; devices, scenarios and
 simulation remain on v0.3.0 (`8bc92d18…`); perception keeps its waiver. The
 signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment contract. On
 2026-12-03 `pyproject.toml` was reconciled to 0.8.0 (no hash change) and the

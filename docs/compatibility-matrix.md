@@ -1,6 +1,6 @@
 # Cross-repository compatibility matrix
 
-Status: **advisory**, generated from the 2026-12-06 `origin/main` baseline.
+Status: **advisory**, generated from the 2026-12-10 `origin/main` baseline.
 Owner: `.github` (policy) · Verifier: `jcheng-ops release compatibility` (read-only).
 
 This matrix records declared compatibility. It does not authorize a version
@@ -17,19 +17,20 @@ upgrade and does not replace a runtime test.
 | 0.6.0 | `v0.6.0` | `sha256:60e9afd2…` |
 | 0.7.0 | `v0.7.0` | `sha256:6919c437…` |
 | 0.8.0 | `v0.8.0` | `sha256:bbaf1edc…` |
+| 0.9.0 | `v0.9.0` | `sha256:e2688e93…` |
 
 ## 2. Consumers
 
 | Repository | Interfaces range | Declared hash | Runtime IDL | Verdict |
 |---|---|---|---|---|
-| `jcheng-system` | `>=0.8,<0.9` | `bbaf1edc…` | full | compatible |
-| `jcheng-studio` | `>=0.8,<0.9` | `bbaf1edc…` | HTTP/WS | compatible |
-| `jcheng-applications` | `>=0.8,<0.9` | `bbaf1edc…` | HTTP/WS | compatible |
-| `jcheng-teleop` | `>=0.8,<0.9` | `bbaf1edc…` | `TeleopCommand` (reserved) | compatible |
+| `jcheng-system` | `>=0.9,<0.10` | `e2688e93…` | full | compatible |
+| `jcheng-studio` | `>=0.9,<0.10` | `e2688e93…` | HTTP/WS | compatible |
+| `jcheng-applications` | `>=0.9,<0.10` | `e2688e93…` | HTTP/WS | compatible |
+| `jcheng-teleop` | `>=0.9,<0.10` | `e2688e93…` | `TeleopCommand` (reserved) | compatible |
 | `jcheng-learning` | `>=0.5,<0.6` | `d2185f40…` | `SkillIntent` | pinned-behind, low risk |
 | `jcheng-mobile` | `>=0.8,<0.9` | `bbaf1edc…` | none | compatible (intent-only) |
 | `jcheng-devices` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
-| `jcheng-skills` | `>=0.8,<0.9` | `bbaf1edc…` | none | compatible (offline candidate) |
+| `jcheng-skills` | `>=0.9,<0.10` | `e2688e93…` | none | compatible (offline candidate) |
 | `jcheng-scenarios` | `>=0.3,<0.4` | `8bc92d18…` | none | pinned-behind, declarative |
 | `jcheng-simulation` | `>=0.3,<0.4` | `8bc92d18…` | none (domain 43) | pinned-behind, declarative |
 | `jcheng-perception` | no pin | — | own messages | known waiver |
@@ -51,10 +52,17 @@ The corrected range is `>=0.1,<0.2`.
 
 ## 4. Lockfile (C-02)
 
-`jcheng-system` #142 regenerated `locks/ecosystem.lock.yaml` for the
-2026-12-03 baseline: `jcheng-applications`, `jcheng-studio` and
-`jcheng-teleop` now pin their current `origin/main` commits, and
-`tools/verify_lock.py` reports `LOCK OK`. C-02 is closed.
+`jcheng-system` #162 migrated `configs/contract.yaml` and
+`locks/ecosystem.lock.yaml` to interfaces v0.9.0 (`0dc7f73`,
+`sha256:e2688e93…`) on 2026-12-07, and `jcheng-applications`, `jcheng-studio`
+and `jcheng-teleop` carry `>=0.9,<0.10` in the lock. `tools/verify_lock.py`
+reports `LOCK OK` on the recorded system main.
+
+One advisory inconsistency is open: the lock records `jcheng-mobile` at
+`>=0.9,<0.10`, while `jcheng-mobile` main still declares `>=0.8,<0.9`
+(`bbaf1edc…`) in its `capability.yaml`. Mobile imports no changed message, so
+this is a lock/prose mismatch to reconcile, not a runtime break. It is recorded
+here rather than fixed outside this documentation change.
 
 ## 5. Runtime relationships
 

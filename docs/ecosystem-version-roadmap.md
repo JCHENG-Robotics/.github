@@ -9,7 +9,7 @@ historical release.
 | Version | Proposed goal | Actual state (2026-12-10) | Verdict |
 |---|---|---|---|
 | 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
-| 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration; interfaces 0.9.0 tagged (0.8.0 at the Baseline 1 snapshot) | **Achieved** (recorded as Baseline 1) |
+| 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration; Baseline 1 froze interfaces `426f3713` at contract 0.2.0, while current main is at 0.9.0 (tagged) | **Achieved** (recorded as Baseline 1) |
 | 0.3.0 | Initial hardware integration and data loop | Partial: single-trial PiPER pick/place, five SERVO sessions, one fused run; data loop mock only | **In progress → `0.3.0-rc.1`** |
 | 0.4.0 | Reproducible real-machine task loop and cross-repo baseline | Not met: one pass and one failed tray retry; no repeatability; no independent cross-repo QA | **Blocked** |
 | 0.5.0 | Multi-device, multi-scenario adaptation | Not met: 3 declared scenarios, 0 scenario results; devices offline | **Planned** |

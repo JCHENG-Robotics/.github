@@ -1,8 +1,8 @@
 # Organization profile assets
 
-> Updated 2026-12-07. Architecture, dependencies and roadmap diagrams reflect
-> the current contract and platform status. The learning diagram names the
-> acceptance and data inventory records.
+> Updated 2026-12-10. The roadmap records the offline RGB-D replay and the
+> continuing OCM C5 block. The learning workflow includes optional dataset
+> quality review before an approved LeRobot export.
 > These assets support [`../README.md`](../README.md) and
 > [`../README.zh-CN.md`](../README.zh-CN.md). The SVGs are self-contained: no
 > scripts, no external fonts and no third-party service. Photographs are either

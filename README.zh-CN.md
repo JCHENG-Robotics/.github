@@ -10,6 +10,8 @@
 
 ## 主线进展（2026-12-10）
 
+- **OCM 离线证据。** [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)已于 2026-12-10 随 [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) 进入 Simulation 主线。离线诊断覆盖 520 组回放，标记此前全部 13 个超出余量的案例，40 张干净帧均通过。C5 仍受阻，实机相机标定与插入待验证。
+
 - **离线数据集质检。** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) 增加可复现的原生数据集质量门禁：`jcheng-dataset qc plan|decide` 记录 episode 审查与批次决策，LeRobot 导出器只接受经批准的决策（`--qc-selection`）。仅为离线工具；未为训练重新导出数据集，也未改变任何策略结果。
 - **契约状态。** v0.9.0 技能消费数据契约现已在路线图、兼容性矩阵与各消费方文档中一致记录。System、Studio、Applications、Teleop 与 Skills 固定 `>=0.9,<0.10` 与 `sha256:e2688e93…`；Mobile 保持 v0.8.0，Learning 保持 v0.5.0，Devices、Scenarios 与 Simulation 保持 v0.3.0。ArmPi 签名部署契约仍为 v0.2.0。
 - **记录而非结果。** Ops 于 2026-12-09 发布 OCM 回归/C5 孔径与夹具深度回放的 activity 记录（[#79](https://github.com/JCHENG-Robotics/jcheng-ops/pull/79)、[#81](https://github.com/JCHENG-Robotics/jcheng-ops/pull/81)）；这些是证据记录，不是新的实机结果。除 Learning 质检变更外，本次同步的仓库主线在 2026-12-08 之后均未移动。

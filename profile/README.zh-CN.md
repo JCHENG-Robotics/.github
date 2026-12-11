@@ -40,6 +40,8 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 
 ## 主线进展（2026-12-10）
 
+- **OCM 离线证据。** [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)已于 2026-12-10 随 [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) 进入 Simulation 主线。离线诊断覆盖 520 组回放，标记此前全部 13 个超出余量的案例，40 张干净帧均通过。C5 仍受阻，实机相机标定与插入待验证。
+
 - **离线数据集质检。** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) 增加可复现的原生数据集质量门禁：`jcheng-dataset qc plan|decide` 记录 episode 审查，LeRobot 导出器只接受经批准的决策（`--qc-selection`）。仅为离线工具；未为训练重新导出数据集，也未改变任何策略结果。
 - **契约状态。** 接口 v0.9.0 作为当前数据契约固定版本，在 System、Studio、Applications、Teleop 与 Skills 中一致记录；Mobile 保持 v0.8.0，Learning 保持 v0.5.0，Devices、Scenarios 与 Simulation 保持 v0.3.0。ArmPi 签名部署契约仍为 v0.2.0。
 - **记录而非结果。** Ops 于 2026-12-09 发布 OCM 回归/C5 孔径与夹具深度回放的 activity 记录。这些是证据记录，不是新的实机结果；部署仍未就绪。
@@ -192,8 +194,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ### 数据采集与机器人学习
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="从示教采集到离线训练和系统门控意图的学习流程，包含 LeRobot 导出的可选数据质检" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="从示教采集到离线训练和系统门控意图的学习流程，包含 LeRobot 导出的可选数据质检" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a></sub></p>
 
@@ -274,8 +276,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ## 研发路线图
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。托盘仿真保留独立的 C5 阻塞，部署未就绪" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。托盘仿真保留独立的 C5 阻塞，部署未就绪" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。离线 RGB-D 回放中 OCM C5 仍受阻，部署未就绪" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。离线 RGB-D 回放中 OCM C5 仍受阻，部署未就绪" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">打开全尺寸路线图</a></sub></p>
 

@@ -206,9 +206,9 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 </p>
 <p align="center"><sub><strong>ArmPi Ultra —— 首次实机抓取（2026-11-18）。</strong> 机械臂在地面上夹持 39.4 mm 木块；完整自主抓取—抬升—放置于 2026-11-19 完成。</sub></p>
 
-| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/armpi-debug-studio.jpg" alt="ArmPi Debug Studio 只读仪表盘，G1 范围" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="公开 Mendeley 40–70 mm 图像上的离线矿石场景 S1 叠加" width="100%"> |
+| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/jcheng-studio-data-review.webp" alt="JCHENG Studio 数据审查工作台，使用示例数据" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="公开 Mendeley 40–70 mm 图像上的离线矿石场景 S1 叠加" width="100%"> |
 |---|---|
-| **ArmPi Debug Studio（2026-11-18）。** 冻结基线的操作台，处于只读 G1 范围；硬件运动被禁用，页面明确标注。 | **矿石场景 S1 叠加（离线）。** 在公开 Mendeley `40–70 mm` 子集（CC BY 4.0）上的定性叠加；这是域差基线，不是真实矿石精度。 |
+| **JCHENG Studio。** 数据审查工作台展示示例批次、审核队列和回合详情。 | **矿石场景 S1 叠加（离线）。** 在公开 Mendeley `40–70 mm` 子集（CC BY 4.0）上的定性叠加；这是域差基线，不是真实矿石精度。 |
 | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/jcheng-system/main/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png" alt="PiPER X 夹爪在受监督托盘坐入尝试中位于打印托盘上方" width="100%"> | **这里没有展示的内容。** 没有 PiPER 运动视频、没有 AR5 照片、没有生产单元。这种缺失是刻意的。 |
 | **PiPER X —— 托盘坐入尝试（2026-12-01）。** 一次受监督单次抓放通过；这次托盘重试未坐入。这是证据，不是已验收的生产路径。 | **PiPER X 仍不是生产单元。** follower 只有受监督证据；停止时延、坐入验证与重复性均未测量。 |
 

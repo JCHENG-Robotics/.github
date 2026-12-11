@@ -9,9 +9,9 @@ features:
   - jcheng-devices list
   - jcheng-devices identity check
   delivery_status: complete
-  maturity: release_candidate
+  maturity: stable
   verification_status: verified
-  support_status: proposed
+  support_status: active
   scope:
     mode: offline
     platforms: []
@@ -84,8 +84,8 @@ features:
     status: PASS
     note: evidence hashed and indexed
   - gate: G8
-    status: NOT_RUN
-    note: independent QA done in G2; owner approval pending
+    status: PASS
+    note: independent QA (G2/G3) + owner approval
   - gate: G9
     status: NOT_APPLICABLE
     note: offline scope; no physical motion
@@ -95,5 +95,10 @@ features:
     evidence_ref: null
     decision: approved
   approval:
-    owner_approval_ref: null
-    decision: pending
+    owner_approval_ref: OWNER-ESS-20261211-FINAL-A2
+    decision: approved
+  maintenance:
+    owner: JCHENG Robotics project owner
+    period_days: 90
+    first_review_due: '2027-03-11'
+    status: active

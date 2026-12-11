@@ -29,17 +29,17 @@ features:
     artifact_sha256: null
   dependencies: []
   evidence:
-  - evidence_id: teleop-inventory
+  - evidence_id: teleop-final-suite
     repository: jcheng-teleop
     tested_commit_sha: 356b80efe67abb1f7b9bcfba0b0d5c788a9fbf4a
-    path_or_artifact_uri: features/evidence/g2/other-repos-inventory.txt
-    sha256: sha256:d263ad8a3772d642700a6c0eb4f67b69a6ca034eacc347725c770140eceb003c
+    path_or_artifact_uri: features/evidence/g3/final-teleop.txt
+    sha256: sha256:eafe0fcbadc6839136c7953e92d895f014c1f47b23c9b2bcbb138b0cad8468c4
     evidence_level: L1
-    method: review
+    method: pytest
     scope_mode: offline
-    outcome: not_run
+    outcome: pass
     timestamp: '2026-12-11'
-    reproduction_command: not executed in G2
+    reproduction_command: pip install -e . && pytest tests
     environment: ubuntu-24.04, python-3.12
   gates:
   - gate: G0
@@ -72,12 +72,7 @@ features:
   - gate: G9
     status: NOT_APPLICABLE
     note: offline scope; no physical motion
-  blockers:
-  - severity: P2
-    summary: G2 suite not executed despite declared entrypoints
-    affected_scope: ROS-free core
-    owner: null
-    resolution: run repo suite; promote with evidence
+  blockers: []
   review:
     reviewer: ESS-G2 independent QA
     evidence_ref: null

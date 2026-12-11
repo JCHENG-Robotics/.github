@@ -24,22 +24,22 @@ features:
     - live_gateway
     - motor_control
   revision:
-    tested_commit_sha: 78622135693c69cf8466fb18ac2db6085acdc4bb
+    tested_commit_sha: 22edb02e5cf7f4e392e348bcad6a33a921a98f0e
     release_ref: null
     artifact_sha256: null
   dependencies: []
   evidence:
-  - evidence_id: github-schema
+  - evidence_id: governance-schema-validation
     repository: .github
-    tested_commit_sha: 78622135693c69cf8466fb18ac2db6085acdc4bb
-    path_or_artifact_uri: features/evidence/g2/release-verify-fix.txt
-    sha256: sha256:02281f290c1b35d8e2d07ebe76a6026512da30ce1da19338d3d8f3ab7986616a
+    tested_commit_sha: 22edb02e5cf7f4e392e348bcad6a33a921a98f0e
+    path_or_artifact_uri: features/evidence/g3/governance-schema-validation.txt
+    sha256: sha256:993a71face435308a1b3a0d97485733f8d822b94cf1937143908894737b171f4
     evidence_level: L0
-    method: pytest
+    method: jsonschema fixtures + maturity tests
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'
-    reproduction_command: jsonschema validate fixtures + jcheng-ops maturity tests
+    reproduction_command: jsonschema validate fixtures; pytest tests_engineering/test_maturity.py
     environment: ubuntu-24.04, python-3.12
   gates:
   - gate: G0

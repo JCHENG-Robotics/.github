@@ -115,7 +115,7 @@ features:
 - id: studio.live_operator_control.hardware_motion
   title: Live operator control and real-time robot video/command
   owner: null
-  public_entrypoints: &id001
+  public_entrypoints:
   - live gateway
   - operator control
   delivery_status: in_progress
@@ -123,16 +123,16 @@ features:
   verification_status: unverified
   support_status: proposed
   scope:
-    mode: offline
+    mode: hardware_motion
     platforms: []
     environment:
     - ubuntu-24.04, python-3.12
-    included: *id001
+    included:
+    - live gateway
+    - operator control
     excluded:
-    - hardware_motion
-    - hardware_calibration
-    - live_gateway
-    - motor_control
+    - unattended motion
+    - new motion-control paths
   revision:
     tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
     release_ref: null

@@ -8,6 +8,16 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-11）
+
+- **功能成熟度策略与注册表。** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) 增加 advisory 的功能级成熟度策略、[ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md)、v1 功能注册表 schema，以及 17 个仓库、20 项功能的注册表。G2/G3 证据文件持久化在 `features/evidence/` 下，生成的[能力概览](profile/CAPABILITY-PROFILE.md)区分 Stable Core、Active Development 与 Research Frontier。八项离线能力（A1–A8）以绑定版本的所有者批准记录为 `stable`，并承诺 90 天维护。这些是按功能、按版本的 advisory 成熟度记录，不是仓库验收、独立验证或部署授权。
+- **仅 advisory CI。** `feature-registry-advisory` 工作流与 `features/verify.sh` 以 `continue-on-error` 运行只读的 `jcheng-ops maturity` 工具；它们不会阻塞合并、提升功能或授予批准。
+- **Ops 审计器。** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加只读的 `python3 -m engineering maturity inventory|verify|render` 审计器与矩阵渲染器，并加固规则（硬件 `stable` 需要 G9、证据绑定版本、失败证据不计入、拒绝重复 gate 与外部依赖环、schema 随安装包分发；release 验证器接受可达的历史提交）。2026-12-11 本地 331 项 engineering + 9 项 runtime 测试通过；不写入任何目标仓库。
+- **研究记录仍为草稿。** 研究 [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)（实测托盘/槽口接触包络）、[#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)（PiPER X 运动学身份）与 [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)（OCM Generation-1 物理仿真证据）增加离线与仿真记录。全部仍为草稿、复审待定；没有一项成为已验收的研究、硬件或产品结论。
+- **组织主页。** [.github #70](https://github.com/JCHENG-Robotics/.github/pull/70) 用当前 JCHENG Studio 数据审查工作台（合成示例数据）替换了冻结的 ArmPi 调试控制台截图。
+
+部署仍为 **未就绪**，不存在稳定生态版本；契约固定版本与 2026-12-10 相同。
+
 ## 主线进展（2026-12-10）
 
 - **离线数据集质检。** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) 增加可复现的原生数据集质量门禁：`jcheng-dataset qc plan|decide` 记录 episode 审查与批次决策，LeRobot 导出器只接受经批准的决策（`--qc-selection`）。仅为离线工具；未为训练重新导出数据集，也未改变任何策略结果。

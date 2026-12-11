@@ -10,7 +10,7 @@
 **Reproducible, safety-bounded robot manipulation.**  
 An engineering organization for measured motion, explicit contracts and auditable evidence — from a frozen 5-DoF baseline to a fixed-cell PiPER X platform.
 
-**Status data:** 2026-12-10 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
+**Status data:** 2026-12-11 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
 **Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Data collection](#data-collection) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
 
 ---
@@ -37,6 +37,12 @@ Two rules have not changed:
 | **One motion authority.** `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
 | **Evidence before claims.** The baseline reports its failed 6 mm error-budget bound next to the 3.080 mm empirical mean — a different statistic, not a pass. | **Measured, not assumed.** 14-pose hand–eye calibration (2.94 mm / 0.39°), 0.449 mm RMS repeatability, 1.117 mm backlash, bus-verified motion. |
 | **Platform transition.** ArmPi Ultra was frozen on 2026-11-28. The successor is a fixed-cell PiPER X; the 2026-12-02 supervised evidence includes one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one two-view fused servo run; AR5 has a read-only xCore probe and an opt-in RT backend, and remains gated on six identity facts; mobile is deferred. | **Offline by default.** Devices, scenarios, simulation, learning, benchmark and research declare or measure; they never execute. |
+
+## Main progress (2026-12-11)
+
+- **Feature-maturity policy (advisory).** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds a feature-level maturity policy, a v1 registry schema and registries for 17 repositories (20 features). Eight offline capabilities are recorded `stable` with owner approval bound to a revision and an approved ESS-G2 review decision (no review `evidence_ref`); three are `beta`, eight `experimental` and one not started. The generated [capability profile](CAPABILITY-PROFILE.md) groups them into Stable Core, Active Development and Research Frontier. These are advisory per-feature records — not independent verification, a repository acceptance or a deployment authorization.
+- **Read-only auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `engineering maturity inventory|verify|render`; a 2026-12-11 local run reports 0 errors and 0 warnings across 17 registries. CI runs it with `continue-on-error`, so it cannot enforce or block acceptance.
+- **Research and profile.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) add draft offline/simulation records with no accepted claim; [#70](https://github.com/JCHENG-Robotics/.github/pull/70) shows the current Studio data-review workbench with synthetic sample data.
 
 ## Main progress (2026-12-10)
 
@@ -236,9 +242,9 @@ The path is offline-first: a hand-guided PiPER leader records demonstrations, th
 </p>
 <p align="center"><sub><strong>ArmPi Ultra — first real grasp (2026-11-18).</strong> The arm holds a 39.4 mm wooden cube on the floor. The fully autonomous pick–lift–place followed on 2026-11-19.</sub></p>
 
-| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/armpi-debug-studio.jpg" alt="ArmPi Debug Studio read-only dashboard, G1 scope" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="Offline ore-scene S1 overlay on a public Mendeley 40–70 mm image" width="100%"> |
+| <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/jcheng-studio-data-review.webp" alt="JCHENG Studio data review workbench with example data" width="100%"> | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/photos/ore-s1-public-overlay.jpg" alt="Offline ore-scene S1 overlay on a public Mendeley 40–70 mm image" width="100%"> |
 |---|---|
-| **ArmPi Debug Studio (2026-11-18).** The frozen baseline console in read-only G1 scope; hardware motion is disabled and the page says so. | **Ore-scene S1 overlay (offline).** A qualitative overlay on the public Mendeley `40–70 mm` subset (CC BY 4.0). It is a domain-gap baseline, not real-ore accuracy. |
+| **JCHENG Studio.** The data review workbench displays example batches, the review queue and episode details. | **Ore-scene S1 overlay (offline).** A qualitative overlay on the public Mendeley `40–70 mm` subset (CC BY 4.0). It is a domain-gap baseline, not real-ore accuracy. |
 | <img src="https://raw.githubusercontent.com/JCHENG-Robotics/jcheng-system/main/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png" alt="PiPER X gripper above a printed tray during a supervised tray-seat attempt" width="100%"> | **What is not shown here.** There is no PiPER motion video, no AR5 photograph and no production cell. The absence is deliberate. |
 | **PiPER X — tray seat attempt (2026-12-01).** One supervised single-trial pick/place passed; this tray retry did not seat. Evidence, not an accepted production path. | **PiPER X is still not a production cell.** The follower has supervised evidence only; stop latency, seating verification and repeatability are unmeasured. |
 

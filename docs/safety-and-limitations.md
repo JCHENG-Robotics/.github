@@ -144,6 +144,11 @@ The following are **not claimed**:
   v0.5.0, mobile on v0.8.0, devices/scenarios/simulation on v0.3.0, and the
   ArmPi runtime on v0.2.0. The generation and stop-kind fields are transported
   but not exercised on hardware, and v0.9.0 does not add motion authority.
+- **Feature maturity is advisory.** The 2026-12-11 feature registries record
+  eight offline capabilities as `stable` with owner approval. Those records
+  describe repeatable offline tooling only; they are not independent
+  verification, not a repository or ecosystem acceptance and not a deployment
+  or safety authorization. The advisory CI job cannot block, promote or approve.
 - **Release candidates are not authorization.** The 2026-12-03 ecosystem
   candidate `0.3.0-rc.1` and the ten repository tags are records for a
   validated offline/mock combination. They create no deployment authority and

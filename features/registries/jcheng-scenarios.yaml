@@ -1,0 +1,103 @@
+schema_version: 1
+repository: jcheng-scenarios
+features:
+- id: scenarios.registry_and_task_declaration_validation.offline
+  title: Scenario registry and task-declaration validation
+  owner: null
+  public_entrypoints: &id001
+  - jcheng-scenarios validate
+  - jcheng-scenarios requirements
+  delivery_status: complete
+  maturity: stable
+  verification_status: verified
+  support_status: active
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
+    release_ref: null
+    artifact_sha256: null
+  dependencies:
+  - name: jcheng-interfaces
+    version_range: '>=0.3,<0.4'
+    pinned: sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358
+    required_feature: null
+    waiver: null
+  evidence:
+  - evidence_id: scenarios-g2
+    repository: jcheng-scenarios
+    tested_commit_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
+    path_or_artifact_uri: features/evidence/g2/scenarios-qa.txt
+    sha256: sha256:a1bb6443e096d75dadfda5c0c1723f49b612cca9f28c0185160065e8cb4612e0
+    evidence_level: L1
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-scenarios validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-scenarios
+    repository: jcheng-scenarios
+    tested_commit_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-scenarios.txt
+    sha256: sha256:4d962a9247361ffd95b1d8a4016c584eb01c3edf830dcb90a8e077a45fc76729
+    evidence_level: L1
+    method: independent final acceptance
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-scenarios validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: PASS
+    note: independent QA (G2/G3) + owner approval
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers: []
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: OWNER-ESS-20261211-FINAL-A3
+    decision: approved
+  maintenance:
+    owner: JCHENG Robotics project owner
+    period_days: 90
+    first_review_due: '2027-03-11'
+    status: active

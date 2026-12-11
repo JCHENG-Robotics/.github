@@ -1,0 +1,87 @@
+schema_version: 1
+repository: jcheng-manipulation
+features:
+- id: manipulation.frozen_baseline.evidence_index
+  title: Frozen ArmPi Ultra v1.0.0 baseline (read-only historical reference)
+  owner: null
+  public_entrypoints:
+  - docs/
+  - evidence/
+  delivery_status: complete
+  maturity: null
+  verification_status: verified
+  support_status: frozen
+  scope:
+    mode: hardware_motion
+    platforms:
+    - ArmPi Ultra
+    environment:
+    - frozen v1.0.0 baseline
+    included:
+    - historical hand-eye calibration and paired trials (read-only)
+    excluded:
+    - new features
+    - new installs
+    - new hardware runs
+  revision:
+    tested_commit_sha: 8bd58f23dea03c689ddf17761d075d7eca70d072
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: armpi-frozen-baseline
+    repository: jcheng-manipulation
+    tested_commit_sha: 8bd58f23dea03c689ddf17761d075d7eca70d072
+    path_or_artifact_uri: git:jcheng-manipulation@8bd58f2#v1.0.0-frozen-baseline
+    sha256: null
+    evidence_level: L5
+    method: historical frozen record
+    scope_mode: hardware_motion
+    outcome: pass
+    timestamp: '2026-11-28'
+    reproduction_command: not reproducible; frozen read-only baseline
+    environment: ArmPi Ultra v1.0.0
+  gates:
+  - gate: G0
+    status: NOT_RUN
+    note: null
+  - gate: G1
+    status: NOT_RUN
+    note: null
+  - gate: G2
+    status: NOT_RUN
+    note: null
+  - gate: G3
+    status: NOT_RUN
+    note: null
+  - gate: G4
+    status: NOT_RUN
+    note: null
+  - gate: G5
+    status: NOT_RUN
+    note: null
+  - gate: G6
+    status: NOT_RUN
+    note: null
+  - gate: G7
+    status: NOT_RUN
+    note: null
+  - gate: G8
+    status: NOT_RUN
+    note: null
+  - gate: G9
+    status: PASS
+    note: historical supervised hardware results under the frozen baseline
+  blockers:
+  - severity: P3
+    summary: frozen; no new features or installs
+    affected_scope: entire repo
+    owner: null
+    resolution: read-only
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

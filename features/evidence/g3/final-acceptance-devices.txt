@@ -1,0 +1,6 @@
+G3 final acceptance | jcheng-devices | tested commit 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1 | v0.2.0
+fresh venv + pip install -e . --no-build-isolation --no-deps
+pytest tests -> 168 passed
+jcheng-devices validate -> ok: 10 devices, 7 capabilities, 15 identities
+negative path covered by suite; previous G2 check: unknown id exit=2
+environment: ubuntu-24.04, python-3.12

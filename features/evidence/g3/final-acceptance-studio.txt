@@ -1,0 +1,5 @@
+G3 final acceptance | jcheng-studio | tested commit b43045598962daf276647793b63dba485e0075c8 | v0.11.0
+deps: pip install -e backend[dev] ; pip install -e packages/jcheng_core --no-deps
+backend pytest -> 366 passed
+frontend: npm ci ; npm run build -> built in 1.40s (dist/assets index 562.72 kB)
+environment: ubuntu-24.04, python-3.12, node v24

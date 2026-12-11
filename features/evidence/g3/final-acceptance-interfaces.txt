@@ -1,0 +1,5 @@
+G3 final acceptance | jcheng-interfaces | tested commit 3215189cffb5639d5566556af1609a5eed0dfc54 | v0.9.0
+fresh venv --system-site-packages (g3-interfaces)
+pytest tests -> 54 passed
+tools/check_schemas.py -> schema checks OK: 9 schemas, 53 error codes
+environment: ubuntu-24.04, python-3.12

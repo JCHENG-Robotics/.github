@@ -1,0 +1,4 @@
+G2 G4 | jcheng-ops | commit 2fc4e9ca1cdda7188d49e134fb472b6f8716b108 | v0.1.0
+fresh venv + pip install -e . ; 3 independent runs
+pytest tests tests_engineering -> 317 passed each
+release compatibility -> consumers=16 compatible=4 range-ok-hash-stale=5 no-contract=7

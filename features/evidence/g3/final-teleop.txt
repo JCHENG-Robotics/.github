@@ -1,0 +1,5 @@
+ESS final | jcheng-teleop | commit 356b80efe67abb1f7b9bcfba0b0d5c788a9fbf4a | v0.4.0
+fresh venv + pip install -e . --no-build-isolation --no-deps
+pytest tests -> 243 passed
+scope: ROS-free core, mock intent mapper, replay/preflight/index CLIs
+environment: ubuntu-24.04, python-3.12

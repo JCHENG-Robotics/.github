@@ -21,6 +21,7 @@
 | Feature | Scope | State | Entry point |
 |---|---|---|---|
 | `governance.feature_maturity_standard.offline` | offline | beta | `docs/feature-maturity-policy.md` |
+| `ops.feature_maturity_audit.offline` | offline | beta | `python3 -m engineering maturity inventory|verify|render` |
 | `teleop.rosfree_core_and_mock_intent.offline` | offline | beta | `jcheng-teleop` |
 
 ## Research Frontier
@@ -34,7 +35,7 @@
 | `research.reproducible_experiment_tools.offline` | offline | experimental | `scripts/` |
 | `research.research_assets.analysis` | offline | experimental | `reports/` |
 | `simulation.mujoco_asset_and_replay_validation.offline` | offline | experimental | `ros2_ws simulation tools` |
-| `studio.live_operator_control.hardware_motion` | offline | experimental | `live gateway` |
+| `studio.live_operator_control.hardware_motion` | hardware_motion | experimental | `live gateway` |
 | `system.rosfree_core_and_mock_lease.offline` | offline | experimental | `python3 tools/verify_lock.py` |
 
 ## Release and deployment
@@ -67,6 +68,7 @@
 | 功能 | 范围 | 状态 | 入口 |
 |---|---|---|---|
 | `governance.feature_maturity_standard.offline` | offline | beta | `docs/feature-maturity-policy.md` |
+| `ops.feature_maturity_audit.offline` | offline | beta | `python3 -m engineering maturity inventory|verify|render` |
 | `teleop.rosfree_core_and_mock_intent.offline` | offline | beta | `jcheng-teleop` |
 
 ## Research Frontier（研究前沿）
@@ -80,7 +82,7 @@
 | `research.reproducible_experiment_tools.offline` | offline | experimental | `scripts/` |
 | `research.research_assets.analysis` | offline | experimental | `reports/` |
 | `simulation.mujoco_asset_and_replay_validation.offline` | offline | experimental | `ros2_ws simulation tools` |
-| `studio.live_operator_control.hardware_motion` | offline | experimental | `live gateway` |
+| `studio.live_operator_control.hardware_motion` | hardware_motion | experimental | `live gateway` |
 | `system.rosfree_core_and_mock_lease.offline` | offline | experimental | `python3 tools/verify_lock.py` |
 
 ## 发布与部署

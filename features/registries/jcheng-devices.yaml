@@ -1,0 +1,87 @@
+schema_version: 1
+repository: jcheng-devices
+features:
+- id: devices.registry_and_profile_validation.offline
+  title: Device registry, profile and JCR identity validation
+  owner: null
+  public_entrypoints: &id001
+  - jcheng-devices validate
+  - jcheng-devices list
+  - jcheng-devices identity check
+  delivery_status: complete
+  maturity: release_candidate
+  verification_status: verified
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1
+    release_ref: null
+    artifact_sha256: null
+  dependencies:
+  - name: jcheng-interfaces
+    version_range: '>=0.3,<0.4'
+    pinned: sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358
+    required_feature: null
+    waiver: null
+  evidence:
+  - evidence_id: devices-g2
+    repository: jcheng-devices
+    tested_commit_sha: 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1
+    path_or_artifact_uri: ess-20261211-g2/evidence/devices-qa.txt
+    sha256: sha256:915e810089163b16d85b61d1c238e2a2198e89f6ad73e5d50054badfe10c0ed5
+    evidence_level: L1
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-devices validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: NOT_RUN
+    note: independent QA done in G2; owner approval pending
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers: []
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

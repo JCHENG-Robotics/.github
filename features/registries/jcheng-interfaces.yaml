@@ -1,0 +1,93 @@
+schema_version: 1
+repository: jcheng-interfaces
+features:
+- id: interfaces.schema_and_contract_validation.offline
+  title: Versioned JSON Schema, OpenAPI, error-registry and manifest validation
+  owner: null
+  public_entrypoints: &id001
+  - python3 tools/check_schemas.py
+  - python3 tools/generate_manifest.py --check
+  delivery_status: complete
+  maturity: release_candidate
+  verification_status: verified
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 3215189cffb5639d5566556af1609a5eed0dfc54
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: interfaces-g2
+    repository: jcheng-interfaces
+    tested_commit_sha: 3215189cffb5639d5566556af1609a5eed0dfc54
+    path_or_artifact_uri: ess-20261211-g2/evidence/interfaces-qa.txt
+    sha256: sha256:a89981730450be5f9c7b6837e29eafafac752fda1d7504a48ee332c81042f51c
+    evidence_level: L0
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: python3 tools/check_schemas.py
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: interfaces-g2-L1
+    repository: jcheng-interfaces
+    tested_commit_sha: 3215189cffb5639d5566556af1609a5eed0dfc54
+    path_or_artifact_uri: ess-20261211-g2/evidence/interfaces-qa.txt
+    sha256: sha256:a89981730450be5f9c7b6837e29eafafac752fda1d7504a48ee332c81042f51c
+    evidence_level: L1
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: PYTHONPATH=python python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: NOT_RUN
+    note: independent QA done in G2; owner approval pending
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers: []
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

@@ -1,0 +1,87 @@
+schema_version: 1
+repository: jcheng-learning
+features:
+- id: learning.dataset_qc_and_export.offline
+  title: Dataset validation, QC plan/decide and LeRobot export
+  owner: null
+  public_entrypoints: &id001
+  - jcheng-dataset validate <dataset>
+  - jcheng-dataset qc plan
+  - jcheng-dataset convert
+  delivery_status: complete
+  maturity: release_candidate
+  verification_status: verified
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 934ebb1e0f1cb5c5849da3d1de7f076cfa3ac442
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: learning-g2
+    repository: jcheng-learning
+    tested_commit_sha: 934ebb1e0f1cb5c5849da3d1de7f076cfa3ac442
+    path_or_artifact_uri: ess-20261211-g2/evidence/learning-g4.txt
+    sha256: sha256:2bbcb74d2fc5ae52ae5e1474187d0ee0b79986759880102069f4b83cab935625
+    evidence_level: L1
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: NOT_RUN
+    note: independent QA done in G2; owner approval pending
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers:
+  - severity: P2
+    summary: real-dataset QC/export not yet exercised with a frozen fixture
+    affected_scope: real dataset (not synthetic)
+    owner: null
+    resolution: run QC->export on one approved dataset and bind hash
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

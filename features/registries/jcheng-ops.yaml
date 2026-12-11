@@ -1,0 +1,83 @@
+schema_version: 1
+repository: jcheng-ops
+features:
+- id: ops.readonly_release_and_audit.offline
+  title: Read-only release compatibility, manifest verification, source audit and
+    maturity audit
+  owner: null
+  public_entrypoints: &id001
+  - python3 -m engineering release compatibility
+  - python3 -m engineering release verify --manifest <m>
+  - python3 -m engineering maturity verify --workspace <w>
+  delivery_status: complete
+  maturity: release_candidate
+  verification_status: verified
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 2fc4e9ca1cdda7188d49e134fb472b6f8716b108
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: ops-g2
+    repository: jcheng-ops
+    tested_commit_sha: 2fc4e9ca1cdda7188d49e134fb472b6f8716b108
+    path_or_artifact_uri: ess-20261211-g2/evidence/ops-g4.txt
+    sha256: sha256:3d85f92cb51a40fcf985764039e2b4da0db41bd68892041f981f276246172c18
+    evidence_level: L0
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: python3 -m pytest tests tests_engineering
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: NOT_RUN
+    note: independent QA done in G2; owner approval pending
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers: []
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

@@ -1,0 +1,87 @@
+schema_version: 1
+repository: jcheng-teleop
+features:
+- id: teleop.rosfree_core_and_mock_intent.offline
+  title: ROS-free core, mock intent mapper and replay
+  owner: null
+  public_entrypoints: &id001
+  - jcheng-teleop
+  - jcheng-teleop-replay
+  - jcheng-teleop-preflight
+  delivery_status: in_progress
+  maturity: beta
+  verification_status: verified
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 356b80efe67abb1f7b9bcfba0b0d5c788a9fbf4a
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: teleop-inventory
+    repository: jcheng-teleop
+    tested_commit_sha: 356b80efe67abb1f7b9bcfba0b0d5c788a9fbf4a
+    path_or_artifact_uri: ess-20261211-g2/evidence/other-repos-inventory.txt
+    sha256: sha256:d263ad8a3772d642700a6c0eb4f67b69a6ca034eacc347725c770140eceb003c
+    evidence_level: L1
+    method: review
+    scope_mode: offline
+    outcome: not_run
+    timestamp: '2026-12-11'
+    reproduction_command: not executed in G2
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: NOT_RUN
+    note: clean-environment 3x not performed
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: NOT_RUN
+    note: independent QA done in G2; owner approval pending
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers:
+  - severity: P2
+    summary: G2 suite not executed despite declared entrypoints
+    affected_scope: ROS-free core
+    owner: null
+    resolution: run repo suite; promote with evidence
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

@@ -31,10 +31,22 @@ features:
   - evidence_id: benchmark-g2
     repository: jcheng-benchmark
     tested_commit_sha: 9cc451ad5a9c0e25a054cf98c6de949c80214bfa
-    path_or_artifact_uri: ess-20261211-g2/evidence/benchmark-qa.txt
+    path_or_artifact_uri: features/evidence/g2/benchmark-qa.txt
     sha256: sha256:9adfdb75cd915294a35ee83237cf75ff72eaced820c7d1830e4c82d9fe194fbd
     evidence_level: L2
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-benchmark validate --spec tests/fixtures/synthetic/suite.yaml
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-benchmark
+    repository: jcheng-benchmark
+    tested_commit_sha: 9cc451ad5a9c0e25a054cf98c6de949c80214bfa
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-benchmark.txt
+    sha256: sha256:f8d2a1f47df85ad97931e5c38bf3f612ddbb499c7bbf040752e964df03014e92
+    evidence_level: L2
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

@@ -32,10 +32,22 @@ features:
   - evidence_id: learning-g2
     repository: jcheng-learning
     tested_commit_sha: 934ebb1e0f1cb5c5849da3d1de7f076cfa3ac442
-    path_or_artifact_uri: ess-20261211-g2/evidence/learning-g4.txt
+    path_or_artifact_uri: features/evidence/g2/learning-g4.txt
     sha256: sha256:2bbcb74d2fc5ae52ae5e1474187d0ee0b79986759880102069f4b83cab935625
     evidence_level: L1
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-learning
+    repository: jcheng-learning
+    tested_commit_sha: 934ebb1e0f1cb5c5849da3d1de7f076cfa3ac442
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-learning.txt
+    sha256: sha256:acde80a9782867c229d664d29d6ffe9af0ebe1d184d044a1650374145dd3c8ba
+    evidence_level: L1
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

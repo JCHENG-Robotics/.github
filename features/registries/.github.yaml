@@ -32,7 +32,7 @@ features:
   - evidence_id: github-schema
     repository: .github
     tested_commit_sha: 78622135693c69cf8466fb18ac2db6085acdc4bb
-    path_or_artifact_uri: ess-20261211-g2/evidence/release-verify-fix.txt
+    path_or_artifact_uri: features/evidence/g2/release-verify-fix.txt
     sha256: sha256:02281f290c1b35d8e2d07ebe76a6026512da30ce1da19338d3d8f3ab7986616a
     evidence_level: L0
     method: pytest

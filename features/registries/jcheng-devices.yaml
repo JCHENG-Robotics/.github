@@ -37,10 +37,22 @@ features:
   - evidence_id: devices-g2
     repository: jcheng-devices
     tested_commit_sha: 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1
-    path_or_artifact_uri: ess-20261211-g2/evidence/devices-qa.txt
+    path_or_artifact_uri: features/evidence/g2/devices-qa.txt
     sha256: sha256:915e810089163b16d85b61d1c238e2a2198e89f6ad73e5d50054badfe10c0ed5
     evidence_level: L1
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-devices validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-devices
+    repository: jcheng-devices
+    tested_commit_sha: 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-devices.txt
+    sha256: sha256:a3447de81b5325d942dc130e3e7e51bd79e713116233fbe0181aff131fb72627
+    evidence_level: L1
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

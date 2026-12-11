@@ -1,0 +1,5 @@
+G2 independent QA | jcheng-benchmark | commit 9cc451ad5a9c0e25a054cf98c6de949c80214bfa | v0.2.0
+fresh venv + pip install -e .
+pytest tests x2 -> 81 passed each
+jcheng-benchmark validate --spec tests/fixtures/synthetic/suite.yaml -> OK synthetic-self-test L2
+negative: validate --spec /nonexistent -> exit=2 (fail-closed)

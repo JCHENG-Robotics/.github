@@ -33,10 +33,22 @@ features:
   - evidence_id: ops-g2
     repository: jcheng-ops
     tested_commit_sha: 2fc4e9ca1cdda7188d49e134fb472b6f8716b108
-    path_or_artifact_uri: ess-20261211-g2/evidence/ops-g4.txt
+    path_or_artifact_uri: features/evidence/g2/ops-g4.txt
     sha256: sha256:3d85f92cb51a40fcf985764039e2b4da0db41bd68892041f981f276246172c18
     evidence_level: L0
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: python3 -m pytest tests tests_engineering
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-ops
+    repository: jcheng-ops
+    tested_commit_sha: 2fc4e9ca1cdda7188d49e134fb472b6f8716b108
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-ops.txt
+    sha256: sha256:02f96e42b5088cfcf49de618cc36de46e54f788ad831090b9bb785c91b28b91b
+    evidence_level: L0
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

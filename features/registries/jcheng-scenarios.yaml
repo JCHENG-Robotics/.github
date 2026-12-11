@@ -36,10 +36,22 @@ features:
   - evidence_id: scenarios-g2
     repository: jcheng-scenarios
     tested_commit_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
-    path_or_artifact_uri: ess-20261211-g2/evidence/scenarios-qa.txt
+    path_or_artifact_uri: features/evidence/g2/scenarios-qa.txt
     sha256: sha256:a1bb6443e096d75dadfda5c0c1723f49b612cca9f28c0185160065e8cb4612e0
     evidence_level: L1
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-scenarios validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-scenarios
+    repository: jcheng-scenarios
+    tested_commit_sha: aa2d2114a082b7ca4e1c9f665a1d7b65614485f5
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-scenarios.txt
+    sha256: sha256:4d962a9247361ffd95b1d8a4016c584eb01c3edf830dcb90a8e077a45fc76729
+    evidence_level: L1
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

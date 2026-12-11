@@ -36,10 +36,22 @@ features:
   - evidence_id: skills-g2
     repository: jcheng-skills
     tested_commit_sha: 8aede8a8d476a71d5bbd8d4eaa47c13ff7fb397a
-    path_or_artifact_uri: ess-20261211-g2/evidence/skills-g4.txt
+    path_or_artifact_uri: features/evidence/g2/skills-g4.txt
     sha256: sha256:6f60b34e8b32beb64e199f38b7950dd4bf54dfb1d96753399566165d8082eb8c
     evidence_level: L1
     method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: jcheng-skills validate && python3 -m pytest tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-skills
+    repository: jcheng-skills
+    tested_commit_sha: 8aede8a8d476a71d5bbd8d4eaa47c13ff7fb397a
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-skills.txt
+    sha256: sha256:9c1bf29782d3c672ec318cc529d093e5ba74db40c5b4f8af08074bde7b52dc40
+    evidence_level: L1
+    method: independent final acceptance
     scope_mode: offline
     outcome: pass
     timestamp: '2026-12-11'

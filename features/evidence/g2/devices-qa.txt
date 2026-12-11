@@ -1,0 +1,5 @@
+G2 independent QA | jcheng-devices | commit 78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1 | v0.2.0
+fresh venv + pip install -e . (no build isolation, no deps)
+pytest tests x2 -> 168 passed each
+jcheng-devices validate -> ok: 10 devices, 7 capabilities, 15 identities
+negative: `jcheng-devices show no-such-device` exit=2 (fail-closed)

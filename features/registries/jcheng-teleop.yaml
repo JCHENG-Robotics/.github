@@ -32,7 +32,7 @@ features:
   - evidence_id: teleop-inventory
     repository: jcheng-teleop
     tested_commit_sha: 356b80efe67abb1f7b9bcfba0b0d5c788a9fbf4a
-    path_or_artifact_uri: ess-20261211-g2/evidence/other-repos-inventory.txt
+    path_or_artifact_uri: features/evidence/g2/other-repos-inventory.txt
     sha256: sha256:d263ad8a3772d642700a6c0eb4f67b69a6ca034eacc347725c770140eceb003c
     evidence_level: L1
     method: review

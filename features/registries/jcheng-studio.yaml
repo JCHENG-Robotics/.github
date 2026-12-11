@@ -35,7 +35,7 @@ features:
   - evidence_id: studio-g2-backend
     repository: jcheng-studio
     tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
-    path_or_artifact_uri: ess-20261211-g2/evidence/studio-qa.txt
+    path_or_artifact_uri: features/evidence/g2/studio-qa.txt
     sha256: sha256:a94bafd3701a3c09c59ef0171d2f74d23a46a0c459469ef65e285488eed0d8fc
     evidence_level: L1
     method: pytest
@@ -47,7 +47,7 @@ features:
   - evidence_id: studio-g2-frontend
     repository: jcheng-studio
     tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
-    path_or_artifact_uri: ess-20261211-g2/evidence/studio-qa.txt
+    path_or_artifact_uri: features/evidence/g2/studio-qa.txt
     sha256: sha256:a94bafd3701a3c09c59ef0171d2f74d23a46a0c459469ef65e285488eed0d8fc
     evidence_level: L2
     method: pytest
@@ -55,6 +55,18 @@ features:
     outcome: pass
     timestamp: '2026-12-11'
     reproduction_command: npm ci && npm run build
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-studio
+    repository: jcheng-studio
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-studio.txt
+    sha256: sha256:c8395d497f563cd350976aea1a57017c3f04689fa5595a2b8fcf4baa0ded8c2a
+    evidence_level: L2
+    method: independent final acceptance
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: pytest backend/tests && npm run build
     environment: ubuntu-24.04, python-3.12
   gates:
   - gate: G0

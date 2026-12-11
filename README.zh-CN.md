@@ -10,6 +10,7 @@
 
 ## 主线进展（2026-12-11）
 
+- **Studio 采集与评审。** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61)整合 Titan AGX 和 DexHand S‑T 工作区与采集、评审工作台。新增工作流已有 Mock 和离线证据，实机会话与物理回放仍待验收。
 - **功能成熟度策略与注册表。** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) 增加 advisory 的功能级成熟度策略、[ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md)、v1 功能注册表 schema，以及 17 个仓库、20 项功能的注册表。G2/G3 证据文件持久化在 `features/evidence/` 下，生成的[能力概览](profile/CAPABILITY-PROFILE.md)区分 Stable Core、Active Development 与 Research Frontier。八项离线能力（A1–A8）以绑定版本的所有者批准记录为 `stable`，并承诺 90 天维护。这些是按功能、按版本的 advisory 成熟度记录，不是仓库验收、独立验证或部署授权。
 - **仅 advisory CI。** `feature-registry-advisory` 工作流与 `features/verify.sh` 以 `continue-on-error` 运行只读的 `jcheng-ops maturity` 工具；它们不会阻塞合并、提升功能或授予批准。
 - **Ops 审计器。** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加只读的 `python3 -m engineering maturity inventory|verify|render` 审计器与矩阵渲染器，并加固规则（硬件 `stable` 需要 G9、证据绑定版本、失败证据不计入、拒绝重复 gate 与外部依赖环、schema 随安装包分发；release 验证器接受可达的历史提交）。2026-12-11 本地 331 项 engineering + 9 项 runtime 测试通过；不写入任何目标仓库。

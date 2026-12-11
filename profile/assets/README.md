@@ -2,7 +2,8 @@
 
 > Updated 2026-12-07. Architecture, dependencies and roadmap diagrams reflect
 > the current contract and platform status. The learning diagram names the
-> acceptance and data inventory records.
+> acceptance and data inventory records. The December 11 learning diagram
+> includes Studio capture and review in mock scope.
 > These assets support [`../README.md`](../README.md) and
 > [`../README.zh-CN.md`](../README.zh-CN.md). The SVGs are self-contained: no
 > scripts, no external fonts and no third-party service. Photographs are either

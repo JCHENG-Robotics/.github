@@ -737,6 +737,13 @@
       "notes": "Frozen PiPER X CRM MuJoCo scene; RGB-D feedback B3 lowers median final horizontal tray error from 4.425 mm (B0) to 0.677 mm over 10 paired cases, but all 12 Benchmark v2 decisions fail and C5 insertion remains rejected. Simulation only; no real-robot safety or deployment claim. Draft, in review."
     },
     {
+      "id": "studio-capture-review-workbenches",
+      "level": "L2",
+      "result": "pass",
+      "evidence": "jcheng-studio PR #61, repository gate, consistency check and frontend build",
+      "notes": "Titan AGX and DexHand S-T capture and review workspaces. Mock and offline scope. Live hardware sessions and physical replay acceptance remain unverified."
+    },
+    {
       "id": "studio-profile-review-workbench",
       "level": "L0",
       "result": "pass",

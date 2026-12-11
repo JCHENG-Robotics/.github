@@ -40,6 +40,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 
 ## 主线进展（2026-12-11）
 
+- **Studio 采集与评审。** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61)整合 Titan AGX 和 DexHand S‑T 工作区与采集、评审工作台。新增工作流已有 Mock 和离线证据，实机会话与物理回放仍待验收。
 - **功能成熟度策略（advisory）。** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) 增加功能级成熟度策略、v1 注册表 schema，以及 17 个仓库、20 项功能的注册表。八项离线能力以绑定版本的所有者批准与 ESS-G2 复审通过记录（无复审 `evidence_ref`）为 `stable`；三项 `beta`、八项 `experimental`、一项未开始。生成的[能力概览](CAPABILITY-PROFILE.md)将其分为 Stable Core、Active Development 与 Research Frontier。这些是按功能的 advisory 记录 —— 不是独立验证、仓库验收或部署授权。
 - **只读审计器。** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加 `engineering maturity inventory|verify|render`；2026-12-11 本地运行在 17 个注册表上报告 0 错误、0 警告。CI 以 `continue-on-error` 运行，因此不能强制或阻塞验收。
 - **研究与主页。** 研究 [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)、[#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) 与 [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) 增加离线/仿真草稿记录，没有已验收结论；[#70](https://github.com/JCHENG-Robotics/.github/pull/70) 展示当前 Studio 数据审查工作台（合成示例数据）。
@@ -198,8 +199,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ### 数据采集与机器人学习
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="从示教采集到离线训练和系统门控意图的流程，包含 Studio 采集与评审工作台的 Mock 范围" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="从示教采集到离线训练和系统门控意图的流程，包含 Studio 采集与评审工作台的 Mock 范围" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a></sub></p>
 
@@ -240,7 +241,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 
 **机读清单：** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/data-collection-inventory.v1.json) ·
 [人类可读摘要](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/DATA-COLLECTION.md)。
-**操作员界面：** `jcheng-studio` → `/data-collection`。
+**操作员界面：** `jcheng-studio` 的 `/capture-workbench`（采集）和 `/data-review`（评审）。旧入口 `/data-collection` 会跳转到评审工作台。
 
 ## 实验证据
 

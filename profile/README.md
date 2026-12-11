@@ -40,6 +40,7 @@ Two rules have not changed:
 
 ## Main progress (2026-12-11)
 
+- **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.
 - **Feature-maturity policy (advisory).** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds a feature-level maturity policy, a v1 registry schema and registries for 17 repositories (20 features). Eight offline capabilities are recorded `stable` with owner approval bound to a revision and an approved ESS-G2 review decision (no review `evidence_ref`); three are `beta`, eight `experimental` and one not started. The generated [capability profile](CAPABILITY-PROFILE.md) groups them into Stable Core, Active Development and Research Frontier. These are advisory per-feature records — not independent verification, a repository acceptance or a deployment authorization.
 - **Read-only auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `engineering maturity inventory|verify|render`; a 2026-12-11 local run reports 0 errors and 0 warnings across 17 registries. CI runs it with `continue-on-error`, so it cannot enforce or block acceptance.
 - **Research and profile.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) add draft offline/simulation records with no accepted claim; [#70](https://github.com/JCHENG-Robotics/.github/pull/70) shows the current Studio data-review workbench with synthetic sample data.
@@ -228,8 +229,8 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 ### Data collection and robot learning
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow: teach capture, capture core, dataset contract, offline training, policy artifact and system-gated intent" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow: teach capture, capture core, dataset contract, offline training, policy artifact and system-gated intent" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, including the Studio capture and review workbenches in mock scope" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, including the Studio capture and review workbenches in mock scope" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a></sub></p>
 
@@ -272,7 +273,7 @@ operator workstation, the rest are on external storage. The bimanual PiPER X han
 
 **Machine-readable inventory:** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/data-collection-inventory.v1.json) ·
 [human summary](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/DATA-COLLECTION.md).
-**Operator view:** `jcheng-studio` → `/data-collection`.
+**Operator views:** Studio `/capture-workbench` for capture and `/data-review` for review. The legacy `/data-collection` route redirects to review.
 
 ## Experimental Evidence
 

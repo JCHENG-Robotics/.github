@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-10 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-11 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -37,6 +37,17 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **单一运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** Interfaces v0.9.0 纳入已接受的技能消费数据契约。ArmPi 部署仍使用签名 v0.2.0。 |
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
 | **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；2026-12-03 增加可选的网关内 20 Hz 伺服流（离线，19 项测试）与腕部 j4 运动学扩展；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
+
+## Studio 分支验证（2026-12-12）
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) 于 2026-12-12 合并到 `codex/studio-unified-current`。该分支含 [Ubuntu 24.04 桌面启动器、仅回环访问的用户服务和 `jcheng` .deb 构建器](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop)。默认分支尚未纳入打包变更，也没有公开软件包发布记录。
+
+## 主线进展（2026-12-11）
+
+- **Studio 采集与评审。** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61)整合 Titan AGX 和 DexHand S‑T 工作区与采集、评审工作台。新增工作流已有 Mock 和离线证据，实机会话与物理回放仍待验收。
+- **功能成熟度策略（advisory）。** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) 增加功能级成熟度策略、v1 注册表 schema，以及 17 个仓库、20 项功能的注册表。八项离线能力以绑定版本的所有者批准与 ESS-G2 复审通过记录（无复审 `evidence_ref`）为 `stable`；三项 `beta`、八项 `experimental`、一项未开始。生成的[能力概览](CAPABILITY-PROFILE.md)将其分为 Stable Core、Active Development 与 Research Frontier。这些是按功能的 advisory 记录 —— 不是独立验证、仓库验收或部署授权。
+- **只读审计器。** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加 `engineering maturity inventory|verify|render`；2026-12-11 本地运行在 17 个注册表上报告 0 错误、0 警告。CI 以 `continue-on-error` 运行，因此不能强制或阻塞验收。
+- **研究与主页。** 研究 [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)、[#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) 与 [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) 增加离线/仿真草稿记录，没有已验收结论；[#70](https://github.com/JCHENG-Robotics/.github/pull/70) 展示当前 Studio 数据审查工作台（合成示例数据）。
 
 ## 主线进展（2026-12-10）
 
@@ -192,8 +203,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ### 数据采集与机器人学习
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习工作流：示教采集、采集核心、数据集契约、离线训练、策略产物与系统门控意图" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="从示教采集到离线训练和系统门控意图的流程，包含 Studio 采集与评审工作台的 Mock 范围" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="从示教采集到离线训练和系统门控意图的流程，包含 Studio 采集与评审工作台的 Mock 范围" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a></sub></p>
 
@@ -234,7 +245,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 
 **机读清单：** [data-collection-inventory.v1.json](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/data-collection-inventory.v1.json) ·
 [人类可读摘要](https://github.com/JCHENG-Robotics/jcheng-learning/blob/main/docs/DATA-COLLECTION.md)。
-**操作员界面：** `jcheng-studio` → `/data-collection`。
+**操作员界面：** `jcheng-studio` 的 `/capture-workbench`（采集）和 `/data-review`（评审）。旧入口 `/data-collection` 会跳转到评审工作台。
 
 ## 实验证据
 

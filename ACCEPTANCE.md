@@ -2,7 +2,7 @@
 
 > Status: **Baseline 1: COMPLETE (offline integration baseline; record #40
 > merged)** (2026-11-28). This is **not** a signed v1.0 ecosystem acceptance
-> and not a deployment authorization. The machine-readable snapshot is dated **2026-12-10**;
+> and not a deployment authorization. The machine-readable snapshot is dated **2026-12-11**;
 > post-Baseline-1 contract, release-candidate, skill-admission and PiPER/mobile
 > progress is recorded below but is not retroactively folded into the Baseline 1
 > result.
@@ -31,6 +31,23 @@
 > deferred. M6 S14 and the ecosystem G8 re-run are retired with the platform.
 > This does not change the Baseline 1 result: offline integration COMPLETE,
 > deployment NOT READY.
+
+## Studio branch verification (2026-12-12)
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) merged to `codex/studio-unified-current` on 2026-12-12. That branch has an [Ubuntu 24.04 desktop launcher, loopback user service, and `jcheng` .deb builder](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop). The default branch has yet to receive the packaging, and no package release was published.
+
+The branch PR records a successful production frontend build, 14 frontend tests, 22 targeted backend tests, desktop-entry validation, and responses from the installed local service for the device catalog, review API, and three capture-status endpoints. The scope is desktop packaging and endpoint availability. Real capture, physical replay, and ecosystem deployment remain unverified.
+
+## Main progress (2026-12-11)
+
+- **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.
+- **Feature-maturity policy (advisory).** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds a feature-level maturity policy, [ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md), `schemas/feature-registry.v1.schema.json` and 17 repository registries covering 20 features. The policy keeps existing repository labels and `capability.yaml` unchanged; it adds orthogonal `delivery_status`, `maturity`, `verification_status`, `support_status`, `scope` and `evidence` fields. Eight offline capabilities (A1–A8) are recorded `stable` with owner approval bound to a revision, an approved ESS-G2 independent-QA review decision that has no review `evidence_ref`, and a 90-day maintenance promise. **These are advisory per-feature records, not independent verification, repository acceptance or a deployment authorization.**
+- **Evidence persistence and advisory CI.** G2/G3 evidence files live under `features/evidence/` and cite tested commits and commands. `features/verify.sh` and the `feature-registry-advisory` workflow run the read-only `jcheng-ops maturity` tooling with `continue-on-error`; the job can warn but cannot block, promote or approve.
+- **Ops auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `python3 -m engineering maturity inventory|verify|render` and hardens the rules (G9 for hardware `stable`, evidence bound to a revision, failed evidence excluded, duplicate gates and dependency cycles rejected, schema bundled; release verifier accepts reachable historical commits). On 2026-12-11 the auditor reports 20 features / 17 registries / 8 stable / 3 beta / 8 experimental / 1 not-started with 0 errors and 0 warnings; 331 engineering + 9 runtime tests pass locally. The run is advisory.
+- **Research records.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) add offline and simulation records. They remain drafts with the reviewer pending; no research, hardware or product claim is accepted here.
+- **Profile image.** [.github #70](https://github.com/JCHENG-Robotics/.github/pull/70) shows the current Studio review workbench with synthetic sample data; it is a UI screenshot, not a capability or hardware claim.
+
+No contract pin changed in this sync. Deployment remains **NOT READY** and the dated machine-readable baseline keeps the 2026-12-11 scope; reviewer sign-off is still pending.
 
 ## Main progress (2026-12-10)
 

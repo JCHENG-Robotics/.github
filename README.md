@@ -9,6 +9,21 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Studio branch verification (2026-12-12)
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) merged to `codex/studio-unified-current` on 2026-12-12. That branch has an [Ubuntu 24.04 desktop launcher, loopback user service, and `jcheng` .deb builder](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop). The default branch has yet to receive the packaging, and no package release was published.
+
+## Main progress (2026-12-11)
+
+- **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.
+- **Feature-maturity policy and registries.** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds an advisory feature-level maturity policy, [ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md), a v1 feature-registry schema and registries for 17 repositories (20 features). G2/G3 evidence files are persisted under `features/evidence/`, and the generated [capability profile](profile/CAPABILITY-PROFILE.md) separates Stable Core, Active Development and Research Frontier. Eight offline capabilities (A1–A8) are recorded `stable` with owner approval bound to a revision, an approved ESS-G2 independent-QA review decision (no review `evidence_ref`) and a 90-day maintenance promise. These are per-feature advisory maturity records, not a repository acceptance, independent verification or deployment authorization.
+- **Advisory CI only.** A `feature-registry-advisory` workflow and `features/verify.sh` run the read-only `jcheng-ops maturity` tooling with `continue-on-error`; they never block a merge, promote a feature or grant an approval.
+- **Ops auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `python3 -m engineering maturity inventory|verify|render`, a read-only auditor and matrix renderer, and hardens the rules (G9 required for hardware `stable`, evidence bound to a revision, failed evidence excluded, duplicate gates and external-dependency cycles rejected, schema bundled in the installed package; the release verifier now accepts reachable historical commits). 331 engineering + 9 runtime tests pass locally on 2026-12-11; no target repository is written.
+- **Research records, still drafts.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53) (DTC-CRM contact envelope for the measured tray/slot pair), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) (PiPER X kinematic identity) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) (OCM Generation-1 physical simulation evidence) add offline and simulation records. All remain drafts with the reviewer pending; none is an accepted research, hardware or product claim.
+- **Profile.** [.github #70](https://github.com/JCHENG-Robotics/.github/pull/70) replaces the frozen ArmPi debug-console screenshot with the current JCHENG Studio data-review workbench, using synthetic sample data.
+
+Deployment remains **NOT READY**, no stable ecosystem release exists, and the contract pins are unchanged from 2026-12-10.
+
 ## Main progress (2026-12-10)
 
 - **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and batch decisions, and the LeRobot exporter accepts only an approved decision through `--qc-selection`. Offline tooling only; no dataset was re-exported for training and no policy result changed.

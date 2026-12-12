@@ -296,13 +296,39 @@ capability, not only the tag.
 | Mobile collision monitor | Self-occluded; `STOP (footprint)` with no obstacle | Blocked; not a usable stop |
 | Research nanoAstra / K27 / replay | Drafts; replay is MuJoCo, not hardware | L0–L1; unreviewed |
 
+### 6.7 2026-12-11 progress: feature-maturity registry (advisory)
+
+`.github` #69 adds a **feature-level maturity** dimension that is orthogonal to
+the existing repository labels. It does not reinterpret or upgrade historical
+`Frozen`, `Offline verified`, `Experimental` or `Hardware verified` claims.
+
+- **Registries:** 17 repository registries under `features/registries/`
+  describe 20 features with `delivery_status`, `maturity`,
+  `verification_status`, `support_status`, `scope`, `revision` and `evidence`.
+  The schema is `schemas/feature-registry.v1.schema.json`; `capability.yaml`
+  and the release schema are unchanged.
+- **Evidence persistence:** G2/G3 records live under `features/evidence/` and
+  name the tested commit, command and outcome. Non-pass outcomes are kept.
+- **Recorded states:** 8 `stable` (A1–A8, owner-approved and revision-bound,
+  with an approved ESS-G2 independent-QA review decision that has no review
+  `evidence_ref`, and a 90-day maintenance promise), 3 `beta`, 8 `experimental` and 1
+  not started. The generated `profile/CAPABILITY-PROFILE.md` is a preview.
+- **Enforcement:** none. The `feature-registry-advisory` workflow and
+  `features/verify.sh` set `continue-on-error`; the `jcheng-ops maturity`
+  auditor is read-only. A `stable` record is not independent verification, not
+  a repository acceptance and not a deployment authorization.
+
+On 2026-12-11 the auditor validated the 17 registries with 0 errors and 0
+warnings (20 features). That is an L0/L1 tooling result about the registry
+files, not evidence about any robot or runtime.
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|
 | `jcheng-manipulation` | 1.0.0 | L5 full G8; paired trials; frozen | Frozen baseline |
 | `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run); 20 Hz servo stream offline | Experimental; scoped hardware |
-| `jcheng-interfaces` | 0.8.0 | v0.8.0 tagged (safety generations/stop kinds), after v0.7.0 (`SERVO`); system/studio/applications/teleop pin it; v0.2.0 signed ArmPi pin; pyproject reconciled | Verified contract; migration |
+| `jcheng-interfaces` | 0.9.0 | v0.9.0 tagged (skill consumer data contract), after v0.8.0 (safety generations/stop kinds); system/studio/applications/teleop/skills pin it; v0.2.0 signed ArmPi pin | Verified contract; migration |
 | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; wrist j4 extension; offline tray benchmark (P1 not met) | Experimental; partial |
 | `jcheng-mobile` | 0.2.0 | Static `/scan`, `/odom`, `/map`, Nav2 lifecycle and planner-only on the Orin; Jazzy Nav2 migration; measured mount/footprint; collision_monitor self-occluded | Experimental; static only |
 | `jcheng-learning` | 0.3.0 | M1 dataset contract; formal M2 SmolVLA checkpoint + seed-0 rerun + held-out eval (benchmark inconclusive); M3 mock loop; K27 import/annotation/refill | Experimental; offline |

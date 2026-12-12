@@ -8,6 +8,10 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Studio 分支验证（2026-12-12）
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) 于 2026-12-12 合并到 `codex/studio-unified-current`。该分支含 [Ubuntu 24.04 桌面启动器、仅回环访问的用户服务和 `jcheng` .deb 构建器](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop)。默认分支尚未纳入打包变更，也没有公开软件包发布记录。
+
 ## 主线进展（2026-12-11）
 
 - **Studio 采集与评审。** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61)整合 Titan AGX 和 DexHand S‑T 工作区与采集、评审工作台。新增工作流已有 Mock 和离线证据，实机会话与物理回放仍待验收。

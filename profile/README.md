@@ -38,6 +38,10 @@ Two rules have not changed:
 | **Evidence before claims.** The baseline reports its failed 6 mm error-budget bound next to the 3.080 mm empirical mean — a different statistic, not a pass. | **Measured, not assumed.** 14-pose hand–eye calibration (2.94 mm / 0.39°), 0.449 mm RMS repeatability, 1.117 mm backlash, bus-verified motion. |
 | **Platform transition.** ArmPi Ultra was frozen on 2026-11-28. The successor is a fixed-cell PiPER X; the 2026-12-02 supervised evidence includes one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one two-view fused servo run; AR5 has a read-only xCore probe and an opt-in RT backend, and remains gated on six identity facts; mobile is deferred. | **Offline by default.** Devices, scenarios, simulation, learning, benchmark and research declare or measure; they never execute. |
 
+## Studio branch verification (2026-12-12)
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) merged to `codex/studio-unified-current` on 2026-12-12. That branch has an [Ubuntu 24.04 desktop launcher, loopback user service, and `jcheng` .deb builder](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop). The default branch has yet to receive the packaging, and no package release was published.
+
 ## Main progress (2026-12-11)
 
 - **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.

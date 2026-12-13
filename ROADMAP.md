@@ -14,6 +14,19 @@
 > Deployment remains **NOT READY**. No v1.0 release claim; no stable release.
 > English canonical. Repository-local roadmaps live in each repository.
 
+## Studio branch verification (2026-12-12)
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) merged to `codex/studio-unified-current` on 2026-12-12. That branch has an [Ubuntu 24.04 desktop launcher, loopback user service, and `jcheng` .deb builder](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop). The default branch has yet to receive the packaging, and no package release was published.
+
+## Main progress (2026-12-11)
+
+- **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.
+- **Feature maturity (advisory).** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds a feature-level maturity policy, ADR-0001, a v1 registry schema and 17 repository registries covering 20 features. Eight offline capabilities (A1–A8) are recorded `stable` with owner approval, a bound revision, an approved ESS-G2 review decision (no review `evidence_ref`) and a 90-day maintenance promise; three are `beta`, eight `experimental` and one not started. The generated capability profile groups them into Stable Core, Active Development and Research Frontier.
+- **Read-only auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `engineering maturity inventory|verify|render`; a local advisory run on 2026-12-11 reports 0 errors and 0 warnings across 17 registries. CI uses the workflow with `continue-on-error`, so it does not enforce acceptance.
+- **Research drafts.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53) (DTC-CRM contact envelope), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) (PiPER X kinematic identity) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) (OCM Generation-1 simulation evidence) remain drafts; none advances a P3 or deployment gate.
+
+The deployment gate is unchanged: `stable` is a per-feature, owner-approved maturity record, not a stable ecosystem release; P3 remains single-run and deployment is **NOT READY**.
+
 ## Main progress (2026-12-10)
 
 - **Offline dataset QC.** [Learning #76](https://github.com/JCHENG-Robotics/jcheng-learning/pull/76) adds a reproducible native-dataset quality gate: `jcheng-dataset qc plan|decide` records episode review and the LeRobot exporter accepts only an approved decision through `--qc-selection`. It is offline tooling; no dataset was re-exported for training and no policy result changed.

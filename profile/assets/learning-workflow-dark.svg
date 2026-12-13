@@ -58,6 +58,7 @@
 <text x="302" y="278.42" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">non-blocking writer,</text>
 <text x="302" y="290.84" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">seal/verify. Mock CLI</text>
 <text x="302" y="303.26" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">runs recorded.</text>
+<text x="302" y="315.68" font-size="9.2" fill="#9AA8B6" font-weight="400" text-anchor="start" opacity="1.0">Studio capture / review (mock)</text>
 <rect x="302" y="328" width="100" height="18" rx="9.0" fill="#0B0F14" opacity="1.0"/>
 <text x="310" y="340.06" font-size="8.5" fill="#5B9BFF" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">OFFLINE · MOCK</text>
 <line x1="491" y1="278.0" x2="509" y2="278.0" stroke="#5B9BFF" stroke-width="1.8" opacity="1.0" marker-end="url(#arr-w)"/>

@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-13 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-14 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -34,9 +34,13 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 
 | | |
 |---|---|
-| **单一运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** Interfaces v0.9.0 纳入已接受的技能消费数据契约。ArmPi 部署仍使用签名 v0.2.0。 |
+| **获准的运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** Interfaces v0.9.0 纳入已接受的技能消费数据契约。ArmPi 部署仍使用签名 v0.2.0。 |
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
 | **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；2026-12-03 增加可选的网关内 20 Hz 伺服流（离线，19 项测试）与腕部 j4 运动学扩展；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
+
+## PiPER X 与 DexHand 台架证据（2026-12-14）
+
+[Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69)加入独立的本机 PiPER X 和 DexHand021 S 台架工作站。PR 记录了 2026-12-14 在该台架上的臂手联动。该服务需单独部署，与生态运动权威规则的对齐仍待审查。生产部署和其他固件保持未验证。
 
 ## Studio 局域网工作台（2026-12-13）
 
@@ -122,12 +126,12 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ## 生态架构
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="JCHENG 生态架构，包含 L0–L4、离线技能库、侧翼平面与硬件平面" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="JCHENG 生态架构，包含 L0–L4、离线技能库、侧翼平面与硬件平面" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="生态分层架构与获准的运动权威。独立台架路径仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="生态分层架构与获准的运动权威。独立台架路径仍待审查" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">打开全尺寸架构图</a></sub></p>
 
-架构把**声明**、**契约**、**特权执行**、**能力**与**应用**分开。只有 L2 发布运动。
+架构把**声明**、**契约**、**特权执行**、**能力**与**应用**分开。按生态运动权威规则，只有 L2 可发布运动。
 
 | 层 | 仓库 | 职责 |
 |---|---|---|
@@ -141,20 +145,20 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 **依赖方向：** L4 → L2 API；L3 → L1 + L2 客户端；L2 → L1；L0 → 所有（仅 CI）。声明类仓库不在运行时依赖图中。声明不能覆盖系统安全包络；出现不一致即为发布阻断，而不是偏好问题。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="依赖与职责图，包含声明、契约、系统权威、意图、离线技能库与硬件，标出禁止的绕过路径" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="依赖与职责图，包含声明、契约、系统权威、意图、离线技能库与硬件，标出禁止的绕过路径" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="仓库职责、依赖与禁止的运动路径。独立台架仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="仓库职责、依赖与禁止的运动路径。独立台架仍待审查" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">打开全尺寸依赖图</a></sub></p>
 
 ### 单一运动路径
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="单一运动路径：意图、网关、租约、ExecuteMotion、安全否决、仲裁与唯一硬件发布者；测量状态从总线返回" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="单一运动路径：意图、网关、租约、ExecuteMotion、安全否决、仲裁与唯一硬件发布者；测量状态从总线返回" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="获准的生态运动路径与总线反馈。独立台架仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="获准的生态运动路径与总线反馈。独立台架仍待审查" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">打开全尺寸运动路径图</a></sub></p>
 
-意图只有在 `jcheng-system` 内部才会变成命令：网关接受 HTTP/WS，租约指定唯一持有者，`ExecuteMotion` 检查契约与幂等性，安全监督器否决，仲裁器执行，硬件桥是唯一发布者。完成判定以总线读回为准，而不是缓存的 `/joint_states`。停止请求会锁存并拒绝新命令；它是软件停止，不是安全等级停止。
+在获准的生态路径上，意图在 `jcheng-system` 内部转为命令：网关接受 HTTP/WS，租约指定唯一持有者，`ExecuteMotion` 检查契约与幂等性，安全监督器否决，仲裁器执行，硬件桥是唯一发布者。完成判定以总线读回为准，而不是缓存的 `/joint_states`。停止请求会锁存并拒绝新命令；它是软件停止，不是安全等级停止。
 
 <details>
 <summary><strong>仓库索引</strong> —— 17 个仓库的职责与当前状态（`0.3.0-rc.1` 清单列 16 个；`jcheng-skills` 在其后准入）</summary>

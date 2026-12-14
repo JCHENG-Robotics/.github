@@ -10,7 +10,7 @@
 **Reproducible, safety-bounded robot manipulation.**  
 An engineering organization for measured motion, explicit contracts and auditable evidence — from a frozen 5-DoF baseline to a fixed-cell PiPER X platform.
 
-**Status data:** 2026-12-13 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
+**Status data:** 2026-12-14 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
 **Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Data collection](#data-collection) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
 
 ---
@@ -34,9 +34,13 @@ Two rules have not changed:
 
 | | |
 |---|---|
-| **One motion authority.** `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
+| **Approved motion authority.** `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
 | **Evidence before claims.** The baseline reports its failed 6 mm error-budget bound next to the 3.080 mm empirical mean — a different statistic, not a pass. | **Measured, not assumed.** 14-pose hand–eye calibration (2.94 mm / 0.39°), 0.449 mm RMS repeatability, 1.117 mm backlash, bus-verified motion. |
 | **Platform transition.** ArmPi Ultra was frozen on 2026-11-28. The successor is a fixed-cell PiPER X; the 2026-12-02 supervised evidence includes one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one two-view fused servo run; AR5 has a read-only xCore probe and an opt-in RT backend, and remains gated on six identity facts; mobile is deferred. | **Offline by default.** Devices, scenarios, simulation, learning, benchmark and research declare or measure; they never execute. |
+
+## PiPER X and DexHand bench evidence (2026-12-14)
+
+[Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69) added a separate local PiPER X and DexHand021 S bench workstation. The PR records arm and hand motion on the tested bench on 2026-12-14. The service requires separate deployment. Integration with the ecosystem motion-authority policy remains under review. Production deployment and other firmware remain unverified.
 
 ## Studio LAN workbench (2026-12-13)
 
@@ -152,12 +156,12 @@ remains **NOT READY**.
 ## Ecosystem Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="Ecosystem layers and approved motion authority. The separate bench path is under review" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="Ecosystem layers and approved motion authority. The separate bench path is under review" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">Open full-size architecture</a></sub></p>
 
-The architecture separates **declarations**, **contracts**, **privileged execution**, **capabilities** and **applications**. Only L2 publishes motion.
+The architecture separates **declarations**, **contracts**, **privileged execution**, **capabilities** and **applications**. Ecosystem motion policy authorizes only L2 to publish motion.
 
 | Layer | Repositories | Responsibility |
 |---|---|---|
@@ -171,20 +175,20 @@ The architecture separates **declarations**, **contracts**, **privileged executi
 **Dependency rule:** L4 → L2 API; L3 → L1 + L2 client; L2 → L1; L0 → all (CI only). Declaration repositories are outside the runtime graph. A declaration never overrides the system safety envelope; a mismatch is a release blocker, not a preference.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Repository responsibilities, dependencies and prohibited motion paths. The separate bench path is under review" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Repository responsibilities, dependencies and prohibited motion paths. The separate bench path is under review" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">Open full-size dependency graph</a></sub></p>
 
 ### The single motion path
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="Single motion path: intent, gateway, lease, ExecuteMotion, safety veto, arbiter and the only hardware publisher, with measured state returning from the bus" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="Single motion path: intent, gateway, lease, ExecuteMotion, safety veto, arbiter and the only hardware publisher, with measured state returning from the bus" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="Approved ecosystem motion path and measured bus feedback. The separate bench path is under review" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="Approved ecosystem motion path and measured bus feedback. The separate bench path is under review" width="100%">
 </p>
 <p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">Open full-size motion path</a></sub></p>
 
-Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/WS, the lease names one holder, `ExecuteMotion` checks the contract and idempotency, the safety supervisor vetoes, the arbiter executes, and the hardware bridge is the only publisher. Bus read-back — not cached `/joint_states` — is the completion authority. A stop request latches and rejects new commands; it is a software stop, not a safety-rated stop.
+On the approved ecosystem path, intent becomes a command inside `jcheng-system`: the gateway accepts HTTP/WS, the lease names one holder, `ExecuteMotion` checks the contract and idempotency, the safety supervisor vetoes, the arbiter executes, and the hardware bridge is the only publisher. Bus read-back — not cached `/joint_states` — is the completion authority. A stop request latches and rejects new commands; it is a software stop, not a safety-rated stop.
 
 <details>
 <summary><strong>Repository index</strong> — 17 repositories, their role and current state (the `0.3.0-rc.1` manifest lists 16; `jcheng-skills` was admitted after it)</summary>

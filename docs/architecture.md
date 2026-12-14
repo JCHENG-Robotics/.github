@@ -122,6 +122,8 @@ jcheng-system
         │ measured state (bus / CAN read-back)
 ```
 
+This diagram specifies the approved ecosystem path. [Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69) records a separate local bench workstation. Its authority integration remains under review and is a deployment blocker.
+
 Design consequences:
 
 - **A lease, not a UI session, grants control.** Leases carry scope, priority,

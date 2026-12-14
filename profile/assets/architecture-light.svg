@@ -34,7 +34,7 @@
 <line x1="0" y1="800" x2="1600" y2="800" stroke="#E7ECF2" stroke-width="1" opacity="0.18"/>
 <line x1="0" y1="880" x2="1600" y2="880" stroke="#E7ECF2" stroke-width="1" opacity="0.18"/>
 <line x1="0" y1="960" x2="1600" y2="960" stroke="#E7ECF2" stroke-width="1" opacity="0.18"/>
-<text x="64" y="54" font-size="10.5" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.8" opacity="1.0">ECOSYSTEM MAP  /  STATUS 2026-12-07</text>
+<text x="64" y="54" font-size="10.5" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.8" opacity="1.0">ECOSYSTEM MAP  /  STATUS 2026-12-14</text>
 <text x="64" y="92" font-size="32" fill="#0F1720" font-weight="720" text-anchor="start" opacity="1.0">Architecture</text>
 <text x="64" y="120" font-size="14" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">Declarations, contracts, one execution authority, capabilities and applications.</text>
 <line x1="64" y1="150" x2="96" y2="150" stroke="#1F5FE0" stroke-width="2" opacity="1.0"/>
@@ -152,11 +152,11 @@
 <text x="188" y="626" font-size="8.8" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">trajectory · in-flight stop</text>
 <rect x="507" y="598" width="315" height="34" rx="6" fill="#E8F0FF" stroke="#1F5FE0" stroke-width="1" opacity="1.0"/>
 <text x="517" y="612" font-size="11.5" fill="#0F1720" font-weight="650" text-anchor="start" class="mono" opacity="1.0">hardware bridge</text>
-<text x="517" y="626" font-size="8.8" fill="#1F5FE0" font-weight="700" text-anchor="start" opacity="1.0">ONLY PUBLISHER</text>
+<text x="517" y="626" font-size="8.8" fill="#1F5FE0" font-weight="700" text-anchor="start" opacity="1.0">APPROVED PUBLISHER</text>
 <rect x="836" y="598" width="315" height="34" rx="6" fill="#FFFFFF" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="846" y="612" font-size="11.5" fill="#0F1720" font-weight="650" text-anchor="start" class="mono" opacity="1.0">evidence</text>
 <text x="846" y="626" font-size="8.8" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">bus-verified record</text>
-<text x="160" y="666" font-size="8.8" fill="#B42318" font-weight="400" text-anchor="start" class="mono" opacity="1.0">ArmPi scopes verified  ·  PiPER X supervised P3  ·  deployment not ready</text>
+<text x="160" y="666" font-size="8.8" fill="#B42318" font-weight="400" text-anchor="start" class="mono" opacity="1.0">ArmPi scopes verified  ·  PiPER X supervised P3  ·  separate bench path under review</text>
 <rect x="160" y="694" width="1020" height="56" rx="9" fill="#F6F8FA" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="178" y="716" font-size="14.5" fill="#0F1720" font-weight="650" text-anchor="start" opacity="1.0">jcheng-interfaces</text>
 <text x="366" y="716" font-size="10" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">v0.9.0 skill-consumer contract  ·  signed v0.2.0 ArmPi pin</text>

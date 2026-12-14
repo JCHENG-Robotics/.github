@@ -125,10 +125,10 @@
 <line x1="720" y1="560" x2="720" y2="520" stroke="#5A6675" stroke-width="1.5" stroke-dasharray="5 4" opacity="1.0" marker-end="url(#arr-m)"/>
 <text x="730" y="544" font-size="9" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">HTTP health</text>
 <line x1="870" y1="430" x2="1080" y2="430" stroke="#1F5FE0" stroke-width="2.2" opacity="1.0" marker-end="url(#arr-a2)"/>
-<text x="880" y="421" font-size="9.5" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" opacity="1.0">ExecuteMotion  ·  only publisher</text>
+<text x="880" y="421" font-size="9.5" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" opacity="1.0">ExecuteMotion  ·  approved path</text>
 <rect x="1080" y="520" width="450" height="300" rx="11" fill="#FDE8E6" stroke="#B42318" stroke-width="1.2" stroke-dasharray="5 4" opacity="1.0"/>
 <text x="1098" y="548" font-size="10" fill="#B42318" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">FORBIDDEN EDGES</text>
-<text x="1098" y="572" font-size="10" fill="#0F1720" font-weight="400" text-anchor="start" opacity="1.0">A bypass is a release blocker, not a preference.</text>
+<text x="1098" y="572" font-size="10" fill="#0F1720" font-weight="400" text-anchor="start" opacity="1.0">Separate bench path under review. A bypass blocks release.</text>
 <text x="1098" y="602" font-size="11" fill="#B42318" font-weight="700" text-anchor="start" opacity="1.0">✕</text>
 <text x="1118" y="602" font-size="9.8" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">capability / application → hardware</text>
 <text x="1098" y="628" font-size="11" fill="#B42318" font-weight="700" text-anchor="start" opacity="1.0">✕</text>

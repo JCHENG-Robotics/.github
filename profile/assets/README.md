@@ -1,7 +1,7 @@
 # Organization profile assets
 
-> Updated 2026-12-13. Architecture, dependencies and roadmap diagrams reflect
-> the current contract and platform status. The roadmap records the offline
+> Updated 2026-12-14. The architecture, dependency and motion-path diagrams
+> distinguish the approved ecosystem path from the bench workstation under review. The roadmap records the offline
 > RGB-D replay and the continuing OCM C5 block. The learning diagram includes
 > optional dataset quality review before an approved LeRobot export, with the
 > capture core in mock scope and the read-only Studio LAN status and review

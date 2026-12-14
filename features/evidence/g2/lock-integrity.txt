@@ -1,0 +1,5 @@
+G2 Phase 5.2 | jcheng-system lock integrity
+verify_lock.py (entry-only and --module-root) -> LOCK OK
+modules: applications eb7749d, studio 0e78ff9, teleop dc59158 pinned to 0.9 migration commits
+mobile 5ed368e pinned at 0.8 with explicit interfaces_waiver (reason+scope+target+null approval)
+tests/test_lockfile.py -> 22 passed

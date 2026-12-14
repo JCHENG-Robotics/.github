@@ -1,9 +1,15 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-10.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-11.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
+>
+> **Progress note (2026-12-11).** The feature-maturity policy and its 17
+> repository registries are advisory: eight offline capabilities are recorded
+> `stable` with owner approval, but no contract, runtime, control or deployment
+> unit changes. The interfaces pin remains v0.9.0, P3 remains single-run, AR5
+> stays behind its six-fact identity gate, and deployment is **not ready**.
 >
 > **Progress note (2026-12-10).** `jcheng-interfaces` v0.9.0 (skill consumer
 > data contract; `sha256:e2688e93…`, tag → `0dc7f73`) is the current consumer

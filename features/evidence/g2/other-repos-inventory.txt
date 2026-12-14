@@ -1,0 +1,3 @@
+G2 Phase 4 | applications, simulation, system, perception, teleop, research, mobile, manipulation
+No G2 test execution for these in this round. Registered from source entrypoints and existing docs.
+Manipulation is frozen: read-only historical registration; no code or history modified.

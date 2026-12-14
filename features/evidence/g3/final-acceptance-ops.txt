@@ -1,0 +1,5 @@
+G3 final acceptance | jcheng-ops | tested commit 2fc4e9ca1cdda7188d49e134fb472b6f8716b108 | v0.1.0
+fresh venv + pip install -e .
+pytest tests tests_engineering -> 317 passed
+candidate branch ess/g2-ops (f439190) regression: 332 passed (includes verifier fix + maturity tests)
+environment: ubuntu-24.04, python-3.12

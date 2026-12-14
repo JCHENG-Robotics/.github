@@ -1,0 +1,5 @@
+G2 independent QA | jcheng-interfaces | commit 3215189cffb5639d5566556af1609a5eed0dfc54 | v0.9.0
+fresh venv; PYTHONPATH=python; pytest tests x2 -> 54 passed each
+check_schemas.py -> schema checks OK: 9 schemas, 53 error codes
+generate_manifest.py --check -> manifest OK sha256:e2688e9370...
+negative: n/a (schema check exits nonzero on malformed)

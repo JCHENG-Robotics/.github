@@ -8,6 +8,25 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Studio 局域网工作台（2026-12-13）
+
+[Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) 和 [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) 将[局域网浏览器工作台](https://github.com/JCHENG-Robotics/jcheng-studio/blob/f463704578485779e91a0fb7b041d8070e1ab3ac/docs/LAN_WORKBENCH.md)合入主线，统一设备、采集及评审入口，并纳入 Thor 评审桥接。设备权限仍由网关控制。[#64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 已在历史打包分支移除桌面包入口。
+
+## Studio 分支验证（2026-12-12）
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) 于 2026-12-12 合并到 `codex/studio-unified-current`。12 月 12 日的固定提交包含 [Ubuntu 24.04 桌面启动器、仅回环访问的用户服务和 `jcheng` .deb 构建器](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop)。该软件包未公开发布，[Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 于 12 月 13 日移除了打包入口。
+
+## 主线进展（2026-12-11）
+
+- **Studio 采集与评审。** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61)整合 Titan AGX 和 DexHand S‑T 工作区与采集、评审工作台。新增工作流已有 Mock 和离线证据，实机会话与物理回放仍待验收。
+- **功能成熟度策略与注册表。** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) 增加 advisory 的功能级成熟度策略、[ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md)、v1 功能注册表 schema，以及 17 个仓库、20 项功能的注册表。G2/G3 证据文件持久化在 `features/evidence/` 下，生成的[能力概览](profile/CAPABILITY-PROFILE.md)区分 Stable Core、Active Development 与 Research Frontier。八项离线能力（A1–A8）以绑定版本的所有者批准记录为 `stable`，并承诺 90 天维护。这些是按功能、按版本的 advisory 成熟度记录，不是仓库验收、独立验证或部署授权。
+- **仅 advisory CI。** `feature-registry-advisory` 工作流与 `features/verify.sh` 以 `continue-on-error` 运行只读的 `jcheng-ops maturity` 工具；它们不会阻塞合并、提升功能或授予批准。
+- **Ops 审计器。** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) 增加只读的 `python3 -m engineering maturity inventory|verify|render` 审计器与矩阵渲染器，并加固规则（硬件 `stable` 需要 G9、证据绑定版本、失败证据不计入、拒绝重复 gate 与外部依赖环、schema 随安装包分发；release 验证器接受可达的历史提交）。2026-12-11 本地 331 项 engineering + 9 项 runtime 测试通过；不写入任何目标仓库。
+- **研究记录仍为草稿。** 研究 [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53)（实测托盘/槽口接触包络）、[#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54)（PiPER X 运动学身份）与 [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58)（OCM Generation-1 物理仿真证据）增加离线与仿真记录。全部仍为草稿、复审待定；没有一项成为已验收的研究、硬件或产品结论。
+- **组织主页。** [.github #70](https://github.com/JCHENG-Robotics/.github/pull/70) 用当前 JCHENG Studio 数据审查工作台（合成示例数据）替换了冻结的 ArmPi 调试控制台截图。
+
+部署仍为 **未就绪**，不存在稳定生态版本；契约固定版本与 2026-12-10 相同。
+
 ## 主线进展（2026-12-10）
 
 - **OCM 离线证据。** [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)已于 2026-12-10 随 [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) 进入 Simulation 主线。离线诊断覆盖 520 组回放，标记此前全部 13 个超出余量的案例，40 张干净帧均通过。C5 仍受阻，实机相机标定与插入待验证。

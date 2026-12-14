@@ -1,8 +1,11 @@
 # Organization profile assets
 
-> Updated 2026-12-10. The roadmap records the offline RGB-D replay and the
-> continuing OCM C5 block. The learning workflow includes optional dataset
-> quality review before an approved LeRobot export.
+> Updated 2026-12-13. Architecture, dependencies and roadmap diagrams reflect
+> the current contract and platform status. The roadmap records the offline
+> RGB-D replay and the continuing OCM C5 block. The learning diagram includes
+> optional dataset quality review before an approved LeRobot export, with the
+> capture core in mock scope and the read-only Studio LAN status and review
+> checks.
 > These assets support [`../README.md`](../README.md) and
 > [`../README.zh-CN.md`](../README.zh-CN.md). The SVGs are self-contained: no
 > scripts, no external fonts and no third-party service. Photographs are either
@@ -21,6 +24,7 @@
 | `learning-workflow-light.svg` / `learning-workflow-dark.svg` | 1600×760 | Data collection and robot learning |
 | `roadmap-light.svg` / `roadmap-dark.svg` | 1600×900 | P0–P7 platform and S0–S8 ore-sorting stages |
 | `photos/armpi-first-grasp.jpg` | 900×1200 | Real ArmPi Ultra, first grasp |
+| `photos/jcheng-studio-data-review.webp` | 1440×960 | JCHENG Studio review workbench with synthetic sample data |
 | `photos/armpi-debug-studio.jpg` | 1100×825 | Frozen baseline operator console |
 | `photos/ore-s1-public-overlay.jpg` | 1100×825 | Offline ore S1 overlay on public data |
 | *(external)* PiPER X tray image | 900×600 | Linked from `jcheng-system` evidence; not copied (see §3.1) |
@@ -47,6 +51,7 @@ reason.
 |---|---|---|---|
 | `photos/armpi-first-grasp.jpg` | `jcheng-manipulation/evidence/phase2/onsite_20261118/first_grasp/operator_grasp_20261118.jpg` | Baseline MIT (own photograph) | EXIF orientation applied; resized to 900×1200 |
 | `photos/armpi-debug-studio.jpg` | `jcheng-manipulation/evidence/studio_g5/20261118/hardware_dashboard.png` | Baseline MIT (own screenshot) | Cropped to the top 4:3 dashboard; resized to 1100×825 |
+| `photos/jcheng-studio-data-review.webp` | [Studio workbench source](https://github.com/JCHENG-Robotics/jcheng-studio/tree/5e87868a0e6a82667b761d13bf855cdd8e1e9eaf), Chromium mock run on 2026-12-11 | Owner-authorized screenshot | Full viewport, WebP encoding |
 | `photos/ore-s1-public-overlay.jpg` | `jcheng-perception/evidence/ore_scene_s1_20261126/overlays/public_40_1.jpg` | **CC BY 4.0**, Mendeley Data “benchmark for rock blasting”, `40_70mm` subset | Cropped to 4:3; resized to 1100×825 |
 
 The ore overlay is a **qualitative** overlay generated offline by

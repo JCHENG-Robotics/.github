@@ -1,0 +1,5 @@
+G3 final acceptance | jcheng-scenarios | tested commit aa2d2114a082b7ca4e1c9f665a1d7b65614485f5 | v0.1.1
+fresh venv + pip install -e .
+pytest tests -> 155 passed
+jcheng-scenarios validate -> validated 3 scenario(s), 18 profile(s), 0 errors
+environment: ubuntu-24.04, python-3.12

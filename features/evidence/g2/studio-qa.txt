@@ -1,0 +1,5 @@
+G2 Phase 3 | jcheng-studio | commit b43045598962daf276647793b63dba485e0075c8 | v0.11.0
+install: pip install -e backend[dev] ; pip install -e packages/jcheng_core --no-deps
+backend pytest x3 -> 366 passed each
+frontend: npm ci (107 packages) ; npm run build -> dist built (index 562.72 kB)
+resolution: G1 BLOCKED was a missing documented install step, not a dependency-declaration defect.

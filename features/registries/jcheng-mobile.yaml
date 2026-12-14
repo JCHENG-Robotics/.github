@@ -1,0 +1,74 @@
+schema_version: 1
+repository: jcheng-mobile
+features:
+- id: mobile.intent_schema_and_static_config.offline
+  title: Static configuration and intent schema (planner-only)
+  owner: null
+  public_entrypoints: &id001
+  - ros2_ws config
+  - capability.yaml
+  delivery_status: in_progress
+  maturity: experimental
+  verification_status: unknown
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: f7dd080171df8024e1e109e9f860292b9ff8040b
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence: []
+  gates:
+  - gate: G0
+    status: NOT_RUN
+    note: null
+  - gate: G1
+    status: NOT_RUN
+    note: null
+  - gate: G2
+    status: NOT_RUN
+    note: null
+  - gate: G3
+    status: NOT_RUN
+    note: null
+  - gate: G4
+    status: NOT_RUN
+    note: null
+  - gate: G5
+    status: NOT_RUN
+    note: null
+  - gate: G6
+    status: NOT_RUN
+    note: null
+  - gate: G7
+    status: NOT_RUN
+    note: null
+  - gate: G8
+    status: NOT_RUN
+    note: null
+  - gate: G9
+    status: NOT_RUN
+    note: null
+  blockers:
+  - severity: P1
+    summary: motion/localization not verified; collision-monitor self-occlusion open
+    affected_scope: base intent
+    owner: null
+    resolution: no motion until authorized; static config only
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

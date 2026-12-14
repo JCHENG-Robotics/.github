@@ -1,0 +1,5 @@
+G2 independent QA | jcheng-scenarios | commit aa2d2114a082b7ca4e1c9f665a1d7b65614485f5 | v0.1.1
+fresh venv + pip install -e .
+pytest tests x2 -> 155 passed each
+jcheng-scenarios validate -> validated 3 scenario(s), 18 profile(s), 0 errors
+negative: `jcheng-scenarios show no-such` exit=1 (fail-closed)

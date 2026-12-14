@@ -1,0 +1,39 @@
+name: feature-registry-advisory
+
+# Advisory only. Reuses jcheng-ops maturity/release tooling; never blocks.
+# Promote to required only through the existing policy + owner approval.
+
+on:
+  pull_request:
+    paths:
+      - "features/**"
+      - "schemas/**"
+      - "releases/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check next to Ops (best effort)
+        run: |
+          git clone --depth 1 https://github.com/JCHENG-Robotics/jcheng-ops.git .ops || true
+
+      - name: Install Ops
+        run: |
+          python3 -m pip install --quiet -e .ops[engineering] || \
+          python3 -m pip install --quiet PyYAML jsonschema
+
+      - name: Verify feature registries
+        run: |
+          python3 -m engineering maturity verify \
+            --workspace "$GITHUB_WORKSPACE/.." \
+            --registry-dir "$GITHUB_WORKSPACE/features/registries" \
+            --schema "$GITHUB_WORKSPACE/schemas/feature-registry.v1.schema.json" \
+            --output "$RUNNER_TEMP/maturity-report.json" || true

@@ -1,0 +1,6 @@
+G2 Phase 5.1 | jcheng-ops release verify
+root cause: verifier accepted only exact default-branch head or tag commits, rejecting reachable historical ancestors.
+all 16 rc.1 commit_sha values exist and are ancestors of current origin/main.
+fix: accept reachable ancestor; emit VERIFY-COMMIT-HISTORICAL (Info).
+result before: errors=7 warnings=12 ; after: errors=0 warnings=7 result=pass
+regression tests: tests_engineering/test_release.py 18 passed (2 new ancestry tests)

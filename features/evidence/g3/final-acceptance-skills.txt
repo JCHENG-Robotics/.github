@@ -1,0 +1,5 @@
+G3 final acceptance | jcheng-skills | tested commit 8aede8a8d476a71d5bbd8d4eaa47c13ff7fb397a | v0.2.0
+fresh venv + pip install -e .
+pytest tests -> 266 passed
+jcheng-skills validate -> 10 active skill(s) (15 versions), 3 providers, 3 bindings, 0 errors
+environment: ubuntu-24.04, python-3.12

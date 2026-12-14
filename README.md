@@ -9,6 +9,25 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Studio LAN workbench (2026-12-13)
+
+[Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) and [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) brought the [browser-based LAN workbench](https://github.com/JCHENG-Robotics/jcheng-studio/blob/f463704578485779e91a0fb7b041d8070e1ab3ac/docs/LAN_WORKBENCH.md) into main, with shared device, capture and review navigation and a Thor review bridge. The Studio gateway retains device authority. [#64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) retired desktop package entry points on the historical packaging branch.
+
+## Studio branch verification (2026-12-12)
+
+[Studio #63](https://github.com/JCHENG-Robotics/jcheng-studio/pull/63) merged to `codex/studio-unified-current` on 2026-12-12. The pinned December 12 commit contained an [Ubuntu 24.04 desktop launcher, loopback user service, and `jcheng` .deb builder](https://github.com/JCHENG-Robotics/jcheng-studio/tree/cb38bf2626f8f794fcf68151e183f8e410b9ab80/desktop). The package was unpublished. [Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) removed the packaging entry points on 2026-12-13.
+
+## Main progress (2026-12-11)
+
+- **Studio capture and review.** [Studio #61](https://github.com/JCHENG-Robotics/jcheng-studio/pull/61) brings the Titan AGX and DexHand S‑T workspaces together with the capture and review workbenches. The new workflows have mock and offline evidence. Hardware sessions and physical replay acceptance remain open.
+- **Feature-maturity policy and registries.** [.github #69](https://github.com/JCHENG-Robotics/.github/pull/69) adds an advisory feature-level maturity policy, [ADR-0001](docs/adr/ADR-0001-feature-maturity-registry.md), a v1 feature-registry schema and registries for 17 repositories (20 features). G2/G3 evidence files are persisted under `features/evidence/`, and the generated [capability profile](profile/CAPABILITY-PROFILE.md) separates Stable Core, Active Development and Research Frontier. Eight offline capabilities (A1–A8) are recorded `stable` with owner approval bound to a revision, an approved ESS-G2 independent-QA review decision (no review `evidence_ref`) and a 90-day maintenance promise. These are per-feature advisory maturity records, not a repository acceptance, independent verification or deployment authorization.
+- **Advisory CI only.** A `feature-registry-advisory` workflow and `features/verify.sh` run the read-only `jcheng-ops maturity` tooling with `continue-on-error`; they never block a merge, promote a feature or grant an approval.
+- **Ops auditor.** [Ops #85](https://github.com/JCHENG-Robotics/jcheng-ops/pull/85) adds `python3 -m engineering maturity inventory|verify|render`, a read-only auditor and matrix renderer, and hardens the rules (G9 required for hardware `stable`, evidence bound to a revision, failed evidence excluded, duplicate gates and external-dependency cycles rejected, schema bundled in the installed package; the release verifier now accepts reachable historical commits). 331 engineering + 9 runtime tests pass locally on 2026-12-11; no target repository is written.
+- **Research records, still drafts.** Research [#53](https://github.com/JCHENG-Robotics/jcheng-research/pull/53) (DTC-CRM contact envelope for the measured tray/slot pair), [#54](https://github.com/JCHENG-Robotics/jcheng-research/pull/54) (PiPER X kinematic identity) and [#58](https://github.com/JCHENG-Robotics/jcheng-research/pull/58) (OCM Generation-1 physical simulation evidence) add offline and simulation records. All remain drafts with the reviewer pending; none is an accepted research, hardware or product claim.
+- **Profile.** [.github #70](https://github.com/JCHENG-Robotics/.github/pull/70) replaces the frozen ArmPi debug-console screenshot with the current JCHENG Studio data-review workbench, using synthetic sample data.
+
+Deployment remains **NOT READY**, no stable ecosystem release exists, and the contract pins are unchanged from 2026-12-10.
+
 ## Main progress (2026-12-10)
 
 - **OCM offline evidence.** The [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md) reached Simulation main through [PR #45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45) on 2026-12-10. The diagnostic flagged all 13 previously observed reserve exceedances across 520 offline replay combinations, and all 40 clean frames passed. C5 remains blocked. Physical camera calibration and insertion remain unverified.

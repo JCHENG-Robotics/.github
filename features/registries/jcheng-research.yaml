@@ -1,0 +1,114 @@
+schema_version: 1
+repository: jcheng-research
+features:
+- id: research.reproducible_experiment_tools.offline
+  title: Reproducible experiment tooling and metadata/protocol validation
+  owner: null
+  public_entrypoints: &id001
+  - scripts/
+  delivery_status: in_progress
+  maturity: experimental
+  verification_status: unknown
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: f60679567fc92d0673523251a3cc1057541e3cb6
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence: []
+  gates: &id003
+  - gate: G0
+    status: NOT_RUN
+    note: null
+  - gate: G1
+    status: NOT_RUN
+    note: null
+  - gate: G2
+    status: NOT_RUN
+    note: null
+  - gate: G3
+    status: NOT_RUN
+    note: null
+  - gate: G4
+    status: NOT_RUN
+    note: null
+  - gate: G5
+    status: NOT_RUN
+    note: null
+  - gate: G6
+    status: NOT_RUN
+    note: null
+  - gate: G7
+    status: NOT_RUN
+    note: null
+  - gate: G8
+    status: NOT_RUN
+    note: null
+  - gate: G9
+    status: NOT_RUN
+    note: null
+  blockers:
+  - severity: P2
+    summary: tool scope not verified; research conclusions are out of scope
+    affected_scope: engineering tooling only
+    owner: null
+    resolution: separate tooling from research assets and verify tooling
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending
+- id: research.research_assets.analysis
+  title: Research assets, experiment records and conclusions
+  owner: null
+  public_entrypoints: &id002
+  - reports/
+  - references/
+  delivery_status: in_progress
+  maturity: experimental
+  verification_status: inconclusive
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id002
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: f60679567fc92d0673523251a3cc1057541e3cb6
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence: []
+  gates: *id003
+  blockers:
+  - severity: P2
+    summary: research assets are not product capabilities
+    affected_scope: research
+    owner: null
+    resolution: keep assets separate from software maturity
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

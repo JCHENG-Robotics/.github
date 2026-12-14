@@ -1,0 +1,185 @@
+schema_version: 1
+repository: jcheng-studio
+features:
+- id: studio.offline_diagnostic_viewer.offline
+  title: 'Offline diagnostics: backend API, artifact import and frontend build'
+  owner: null
+  public_entrypoints:
+  - backend offline diagnostics API
+  - frontend build (vite)
+  delivery_status: complete
+  maturity: stable
+  verification_status: verified
+  support_status: active
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included:
+    - backend API
+    - offline diagnostics
+    - diagnostic import
+    - frontend build
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence:
+  - evidence_id: studio-g2-backend
+    repository: jcheng-studio
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    path_or_artifact_uri: features/evidence/g2/studio-qa.txt
+    sha256: sha256:a94bafd3701a3c09c59ef0171d2f74d23a46a0c459469ef65e285488eed0d8fc
+    evidence_level: L1
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: pip install -e backend[dev]; pytest backend/tests
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: studio-g2-frontend
+    repository: jcheng-studio
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    path_or_artifact_uri: features/evidence/g2/studio-qa.txt
+    sha256: sha256:a94bafd3701a3c09c59ef0171d2f74d23a46a0c459469ef65e285488eed0d8fc
+    evidence_level: L2
+    method: pytest
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: npm ci && npm run build
+    environment: ubuntu-24.04, python-3.12
+  - evidence_id: g3-final-acceptance-jcheng-studio
+    repository: jcheng-studio
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    path_or_artifact_uri: features/evidence/g3/final-acceptance-studio.txt
+    sha256: sha256:c8395d497f563cd350976aea1a57017c3f04689fa5595a2b8fcf4baa0ded8c2a
+    evidence_level: L2
+    method: independent final acceptance
+    scope_mode: offline
+    outcome: pass
+    timestamp: '2026-12-11'
+    reproduction_command: pytest backend/tests && npm run build
+    environment: ubuntu-24.04, python-3.12
+  gates:
+  - gate: G0
+    status: PASS
+    note: scope frozen in registry
+  - gate: G1
+    status: PASS
+    note: entrypoint executed
+  - gate: G2
+    status: PASS
+    note: negative input fails closed (nonzero exit)
+  - gate: G3
+    status: PASS
+    note: contract/schema tests pass
+  - gate: G4
+    status: PASS
+    note: fresh venv, 3x reproducible
+  - gate: G5
+    status: PASS
+    note: repository suite passes
+  - gate: G6
+    status: PASS
+    note: README/ACCEPTANCE present; documented command executed
+  - gate: G7
+    status: PASS
+    note: evidence hashed and indexed
+  - gate: G8
+    status: PASS
+    note: independent QA (G2/G3) + owner approval
+  - gate: G9
+    status: NOT_APPLICABLE
+    note: offline scope; no physical motion
+  blockers: []
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: OWNER-ESS-20261211-FINAL-A8
+    decision: approved
+  maintenance:
+    owner: JCHENG Robotics project owner
+    period_days: 90
+    first_review_due: '2027-03-11'
+    status: active
+- id: studio.live_operator_control.hardware_motion
+  title: Live operator control and real-time robot video/command
+  owner: null
+  public_entrypoints:
+  - live gateway
+  - operator control
+  delivery_status: in_progress
+  maturity: experimental
+  verification_status: unverified
+  support_status: proposed
+  scope:
+    mode: hardware_motion
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included:
+    - live gateway
+    - operator control
+    excluded:
+    - unattended motion
+    - new motion-control paths
+  revision:
+    tested_commit_sha: b43045598962daf276647793b63dba485e0075c8
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence: []
+  gates:
+  - gate: G0
+    status: PASS
+    note: declared
+  - gate: G1
+    status: PASS
+    note: code exists
+  - gate: G2
+    status: NOT_RUN
+    note: null
+  - gate: G3
+    status: NOT_RUN
+    note: null
+  - gate: G4
+    status: NOT_RUN
+    note: null
+  - gate: G5
+    status: NOT_RUN
+    note: null
+  - gate: G6
+    status: NOT_RUN
+    note: null
+  - gate: G7
+    status: NOT_RUN
+    note: null
+  - gate: G8
+    status: NOT_RUN
+    note: null
+  - gate: G9
+    status: NOT_RUN
+    note: requires separate hardware authorization
+  blockers:
+  - severity: P1
+    summary: live control requires supervised hardware authorization; not exercised
+    affected_scope: live operator control
+    owner: null
+    resolution: separate hardware track H7 authorization
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

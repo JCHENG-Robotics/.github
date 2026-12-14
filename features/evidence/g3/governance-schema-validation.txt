@@ -1,0 +1,6 @@
+ESS final | governance feature-maturity schema/fixture validation
+commit: .github branch ess/g3-stabilization
+valid fixtures validated: 1
+invalid fixtures rejected: 1
+maturity auditor tests: 16 passed (includes duplicate-gate, external-dep, explicit-schema cases)
+environment: ubuntu-24.04, python-3.12

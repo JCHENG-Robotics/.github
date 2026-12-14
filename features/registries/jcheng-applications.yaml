@@ -1,0 +1,73 @@
+schema_version: 1
+repository: jcheng-applications
+features:
+- id: applications.offline_task_plan_and_mock_runner.offline
+  title: Offline task plan, orchestration and mock runner
+  owner: null
+  public_entrypoints: &id001
+  - jcheng-applications <subcommand>
+  delivery_status: in_progress
+  maturity: experimental
+  verification_status: unknown
+  support_status: proposed
+  scope:
+    mode: offline
+    platforms: []
+    environment:
+    - ubuntu-24.04, python-3.12
+    included: *id001
+    excluded:
+    - hardware_motion
+    - hardware_calibration
+    - live_gateway
+    - motor_control
+  revision:
+    tested_commit_sha: 35a26793f00f3613a986d96e030d01b31580cc82
+    release_ref: null
+    artifact_sha256: null
+  dependencies: []
+  evidence: []
+  gates:
+  - gate: G0
+    status: NOT_RUN
+    note: null
+  - gate: G1
+    status: NOT_RUN
+    note: null
+  - gate: G2
+    status: NOT_RUN
+    note: null
+  - gate: G3
+    status: NOT_RUN
+    note: null
+  - gate: G4
+    status: NOT_RUN
+    note: null
+  - gate: G5
+    status: NOT_RUN
+    note: null
+  - gate: G6
+    status: NOT_RUN
+    note: null
+  - gate: G7
+    status: NOT_RUN
+    note: null
+  - gate: G8
+    status: NOT_RUN
+    note: null
+  - gate: G9
+    status: NOT_RUN
+    note: null
+  blockers:
+  - severity: P2
+    summary: G2 suite not executed
+    affected_scope: offline orchestration
+    owner: null
+    resolution: run repo suite and register evidence
+  review:
+    reviewer: ESS-G2 independent QA
+    evidence_ref: null
+    decision: approved
+  approval:
+    owner_approval_ref: null
+    decision: pending

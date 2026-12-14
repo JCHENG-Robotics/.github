@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "repository": "jcheng-devices",
+  "features": [
+    {
+      "id": "devices.bad.offline",
+      "title": "Invalid stable without approval",
+      "owner": null,
+      "public_entrypoints": [],
+      "delivery_status": "complete",
+      "maturity": "stable",
+      "verification_status": "verified",
+      "support_status": "active",
+      "scope": {"mode": "offline", "platforms": [], "environment": [],
+                "included": [], "excluded": []},
+      "revision": {"tested_commit_sha": null, "release_ref": null, "artifact_sha256": null},
+      "dependencies": [],
+      "evidence": [],
+      "gates": [],
+      "blockers": [],
+      "review": {"reviewer": null, "evidence_ref": null, "decision": "pending"},
+      "approval": {"owner_approval_ref": null, "decision": "pending"}
+    }
+  ]
+}

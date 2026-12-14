@@ -227,7 +227,7 @@
 <rect x="64" y="680" width="1472" height="96" rx="10" fill="#E8F0FF" stroke="#1F5FE0" stroke-width="1.2" opacity="1.0"/>
 <text x="84" y="706" font-size="10" fill="#1F5FE0" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">CURRENT GATE  /  BASELINE 1</text>
 <text x="84" y="732" font-size="12" fill="#0F1720" font-weight="650" text-anchor="start" class="mono" opacity="1.0">Offline integration: COMPLETE   ·   BASELINE 1 COMPLETE: YES   ·   DEPLOYMENT READY: NO</text>
-<text x="84" y="752" font-size="9.5" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">Baseline 1 COMPLETE (record #40). P3 has scoped supervised evidence. Offline tray study: OCM C5 blocked. Deployment NOT READY.</text>
+<text x="84" y="752" font-size="9.5" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">Baseline 1 COMPLETE (record #40). P3 evidence remains scoped. Offline RGB-D replay: OCM C5 blocked. Deployment NOT READY.</text>
 <text x="64" y="804" font-size="9" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">P4 may run in parallel with P1–P3 (document-only). P5 stays gated until every AR5 identity fact has a source.</text>
 <text x="64" y="824" font-size="9" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Mobile manipulation (P7) is deferred. Jazzy bring-up is static, with motion unverified. No dates are promised.</text>
 <line x1="48" y1="858" x2="1552" y2="858" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>

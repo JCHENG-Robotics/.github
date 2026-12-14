@@ -646,6 +646,13 @@
       "notes": "The modeled C5 pocket geometry audit still rejects its frozen C5 air-approach cases; the tray simulation retains that blocker."
     },
     {
+      "id": "simulation-ocm-fixture-depth-diagnostic",
+      "level": "L2",
+      "result": "pass",
+      "evidence": "jcheng-simulation PR #45 (main d050e1e, includes #47); docs/OCM-C5-FIXTURE-DEPTH-CHECK.md",
+      "notes": "Offline diagnostic scope: 520 replay combinations, all 13 historical reserve exceedances flagged, and 40 clean frames pass. OCM C5 remains blocked. Physical calibration and insertion remain unverified."
+    },
+    {
       "id": "learning-image-lineage-audit",
       "level": "L3",
       "result": "pass",

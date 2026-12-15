@@ -10,7 +10,7 @@
 **Reproducible, safety-bounded robot manipulation.**  
 An engineering organization for measured motion, explicit contracts and auditable evidence — from a frozen 5-DoF baseline to a fixed-cell PiPER X platform.
 
-**Status data:** 2026-12-14 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
+**Status data:** 2026-12-15 · **Ecosystem candidate:** `0.3.0-rc.1` (no stable release) · **Frozen baseline:** `jcheng-manipulation v1.0.0` · **Deployment:** not ready<br>
 **Start here:** [Current status](#current-status) · [Architecture](#ecosystem-architecture) · [Evidence](#experimental-evidence) · [Data collection](#data-collection) · [Roadmap](#research--development-roadmap) · [Developer resources](#developer-resources)
 
 ---
@@ -37,6 +37,12 @@ Two rules have not changed:
 | **Approved motion authority.** `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
 | **Evidence before claims.** The baseline reports its failed 6 mm error-budget bound next to the 3.080 mm empirical mean — a different statistic, not a pass. | **Measured, not assumed.** 14-pose hand–eye calibration (2.94 mm / 0.39°), 0.449 mm RMS repeatability, 1.117 mm backlash, bus-verified motion. |
 | **Platform transition.** ArmPi Ultra was frozen on 2026-11-28. The successor is a fixed-cell PiPER X; the 2026-12-02 supervised evidence includes one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one two-view fused servo run; AR5 has a read-only xCore probe and an opt-in RT backend, and remains gated on six identity facts; mobile is deferred. | **Offline by default.** Devices, scenarios, simulation, learning, benchmark and research declare or measure; they never execute. |
+
+## PiPER data lineage and Studio review (2026-12-15)
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, timestamps and per-camera repeat flags, and distinguishes state-derived measurements. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a reviewed, SHA-256-pinned session mapping for own-real PiPER v3 imports. The 2026-12-15 offline reimport and same-platform replay covered 179 historical episodes and 115,989 rows. The episodes remain quarantined from formal training pending independent review, calibration binding and action acknowledgement.
+
+[Studio #72](https://github.com/JCHENG-Robotics/jcheng-studio/pull/72) preserves structured PiPER mappings and evidence digests in review snapshots and keeps diagnostic snapshots pending for training. Verification used the offline 000003 index and two simulated Thor snapshot shapes. [Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) adds idle DexHand feedback recovery. The PR records manual feedback restoration on the affected bench and 36 offline tests of the patch. Automatic recovery on hardware, other firmware and production deployment remain unverified. The separate bench path remains under ecosystem motion-authority review.
 
 ## PiPER X and DexHand bench evidence (2026-12-14)
 
@@ -243,10 +249,10 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 ### Data collection and robot learning
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with Studio LAN status and review checks and mock capture scope" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with Studio LAN status and review checks and mock capture scope" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow with pinned PiPER import mapping, offline replay and training admission pending" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow with pinned PiPER import mapping, offline replay and training admission pending" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a> · The December 15 offline reimport preserved 115,989 rows. Training admission remains pending.</sub></p>
 
 The path is offline-first: a hand-guided PiPER leader records demonstrations, the teleop capture core seals provenance, `jcheng-learning` validates an immutable dataset and round-trips LeRobot v3, and a policy may only **propose** intent. The own-real PiPER dataset is 51 episodes / 25,541 frames; the formal M2 run produced a hashed SmolVLA checkpoint (`008000`), a seed-0 rerun with bit-identical weights and a held-out teacher-forced evaluation (`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad). The benchmark gate is **inconclusive** (no thresholds), so there is no policy-quality claim; the M3 intent node is mock/local only, and no policy has run on hardware.
 

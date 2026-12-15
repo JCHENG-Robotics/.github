@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-14 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-15 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -37,6 +37,12 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **获准的运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** Interfaces v0.9.0 纳入已接受的技能消费数据契约。ArmPi 部署仍使用签名 v0.2.0。 |
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
 | **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；2026-12-03 增加可选的网关内 20 Hz 伺服流（离线，19 项测试）与腕部 j4 运动学扩展；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
+
+## PiPER 数据溯源与 Studio 评审（2026-12-15）
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留所选 LeRobot 源行、时间戳及逐相机重复帧标记，并区分由状态推导的测量值。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求 PiPER 自有实采 v3 导入绑定经评审且固定 SHA-256 的会话映射。12 月 15 日的离线重导和同平台复核覆盖 179 个历史片段、115,989 行，正式训练准入仍待独立评审、标定绑定和动作确认。
+
+[Studio #72](https://github.com/JCHENG-Robotics/jcheng-studio/pull/72) 在评审快照中保留 PiPER 结构化映射和证据摘要，诊断快照仍待训练准入。验证使用离线 000003 索引和两种模拟 Thor 快照。[Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) 增加 DexHand 空闲时的反馈恢复。PR 记录了该台架的手动反馈恢复和补丁的 36 项离线测试。自动恢复的实机效果、其他固件及生产部署仍待验证，独立台架路径仍待生态运动权限审查。
 
 ## PiPER X 与 DexHand 台架证据（2026-12-14）
 
@@ -213,10 +219,10 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ### 数据采集与机器人学习
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="从示教采集到离线训练和系统门控意图的流程。Studio 局域网状态与评审入口已验证，保留采集核心的 Mock 范围" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="从示教采集到离线训练和系统门控意图的流程。Studio 局域网状态与评审入口已验证，保留采集核心的 Mock 范围" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习流程包含 PiPER 导入映射、离线复核及待开放的训练准入" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习流程包含 PiPER 导入映射、离线复核及待开放的训练准入" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a> · 12 月 15 日离线重导保留 115,989 行，训练准入仍待审核。</sub></p>
 
 路径默认离线：手扶 PiPER leader 录制示教，遥操作采集核心封存 provenance，`jcheng-learning` 校验不可变数据集并完成 LeRobot v3 往返，策略只能**提议**意图。自有 PiPER 数据集为 51 episodes / 25,541 frames；正式 M2 运行产出了带哈希的 SmolVLA checkpoint（`008000`）、seed-0 位级一致复跑，以及留出 teacher-forced 评估（`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad）。benchmark 门禁为**不确定**（无阈值），因此不作策略质量结论；M3 意图节点仅 mock/local，且没有任何策略在硬件上运行。
 

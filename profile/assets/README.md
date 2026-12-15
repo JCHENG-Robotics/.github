@@ -29,6 +29,8 @@
 | `photos/ore-s1-public-overlay.jpg` | 1100×825 | Offline ore S1 overlay on public data |
 | *(external)* PiPER X tray image | 900×600 | Linked from `jcheng-system` evidence; not copied (see §3.1) |
 
+The learning workflow's December 15 offline import evidence is sourced from [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) and [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79). The original own-real dataset and policy evidence remain separately scoped.
+
 ## 2. Light / dark convention
 
 Every diagram has a light and a dark variant with the same layout and text. The

@@ -8,6 +8,12 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## PiPER 数据溯源与 Studio 评审（2026-12-15）
+
+[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留所选 LeRobot 源行、时间戳及逐相机重复帧标记，并区分由状态推导的测量值。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求 PiPER 自有实采 v3 导入绑定经评审且固定 SHA-256 的会话映射。12 月 15 日的离线重导和同平台复核覆盖 179 个历史片段、115,989 行，正式训练准入仍待独立评审、标定绑定和动作确认。
+
+[Studio #72](https://github.com/JCHENG-Robotics/jcheng-studio/pull/72) 在评审快照中保留 PiPER 结构化映射和证据摘要，诊断快照仍待训练准入。验证使用离线 000003 索引和两种模拟 Thor 快照。[Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) 增加 DexHand 空闲时的反馈恢复。PR 记录了该台架的手动反馈恢复和补丁的 36 项离线测试。自动恢复的实机效果、其他固件及生产部署仍待验证，独立台架路径仍待生态运动权限审查。
+
 ## PiPER X 与 DexHand 台架证据（2026-12-14）
 
 [Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69)加入独立的本机 PiPER X 和 DexHand021 S 台架工作站。PR 记录了 2026-12-14 在该台架上的臂手联动。该服务需单独部署，与生态运动权威规则的对齐仍待审查。生产部署和其他固件保持未验证。

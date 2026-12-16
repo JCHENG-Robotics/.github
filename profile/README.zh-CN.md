@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-13 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-16 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -37,6 +37,16 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **单一运动权威。** `jcheng-system` 拥有租约、安全否决、仲裁、执行与唯一的硬件发布者。MoveIt 只规划，仲裁器负责执行。 | **契约优先。** Interfaces v0.9.0 纳入已接受的技能消费数据契约。ArmPi 部署仍使用签名 v0.2.0。 |
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
 | **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；2026-12-03 增加可选的网关内 20 Hz 伺服流（离线，19 项测试）与腕部 j4 运动学扩展；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
+
+## 主线进展（2026-12-16）
+
+- **Studio 局域网工作台说明更新。** [.github #72](https://github.com/JCHENG-Robotics/.github/pull/72) 记录 [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) 与 [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) 为基于浏览器的设备、采集与评审工作台，并纳入 Thor 评审桥接；设备权限仍由 Studio 网关控制，[Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 已在历史打包分支移除桌面包入口。实验验证未发出物理运动、新录制、转换或评审写入；物理回放与部署仍未验证。
+- **主页、质检与 OCM 证据同步。** [.github #68](https://github.com/JCHENG-Robotics/.github/pull/68) 将主页与离线数据集质检以及 [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)对齐：520 组离线回放组合，标记此前全部 13 个余量超限案例，40 张干净帧通过。C5 仍受阻；实机相机标定与插入待验证。
+- **系统 HTTP holder 绑定。** [System #168](https://github.com/JCHENG-Robotics/jcheng-system/pull/168) 在校验前从 `lease_id` 绑定缺失的 HTTP 运动 `holder`，与 DDS 运行时节点及 v0.9 `MotionCommand` schema 一致；显式不匹配仍返回 `NOT_LEASE_HOLDER`。仅离线；完整离线套件 **699 passed**（2026-12-16），仓库门禁 OK，`LOCK OK`。实机安全仍未验证。
+- **学习数据集来源与 session 映射。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留选中的 LeRobot 源行、精确视频 PTS、时序与变换历史，拒绝复制的总线证据，并使状态派生记录对训练保持未验证。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求固定的 PiPER session 映射（`jcheng.piper.session-mapping.v1`）并校验其谱系。仅离线；仓库门禁 **477 passed, 16 skipped**；不作物理时序、导出或训练批准声明。
+- **仿真记录。** [Simulation #49](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/49) 将已合并的 RGB-D 夹具诊断记录进五件套文档；仓库门禁 **272 passed, 9 skipped**。仅离线 MuJoCo；C5 仍受阻。
+
+部署仍为 **未就绪**，无稳定生态版本；契约固定版本与 2026-12-11 相同。
 
 ## Studio 局域网工作台（2026-12-13）
 

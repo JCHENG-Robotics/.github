@@ -149,6 +149,16 @@ The following are **not claimed**:
   describe repeatable offline tooling only; they are not independent
   verification, not a repository or ecosystem acceptance and not a deployment
   or safety authorization. The advisory CI job cannot block, promote or approve.
+- **Studio LAN checks and offline fixes are not hardware validation.** The
+  2026-12-13 Studio LAN workbench verification was read-only and issued no
+  physical motion, new recording, conversion or review writes; physical replay
+  remains unverified. The 2026-12-16 System HTTP holder binding is offline
+  tested only: no ROS/DDS, device, CAN or hardware run validated it. Learning
+  #78/#79 preserve LeRobot source provenance and require a pinned PiPER session
+  mapping, but state-derived records remain unverified for training and no
+  dataset was re-exported for training. The OCM RGB-D fixture diagnostic is
+  offline replay only, with physical camera calibration and insertion
+  unverified and C5 blocked.
 - **Release candidates are not authorization.** The 2026-12-03 ecosystem
   candidate `0.3.0-rc.1` and the ten repository tags are records for a
   validated offline/mock combination. They create no deployment authority and

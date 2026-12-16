@@ -8,6 +8,16 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-16）
+
+- **Studio 局域网工作台说明更新。** [.github #72](https://github.com/JCHENG-Robotics/.github/pull/72) 记录 [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) 与 [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) 为基于浏览器的设备、采集与评审工作台，并纳入 Thor 评审桥接；设备权限仍由 Studio 网关控制，[Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 已在历史打包分支移除桌面包入口。实验验证覆盖设备目录、四个只读采集状态端点、5090 目录、Thor 批次、现有预览与共享评审入口；未发出物理运动、新录制、转换或评审写入；物理回放与部署仍未验证。
+- **主页、质检与 OCM 证据同步。** [.github #68](https://github.com/JCHENG-Robotics/.github/pull/68) 将主页与验收页面与离线数据集质检（Learning #76）以及 [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)（Simulation [#45](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/45)）对齐：520 组离线回放组合，标记此前全部 13 个余量超限案例，40 张干净帧通过。C5 仍受阻；实机相机标定与插入待验证。主页图示替代文本已更新，未改变任何声明。
+- **系统 HTTP holder 绑定。** [System #168](https://github.com/JCHENG-Robotics/jcheng-system/pull/168) 使 `POST /v1/motion/validate` 与 `/v1/motion/execute` 在校验前从 `lease_id` 绑定缺失的 `holder`，与 DDS 运行时节点及 v0.9 `MotionCommand` schema 一致；显式不匹配的 holder 仍返回 `NOT_LEASE_HOLDER`，`require_holder` 保持启用。仅离线（未运行 ROS/DDS、设备、CAN 或硬件），由 Studio v0.13 针对已部署 v0.8.0 网关的回放预检发现。完整离线套件 **699 passed**（2026-12-16 本地运行），仓库门禁 OK，`tools/verify_lock.py` 输出 `LOCK OK`。实机安全与所有运动结论仍未验证。
+- **学习数据集来源与 session 映射。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 在相机图像重复时保留选中的 LeRobot 源行，并记录源/原生索引、精确视频 PTS、时序与源绑定的变换历史；状态派生记录对训练仍为未验证，拒绝复制的总线证据并处理损坏的来源信息。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求单独固定的 PiPER session 映射（`jcheng.piper.session-mapping.v1`），通过 `--session-mapping` 与 `--mapping-sha256` 导入，并由 DQ-P02 校验谱系；通用范围表与宽松夹爪覆盖不再接受。仅离线：仓库门禁 OK，**477 passed, 16 skipped**（缺少可选 extra）；不作物理时序、导出或训练批准声明。
+- **仿真记录。** [Simulation #49](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/49) 将已合并的 RGB-D 夹具诊断记录进五件套文档；仓库门禁 OK，**272 passed, 9 skipped**，64 份文档相对链接均可解析。全部仍为离线 MuJoCo，未打开任何设备。
+
+部署仍为 **未就绪**，无稳定生态版本；契约固定版本与 2026-12-11 相同。复审签署仍待完成；按日期的机器可读快照为 `acceptance/ecosystem-2026-12-16.json`。
+
 ## Studio 局域网工作台（2026-12-13）
 
 [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) 和 [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) 将[局域网浏览器工作台](https://github.com/JCHENG-Robotics/jcheng-studio/blob/f463704578485779e91a0fb7b041d8070e1ab3ac/docs/LAN_WORKBENCH.md)合入主线，统一设备、采集及评审入口，并纳入 Thor 评审桥接。设备权限仍由网关控制。[#64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 已在历史打包分支移除桌面包入口。

@@ -111,7 +111,7 @@
 <text x="1390" y="503.24" font-size="9" fill="#D29922" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">P3 SUPERVISED</text>
 <text x="820" y="530" font-size="9.6" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">P2  two CAN channels · leader read-only; P3  one pick/place pass · 10/10 hovers · five SERVO</text>
 <text x="820" y="548" font-size="9.6" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">P3  teach → replay → supervised execution; one pass, no repeatability</text>
-<text x="820" y="566" font-size="9.6" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Every frame confirmed on CAN; stop aborts the in-flight frame.</text>
+<text x="820" y="566" font-size="9.6" fill="#9AA8B6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Dec 16: supervised 8 s replay bus-confirmed. Software stop aborted a separate run.</text>
 <text x="820" y="586" font-size="8.8" fill="#6C7A89" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Separate bench path under review. PiPER production remains blocked.</text>
 <rect x="64" y="628" width="1472" height="84" rx="10" fill="#2D1517" stroke="#F85149" stroke-width="1.2" stroke-dasharray="5 4" opacity="1.0"/>
 <text x="84" y="654" font-size="10.5" fill="#F85149" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.6" opacity="1.0">ECOSYSTEM POLICY</text>

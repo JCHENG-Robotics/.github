@@ -1,12 +1,12 @@
 # Ecosystem version roadmap (candidate)
 
 Status: **candidate**, not a commitment. This revises the 0.1.0–1.0.0 proposal
-against the actual 2026-12-11 evidence. It does not create or back-date any
+against the actual 2026-12-16 evidence. It does not create or back-date any
 historical release.
 
 ## 1. Assessment of the proposed route
 
-| Version | Proposed goal | Actual state (2026-12-11) | Verdict |
+| Version | Proposed goal | Actual state (2026-12-16) | Verdict |
 |---|---|---|---|
 | 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
 | 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration; Baseline 1 froze interfaces `426f3713` at contract 0.2.0, while current main is at 0.9.0 (tagged) | **Achieved** (recorded as Baseline 1) |
@@ -54,6 +54,10 @@ records the gap instead of fabricating history.
   `stable` in the repository feature registries with owner approval; this is a
   per-feature maturity record, not a stable ecosystem release, and it does not
   change the `0.3.0-rc.1` candidate or its exit criteria.
+- Offline progress through 2026-12-16 (Studio LAN clarification, OCM RGB-D
+  fixture diagnostic, System HTTP holder binding, Learning row/session mapping
+  provenance, and Simulation doc sync) adds no hardware or motion result and
+  does not change the `0.3.0-rc.1` candidate or its exit criteria.
 
 ### 0.4.0 — Reproducible task loop
 

@@ -322,6 +322,51 @@ On 2026-12-11 the auditor validated the 17 registries with 0 errors and 0
 warnings (20 features). That is an L0/L1 tooling result about the registry
 files, not evidence about any robot or runtime.
 
+### 6.8 2026-12-16 progress: Studio LAN clarity, provenance and offline fixes
+
+These records are offline or read-only; none adds hardware or motion evidence.
+
+- **Studio LAN workbench (2026-12-13).** Studio #65/#66 brought the
+  browser-based LAN workbench into main: shared device, capture and review
+  navigation with a Thor review bridge, while the Studio gateway keeps device
+  authority. Studio #64 retired desktop package entry points on the historical
+  packaging branch. The lab verification covered the device directory, four
+  read-only capture-status endpoints, the 5090 catalog, the Thor batch, existing
+  previews and the shared review landing page; it issued **no physical motion,
+  new recording, conversion or review writes**. Physical replay and deployment
+  remain unverified.
+- **OCM RGB-D fixture diagnostic.** Simulation #45 (merged 2026-12-10; recorded
+  in Simulation #49) ran the reserve stress test and fixture-depth diagnostic
+  over **520 offline replay combinations**, flagged all **13** previously
+  observed reserve exceedances, and passed all **40** clean frames. OCM C5
+  remains blocked; physical camera calibration and insertion remain unverified.
+- **System HTTP motion holder binding.** System #168 makes
+  `POST /v1/motion/validate` and `/v1/motion/execute` derive a missing `holder`
+  from `lease_id` before validation, matching the DDS runtime node and the
+  published v0.9 `MotionCommand` schema (no `holder` property, additional
+  properties forbidden). An explicit mismatched holder still returns
+  `NOT_LEASE_HOLDER`; `require_holder` stays enabled. The change is offline only
+  (no ROS/DDS, device, CAN or hardware run), was found by a Studio v0.13 replay
+  preflight against the deployed v0.8.0 gateway, and is covered by the offline
+  suite (**699 passed**, local run 2026-12-16; repository gate OK; `LOCK OK`).
+- **Learning row mapping and PiPER session mapping.** Learning #78 preserves
+  selected LeRobot source rows when camera images repeat, records source/native
+  indexes, exact video PTS, timing and source-bound transformation history,
+  rejects copied bus evidence and treats state-derived records as unverified for
+  training. Learning #79 requires a separately pinned PiPER session mapping
+  (`jcheng.piper.session-mapping.v1`, `--session-mapping` and
+  `--mapping-sha256`) and verifies its lineage through DQ-P02; generic range
+  tables and loose gripper overrides are no longer accepted. Offline only:
+  repository gate OK with **477 passed, 16 skipped** (optional extras absent);
+  no physical timing, export or training approval is claimed.
+
+| Item | Result | Level / reading |
+|---|---|---|
+| Studio LAN workbench | Browser device/capture/review navigation; read-only lab checks | L0–L2, offline/read-only; no physical replay |
+| OCM RGB-D fixture diagnostic | 520 combinations; 13 exceedances flagged; 40 clean frames pass | Offline replay; C5 blocked |
+| System HTTP holder binding | Missing holder bound from `lease_id`; explicit mismatch rejected | L1 offline; no hardware/DDS run |
+| Learning row mapping / session mapping | Source rows, PTS, provenance preserved; pinned session mapping verified | L1 offline; no training or physical-timing claim |
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |

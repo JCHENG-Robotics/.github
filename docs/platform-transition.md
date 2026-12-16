@@ -1,9 +1,25 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-11.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-16.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
+>
+> **Progress note (2026-12-16).** Studio #65/#66 brought a browser-based LAN
+> workbench into Studio main and #64 retired desktop package entry points on
+> the historical packaging branch; lab verification was read-only and issued no
+> physical motion, new recording, conversion or review writes. Simulation #45
+> merged an offline RGB-D reserve stress test and fixture-depth diagnostic (520
+> replay combinations; all 13 historical reserve exceedances flagged; 40 clean
+> frames passed) that leaves OCM C5 blocked. System #168 binds a missing HTTP
+> motion holder from the lease id before validation, matching the DDS runtime
+> node and the v0.9 `MotionCommand` schema; it is offline only, with no
+> ROS/DDS, device, CAN or hardware run. Learning #78/#79 preserve LeRobot source
+> rows, timestamps and measurement provenance and require a pinned PiPER
+> session mapping with lineage verification; no dataset was re-exported for
+> training and state-derived records stay unverified. No contract pin moved,
+> P3 remains single-run, AR5 stays behind its six-fact identity gate, and
+> deployment is **not ready**.
 >
 > **Progress note (2026-12-11).** The feature-maturity policy and its 17
 > repository registries are advisory: eight offline capabilities are recorded

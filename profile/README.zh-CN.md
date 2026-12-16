@@ -10,7 +10,7 @@
 **可复现、受安全边界约束的机器人操作。**  
 一个以实测运动、明确契约与可审计证据为核心的工程组织 —— 从冻结的五自由度基线，走向固定单元 PiPER X 平台。
 
-**状态数据：** 2026-12-15 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
+**状态数据：** 2026-12-16 · **生态候选版本：** `0.3.0-rc.1`（无稳定版） · **冻结基线：** `jcheng-manipulation v1.0.0` · **部署：** 未就绪<br>
 **从这里开始：** [当前状态](#当前状态) · [生态架构](#生态架构) · [实验证据](#实验证据) · [数采数据](#数采数据) · [路线图](#研发路线图) · [开发者资源](#开发者资源)
 
 ---
@@ -38,15 +38,18 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **先证据，后结论。** 基线同时报告未通过的 6 mm 误差预算门限，以及 3.080 mm 的实测放置均值 —— 后者是另一个统计量，不是通过。 | **实测，而非假设。** 14 位姿手眼标定（2.94 mm / 0.39°）、0.449 mm RMS 重复性、1.117 mm 回差、总线确认的运动。 |
 | **平台转向。** ArmPi Ultra 于 2026-11-28 冻结。后继平台是固定单元 PiPER X；2026-12-02 受监督证据包括一次单次抓放通过、一次托盘重试失败、10/10 次悬停重复、一次干净的 `JOINT_STEP`、五次 `SERVO` 会话与一次双视角融合伺服运行；2026-12-03 增加可选的网关内 20 Hz 伺服流（离线，19 项测试）与腕部 j4 运动学扩展；AR5 已完成只读 xCore 探测与可选 RT 后端，但仍需通过六项身份事实门禁；移动化推迟。 | **默认离线。** 设备、场景、仿真、学习、基准与调研只做声明或测量，从不执行。 |
 
-## PiPER 数据溯源与 Studio 评审（2026-12-15）
+## 主线进展（2026-12-16）
 
-[Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留所选 LeRobot 源行、时间戳及逐相机重复帧标记，并区分由状态推导的测量值。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求 PiPER 自有实采 v3 导入绑定经评审且固定 SHA-256 的会话映射。12 月 15 日的离线重导和同平台复核覆盖 179 个历史片段、115,989 行，正式训练准入仍待独立评审、标定绑定和动作确认。
+- **Studio v0.13.0 与受监督回放。** [Studio v0.13.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v0.13.0) 已于 2026-12-16 发布。首次预检失败后，[Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) 在 v0.9.0 网关上记录了一次 PiPER X 单从臂受监督会话。一次 8 秒回放完成并经总线确认，另一次运行由软件停止中止。物理急停、夹爪或负载及 UNKNOWN 恢复仍待验证，生态生产部署仍未就绪。
+- **独立台架工作站。** [Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69) 记录了 12 月 14 日单台 PiPER X 与 DexHand021 S 的臂手联动。本机运动路径仍待生态运动权限审查。[Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) 记录了手动反馈恢复及自动恢复补丁的离线测试。
+- **PiPER 数据离线复核。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 记录了在同一平台离线重导 179 个历史片段，保留 115,989 行源数据，找回 4,345 行。正式训练准入仍待独立评审、标定绑定和动作确认。
+- **Studio 局域网工作台说明更新。** [.github #72](https://github.com/JCHENG-Robotics/.github/pull/72) 记录 [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) 与 [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) 为基于浏览器的设备、采集与评审工作台，并纳入 Thor 评审桥接；设备权限仍由 Studio 网关控制，[Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) 已在历史打包分支移除桌面包入口。实验验证未发出物理运动、新录制、转换或评审写入；物理回放与部署仍未验证。
+- **主页、质检与 OCM 证据同步。** [.github #68](https://github.com/JCHENG-Robotics/.github/pull/68) 将主页与离线数据集质检以及 [RGB-D 余量压力测试与夹具深度诊断](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md)对齐：520 组离线回放组合，标记此前全部 13 个余量超限案例，40 张干净帧通过。C5 仍受阻；实机相机标定与插入待验证。
+- **系统 HTTP holder 绑定。** [System #168](https://github.com/JCHENG-Robotics/jcheng-system/pull/168) 在校验前从 `lease_id` 绑定缺失的 HTTP 运动 `holder`，与 DDS 运行时节点及 v0.9 `MotionCommand` schema 一致；显式不匹配仍返回 `NOT_LEASE_HOLDER`。仅离线；完整离线套件 **699 passed**（2026-12-16），仓库门禁 OK，`LOCK OK`。实机安全仍未验证。
+- **学习数据集来源与 session 映射。** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) 保留选中的 LeRobot 源行、精确视频 PTS、时序与变换历史，拒绝复制的总线证据，并使状态派生记录对训练保持未验证。[Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) 要求固定的 PiPER session 映射（`jcheng.piper.session-mapping.v1`）并校验其谱系。仅离线；仓库门禁 **477 passed, 16 skipped**；不作物理时序、导出或训练批准声明。
+- **仿真记录。** [Simulation #49](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/49) 将已合并的 RGB-D 夹具诊断记录进五件套文档；仓库门禁 **272 passed, 9 skipped**。仅离线 MuJoCo；C5 仍受阻。
 
-[Studio #72](https://github.com/JCHENG-Robotics/jcheng-studio/pull/72) 在评审快照中保留 PiPER 结构化映射和证据摘要，诊断快照仍待训练准入。验证使用离线 000003 索引和两种模拟 Thor 快照。[Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) 增加 DexHand 空闲时的反馈恢复。PR 记录了该台架的手动反馈恢复和补丁的 36 项离线测试。自动恢复的实机效果、其他固件及生产部署仍待验证，独立台架路径仍待生态运动权限审查。
-
-## PiPER X 与 DexHand 台架证据（2026-12-14）
-
-[Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69)加入独立的本机 PiPER X 和 DexHand021 S 台架工作站。PR 记录了 2026-12-14 在该台架上的臂手联动。该服务需单独部署，与生态运动权威规则的对齐仍待审查。生产部署和其他固件保持未验证。
+部署仍为 **未就绪**，无稳定生态版本；契约固定版本与 2026-12-11 相同。
 
 ## Studio 局域网工作台（2026-12-13）
 
@@ -132,12 +135,12 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ## 生态架构
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="生态分层架构与获准的运动权威。独立台架路径仍待审查" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="生态分层架构与获准的运动权威。独立台架路径仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="生态分层与获准的运动权限，独立台架路径待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="生态分层与获准的运动权限，独立台架路径待审查" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">打开全尺寸架构图</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">打开全尺寸架构图</a> · 独立台架路径仍待运动权限审查</sub></p>
 
-架构把**声明**、**契约**、**特权执行**、**能力**与**应用**分开。按生态运动权威规则，只有 L2 可发布运动。
+架构把**声明**、**契约**、**特权执行**、**能力**与**应用**分开。只有 L2 发布运动。
 
 | 层 | 仓库 | 职责 |
 |---|---|---|
@@ -151,18 +154,18 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 **依赖方向：** L4 → L2 API；L3 → L1 + L2 客户端；L2 → L1；L0 → 所有（仅 CI）。声明类仓库不在运行时依赖图中。声明不能覆盖系统安全包络；出现不一致即为发布阻断，而不是偏好问题。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="仓库职责、依赖与禁止的运动路径。独立台架仍待审查" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="仓库职责、依赖与禁止的运动路径。独立台架仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="生态分层与获准的运动权限，独立台架路径待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="生态分层与获准的运动权限，独立台架路径待审查" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">打开全尺寸依赖图</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">打开全尺寸依赖图</a> · 独立台架路径仍待运动权限审查</sub></p>
 
 ### 单一运动路径
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="获准的生态运动路径与总线反馈。独立台架仍待审查" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="获准的生态运动路径与总线反馈。独立台架仍待审查" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="获准的系统运动路径，包含单臂受监督回放和软件停止证据" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="获准的系统运动路径，包含单臂受监督回放和软件停止证据" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">打开全尺寸运动路径图</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">打开全尺寸运动路径图</a> · 12 月 16 日单从臂受监督回放及软件停止</sub></p>
 
 在获准的生态路径上，意图在 `jcheng-system` 内部转为命令：网关接受 HTTP/WS，租约指定唯一持有者，`ExecuteMotion` 检查契约与幂等性，安全监督器否决，仲裁器执行，硬件桥是唯一发布者。完成判定以总线读回为准，而不是缓存的 `/joint_states`。停止请求会锁存并拒绝新命令；它是软件停止，不是安全等级停止。
 
@@ -181,7 +184,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | 操作员输入到有界、租约门控的意图 | v0.4.0；M0/M1 + Mock 接入；异常退出修复；无硬件 |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | 声明式设备与能力描述 | v0.2.0；10 个设备 / 7 个能力；协议感知 v2；JCR 身份 v0.2.0；离线 |
 | [`jcheng-skills`](https://github.com/JCHENG-Robotics/jcheng-skills) | L3 | 单技能语义、Provider、绑定与 Mock 结果 | 未打标签的 v0.2.0 候选；10 个技能、11 个仓库内 Schema；仅离线 Mock 和回放 |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.11.0；设备优先工作区；M4 受监督 step 通过；预览中继移除；主线 v0.9.0 |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | 操作台、会话、回放、意图转发 | v0.13.0 已发布；单臂受监督回放和软件停止已验证 |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | 配方校验、确定性规划、失败关闭意图 | v0.2.0；主线 v0.9.0 契约、离线参考与 8 用例 Mock 任务；无硬件 |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | 域 43 上的多机器人被控对象 | v0.2.0；Mock 已验证，Gazebo 部分；PiPER X MuJoCo 管线在标签后吸收 |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | 声明式场景库与校验 | v0.1.1；3 个场景；8 个 Schema；仅离线 |
@@ -210,7 +213,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | 技能库 | `jcheng-skills` | 0.1.0 候选 | 6 个参考技能；1 个确定性 Mock Provider；3 个 Mock 绑定；8 个 Schema；无硬件 | **实验性 · 离线** |
 | 场景库 | `jcheng-scenarios` | 0.1.1 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
 | 仿真 | `jcheng-simulation` | 0.2.0 | 域 43；Mock 已验证，Gazebo 部分；PiPER X MuJoCo 管线（标签后） | **实验性 · 离线** |
-| 操作台 | `jcheng-studio` | 0.11.0 | 设备优先工作区；M4 受监督 `JOINT_STEP` 通过；失败关闭切换；预览中继移除 | **实验性 · 部分硬件** |
+| 操作台 | `jcheng-studio` | 0.13.0 | 单臂受监督回放和软件停止已验证 | **实验性 · 部分硬件** |
 | 任务编排 | `jcheng-applications` | 0.2.0 | v0.8.0 契约；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试 | **实验性 · 无硬件** |
 | 基准 | `jcheng-benchmark` | 0.2.0 | 合成自测；一次迁移的主机快照；v2 suite 已预注册 | **结论不确定** |
 | 运维 | `jcheng-ops` | 0.1.0 | 守护已安装并验证；Engineering Ops M1.2 证据面；看门狗从未真实触发 | **已部署 · legacy** |
@@ -219,10 +222,10 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ### 数据采集与机器人学习
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习流程包含 PiPER 导入映射、离线复核及待开放的训练准入" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习流程包含 PiPER 导入映射、离线复核及待开放的训练准入" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="学习流程、固定会话映射、离线复核与待准入训练" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="学习流程、固定会话映射、离线复核与待准入训练" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a> · 12 月 15 日离线重导保留 115,989 行，训练准入仍待审核。</sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">打开全尺寸学习工作流</a> · 离线重导保留 115,989 行，训练准入仍待评审</sub></p>
 
 路径默认离线：手扶 PiPER leader 录制示教，遥操作采集核心封存 provenance，`jcheng-learning` 校验不可变数据集并完成 LeRobot v3 往返，策略只能**提议**意图。自有 PiPER 数据集为 51 episodes / 25,541 frames；正式 M2 运行产出了带哈希的 SmolVLA checkpoint（`008000`）、seed-0 位级一致复跑，以及留出 teacher-forced 评估（`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad）。benchmark 门禁为**不确定**（无阈值），因此不作策略质量结论；M3 意图节点仅 mock/local，且没有任何策略在硬件上运行。
 
@@ -301,10 +304,10 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 ## 研发路线图
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。离线 RGB-D 回放中 OCM C5 仍受阻，部署未就绪" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="平台 P0–P7 和矿石分拣 S0–S8 路线图。离线 RGB-D 回放中 OCM C5 仍受阻，部署未就绪" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="P0–P7 路线图，含范围受限的实机回放证据和未就绪的部署状态" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="P0–P7 路线图，含范围受限的实机回放证据和未就绪的部署状态" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">打开全尺寸路线图</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">打开全尺寸路线图</a> · 已记录单臂回放，生态部署仍未就绪</sub></p>
 
 2026-11-28 批准的转向冻结 ArmPi Ultra，并把平台迁往**固定单元**：PiPER X 作为生产执行臂，AR5 作为需门禁的双臂后继，移动化推迟为独立的 P7 项目。
 

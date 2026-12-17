@@ -9,6 +9,16 @@ and the ecosystem-level README, ROADMAP, CHANGELOG and acceptance report.
 
 Organization profile: [profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## Main progress (2026-12-17)
+
+- **0.4.0-rc.1 candidate manifest.** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75), [#76](https://github.com/JCHENG-Robotics/.github/pull/76) and [#77](https://github.com/JCHENG-Robotics/.github/pull/77) add an eight-repository candidate manifest [`releases/ecosystem-0.4.0-rc.1.json`](releases/ecosystem-0.4.0-rc.1.json) (channel `release-candidate`, schema-valid) bound to merged default-branch commits, with `jcheng-interfaces` v0.9.0 as the pinned contract. Its summary declares offline, integration and hardware verification for the candidate scope, but every repository entry is `partially_verified` with `deployment_readiness: not_ready` (`jcheng-interfaces`: `not_applicable`). It is **not** a stable release; no tag or GitHub Release is published for it, and reviewer sign-off remains pending.
+- **PiPER fixed-cell offline entry (E08).** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75) adds [`dev/piper-fixed-cell-offline.sh`](dev/piper-fixed-cell-offline.sh), a mock-only offline acceptance entry that validates candidate commit SHAs, contract hash and mock mode before running Devices, Scenarios, Applications and Benchmark offline. It refuses hardware-looking environments and issues no motion, device or DDS command.
+- **E09 site admission.** [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76) records the PiPER fixed-cell site admission: arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); hand-eye spread 1.1 mm / 0.23 deg, D435i base extrinsic and table plane RMS 2.05 mm. Identifiers, tolerances and uncertainty are provisional and signed by owner/QA on 2026-12-17; formal reference measurement remains pending. The site end effector DexHand021 S-T is not in the candidate devices commit and is not part of the 0.9.0 gateway contract; it is driven via the site CAN FD bridge.
+- **E10 stop test and E11 formal batch.** [.github #77](https://github.com/JCHENG-Robotics/.github/pull/77) binds supervised site hardware results to the candidate: E10 recorded 10 stop trials with `ui_to_physical_stop` max 30.66 ms / p95 29.81 ms against a 100 ms bound and post-stop displacement <=0.03 deg; E11 recorded 10/10 success (slot->tape) with `edge_only`/`slipped`/`unknown`/`safety_abort` = 0 and the DexHand camera as second view (not Studio). These are single-session supervised L5 site results: adjudication is not independent metrology, tolerances are provisional, the settle tolerance override was 0.8 deg, touch force stayed 0 N so the 2.5 N touch loop was unavailable (deep grasp + stall hold used), and no certified e-stop, brake or self-collision model exists. The draft `jcheng-applications` recipe still has placeholder targets and was not used on hardware.
+- **Studio offline check.** Studio's offline full check passed on candidate commit `fef50a69` (OFFLINE VERIFICATION OK, 8 steps; log sha256 `d32096be…`); it is offline verification only. The candidate manifest records `fef50a69` for Studio.
+
+Deployment remains **NOT READY**, no stable ecosystem release exists, and the contract pins are unchanged from 2026-12-11 (interfaces v0.9.0; system/studio/applications/teleop/skills on `>=0.9,<0.10`; mobile v0.8.0; learning v0.5.0; devices/scenarios/simulation v0.3.0; signed ArmPi pin v0.2.0). Reviewer sign-off is still pending; the dated machine-readable snapshot is `acceptance/ecosystem-2026-12-17.json`.
+
 ## Main progress (2026-12-16)
 
 - **Studio v0.13.0 and supervised replay.** [Studio v0.13.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v0.13.0) was published on 2026-12-16. [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) records one supervised PiPER X follower-arm session on the v0.9.0 gateway after the failed preflight. One eight-second replay completed with bus verification. A separate run aborted on the software stop. Physical e-stop, gripper or payload and UNKNOWN recovery remain outside the verified scope. Ecosystem production deployment remains blocked.
@@ -61,7 +71,7 @@ These are post-snapshot progress records. Deployment remains **NOT READY**, the 
 
 The skill-consumer data contract v1 is accepted and interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at 0dc7f73 (sha256:e2688e93…). System, Studio, Applications, Teleop and Skills pin it on main. Mobile still pins v0.8.0 (intent_source); [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) changed only its changelog. Learning retains v0.5.0; Devices, Scenarios and Simulation retain v0.3.0; Perception retains its waiver. The signed ArmPi deployment pin remains v0.2.0.
 
-The [OCU Generation-1 report](docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. Ecosystem candidate 0.3.0-rc.1 remains partially verified and deployment is not ready.
+The [OCU Generation-1 report](docs/programs/OCU-20261206-G1.md) records offline evidence and its limits. The [DTC report](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md) records MuJoCo results and the Isaac Sim startup blocker. The [blind tray report](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md) has zero scoreable formal blind trials. Skills main carries the untagged offline v0.2.0 candidate. At the 2026-12-07 sync, ecosystem candidate 0.3.0-rc.1 remained partially verified and deployment was not ready.
 
 ## Ecosystem progress (2026-12-06)
 
@@ -371,11 +381,16 @@ promised.
 | [ROADMAP.md](ROADMAP.md) | Ecosystem milestones M0–M8, Baseline 1 and current state |
 | [CHANGELOG.md](CHANGELOG.md) | Ecosystem-level change record |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | Ecosystem acceptance status and evidence |
-| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | Ecosystem release candidate manifest (machine-readable) |
+| [releases/ecosystem-0.4.0-rc.1.json](releases/ecosystem-0.4.0-rc.1.json) | Ecosystem release candidate manifest, 0.4.0-rc.1 (machine-readable) |
+| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | Previous ecosystem release candidate manifest, 0.3.0-rc.1 (history) |
 | [docs/release-management-policy.md](docs/release-management-policy.md) | Repository release rules and the ecosystem release registry |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | Candidate ecosystem 0.2.0–1.0.0 route |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | Declared contract and system-API compatibility |
-| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | Machine-readable 2026-12-06 acceptance snapshot (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-17.json](acceptance/ecosystem-2026-12-17.json) | Machine-readable 2026-12-17 acceptance snapshot (schema v1; reviewer pending) |
+| [acceptance/ecosystem-2026-12-16.json](acceptance/ecosystem-2026-12-16.json) | Previous machine-readable acceptance (history) |
+| [acceptance/ecosystem-2026-12-11.json](acceptance/ecosystem-2026-12-11.json) | Previous machine-readable acceptance (history) |
+| [acceptance/ecosystem-2026-12-10.json](acceptance/ecosystem-2026-12-10.json) | Previous machine-readable acceptance (history) |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | Previous machine-readable acceptance (history) |
 | [acceptance/ecosystem-2026-12-01.json](acceptance/ecosystem-2026-12-01.json) | Previous machine-readable acceptance (history) |

@@ -134,8 +134,15 @@ The following are **not claimed**:
   pass and one failed tray retry, 10/10 hover repeats, one clean `JOINT_STEP`,
   one lease-loss hold, five `SERVO` sessions and one two-view fused servo run;
   the 2026-12-03 20 Hz servo stream is offline/test-only, with no hardware
-  streaming result. There is no stop-latency, seating-verification or
-  repeatable pick/place result.
+  streaming result. The 2026-12-17 candidate adds single-session supervised
+  site evidence: E09 site admission (provisional identifiers/tolerances),
+  E10 stop special test (N=10, `ui_to_physical_stop` max 30.66 ms / p95
+  29.81 ms vs 100 ms bound, post-stop displacement <=0.03 deg) and E11 formal
+  batch (10/10 slot->tape, DexHand camera second view). These are single-session
+  site results with the settle tolerance override 0.8 deg, 0 N touch force (the
+  2.5 N touch loop was unavailable), no independent metrology and no certified
+  e-stop, brake or self-collision model; DexHand021 S-T is outside the 0.9.0
+  gateway contract and is driven via the site CAN FD bridge.
   AR5 has registry profiles, a read-only xCore probe, an opt-in RT backend with
   one 1 s hold and a dual-arm profile; its identity gate and motion claim
   remain open.
@@ -161,8 +168,14 @@ The following are **not claimed**:
   unverified and C5 blocked.
 - **Release candidates are not authorization.** The 2026-12-03 ecosystem
   candidate `0.3.0-rc.1` and the ten repository tags are records for a
-  validated offline/mock combination. They create no deployment authority and
-  no GitHub Release; post-tag main commits are not contained in the tags.
+  validated offline/mock combination. The 2026-12-17 candidate `0.4.0-rc.1`
+  binds eight repository commits and declares candidate-scope offline,
+  integration and hardware verification in its summary, but every entry stays
+  `partially_verified` with `deployment_readiness: not_ready`
+  (`jcheng-interfaces`: `not_applicable`); it has no stable release, tag or
+  GitHub Release and reviewer sign-off is pending. Neither candidate creates
+  deployment authority, and post-tag main commits are not contained in the
+  tags.
 
 ### 5.3 Deployment gaps
 

@@ -10,6 +10,7 @@
 
 ## 主线进展（2026-12-17）
 
+- **Studio 组件发布。** [Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) 已于 2026-12-17 从指向 `fef50a69` 的附注标签发布，生态候选清单也固定该提交。ST-15、ST-16、ST-22 在 Studio 侧离线与 Mock 验证范围内关闭。该版本的 Studio 实机证据为 12 月 16 日的单臂受监督回放。生态部署仍未就绪。
 - **0.4.0-rc.1 候选清单。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75)、[#76](https://github.com/JCHENG-Robotics/.github/pull/76) 与 [#77](https://github.com/JCHENG-Robotics/.github/pull/77) 增加 8 个仓库的候选清单 [`releases/ecosystem-0.4.0-rc.1.json`](releases/ecosystem-0.4.0-rc.1.json)（渠道 `release-candidate`，schema 校验通过），绑定已合并的默认分支提交，契约固定为 `jcheng-interfaces` v0.9.0。清单汇总声明候选范围的离线、集成与硬件验证，但每个仓库条目的 `validation_status` 均为 `partially_verified`，`deployment_readiness` 为 `not_ready`（`jcheng-interfaces` 为 `not_applicable`）。它不是稳定发布；没有为其发布标签或 GitHub Release，复审签署仍待完成。
 - **PiPER 固定单元离线入口（E08）。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75) 增加 [`dev/piper-fixed-cell-offline.sh`](dev/piper-fixed-cell-offline.sh)，这是仅 mock 的离线验收入口：先校验候选提交 SHA、契约哈希与 mock 模式，再离线运行 Devices、Scenarios、Applications 与 Benchmark。它会拒绝类硬件环境，不发出运动、设备或 DDS 指令。
 - **E09 现场准入。** [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76) 记录 PiPER 固定单元现场准入：机械臂 H-V1.2-1 / S-V1.9-1，DexHand 固件 27143（board id 1）；手眼离散度 1.1 mm / 0.23 deg、D435i 基座外参、桌面平面 RMS 2.05 mm。标识、容差与不确定度由所有者/QA 于 2026-12-17 临时签署；正式参考测量仍待完成。现场末端 DexHand021 S-T 不在候选 devices 提交中，也不属于 0.9.0 网关契约；通过现场 CAN FD 桥驱动。

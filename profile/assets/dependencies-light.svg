@@ -105,7 +105,7 @@
 <text x="1112" y="332" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">6-DoF · CAN · fixed cell</text>
 <rect x="1112" y="340" width="110" height="18" rx="9.0" fill="#F6F8FA" opacity="1.0"/>
 <text x="1120" y="352.06" font-size="8.5" fill="#1F5FE0" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">P2 + P3 SUPERVISED</text>
-<text x="1498" y="318" font-size="8.5" fill="#8B97A6" font-weight="400" text-anchor="end" opacity="1.0">Leader read-only; one pick/place pass; no production</text>
+<text x="1498" y="318" font-size="8.5" fill="#8B97A6" font-weight="400" text-anchor="end" opacity="1.0">Leader read-only · E10/E11 single site</text>
 <rect x="1098" y="382" width="414" height="80" rx="7" fill="#FFFFFF" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="1112" y="406" font-size="14" fill="#0F1720" font-weight="650" text-anchor="start" opacity="1.0">AR5</text>
 <text x="1112" y="424" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">7-DoF · xCore Ethernet · dual-arm</text>

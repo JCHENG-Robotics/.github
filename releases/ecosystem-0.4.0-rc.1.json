@@ -1,0 +1,232 @@
+{
+  "schema_version": "jcheng.ecosystem-release.v1",
+  "ecosystem_version": "0.4.0-rc.1",
+  "release_date": "2026-12-17",
+  "channel": "release-candidate",
+  "generated_from": {
+    "source": "E08 draft (eco-v1 execution)",
+    "audited_at": "2026-12-17T03:30:00Z",
+    "git_baseline": "remote-default",
+    "predecessor": "releases/ecosystem-0.3.0-rc.1.json"
+  },
+  "repositories": [
+    {
+      "repository": "jcheng-interfaces",
+      "repository_version": "0.9.0",
+      "git_tag": "v0.9.0",
+      "commit_sha": "0dc7f730924fd0a92d8033868240e20337dced95",
+      "contract_version": "0.9.0",
+      "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
+      "dependency_constraints": {},
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Draft 0.4.0 candidate; repository source at origin/main, v0.9.0 tag commit is 0dc7f730924fd0a92d8033868240e20337dced95",
+        "commit_sha resolves v0.9.0 tag; source manifest hash matches current main"
+      ],
+      "evidence_references": [
+        "interface_manifest.json"
+      ],
+      "deployment_readiness": "not_applicable",
+      "rollback_reference": "v0.9.0"
+    },
+    {
+      "repository": "jcheng-devices",
+      "repository_version": "0.2.0",
+      "git_tag": null,
+      "commit_sha": "78c3d6d30866ae30c3f1cdceb96cdb8dc6f69da1",
+      "contract_version": null,
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {},
+      "validation_status": "partially_verified",
+      "supported_devices": [
+        "agilex.piper-x",
+        "agilex.agx-gripper"
+      ],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Device profile verification unverified; gripper stroke/force and site camera pending E09",
+        "Uncommitted draft deltas in isolated worktrees are not part of this SHA"
+      ],
+      "evidence_references": [
+        "registry/devices/agilex.piper-x.yaml",
+        "registry/devices/agilex.agx-gripper.yaml"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-scenarios",
+      "repository_version": "0.1.1",
+      "git_tag": null,
+      "commit_sha": "36598d193e9564b2bb045b94126306afd9091623",
+      "contract_version": null,
+      "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
+      "dependency_constraints": {},
+      "validation_status": "unverified",
+      "supported_devices": [],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Site thresholds and identifiers unknown"
+      ],
+      "evidence_references": [
+        "scenarios/fixed_cell_transfer"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-perception",
+      "repository_version": "0.2.0",
+      "git_tag": null,
+      "commit_sha": "2ad10498c1029f0809492b96bd5a03f93627b372",
+      "contract_version": null,
+      "contract_hash": null,
+      "dependency_constraints": {},
+      "validation_status": "unverified",
+      "supported_devices": [],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Site calibration and tolerances pending E09"
+      ],
+      "evidence_references": [
+        "scripts/seat_witness.py"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-system",
+      "repository_version": "0.3.0",
+      "git_tag": null,
+      "commit_sha": "e60139928706c136e567be364c7cd6826a4469d5",
+      "contract_version": "0.9.0",
+      "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
+      "dependency_constraints": {
+        "interfaces": ">=0.9,<0.10"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": [
+        "agilex.piper-x",
+        "agilex.agx-gripper"
+      ],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Offline regression only; no hardware stop/acceptance batch in this candidate"
+      ],
+      "evidence_references": [
+        "scripts/stop_measurement.py",
+        "configs/robots/piper_x/profile.yaml"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-applications",
+      "repository_version": "0.2.0",
+      "git_tag": null,
+      "commit_sha": "1429b50a97509116ffac93487bc0f9257f659ad1",
+      "contract_version": "0.9.0",
+      "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
+      "dependency_constraints": {
+        "interfaces": ">=0.9,<0.10"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Mock gateway only; no hardware run"
+      ],
+      "evidence_references": [
+        "recipes/piper-fixed-cell-transfer.yaml"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-benchmark",
+      "repository_version": "0.2.0",
+      "git_tag": null,
+      "commit_sha": "e1b487aa4c0cda132adf55c8228e751afbaa4d17",
+      "contract_version": null,
+      "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
+      "dependency_constraints": {},
+      "validation_status": "partially_verified",
+      "supported_devices": [],
+      "supported_scenarios": [
+        "fixed_cell_transfer"
+      ],
+      "known_limitations": [
+        "Offline mock classification/counting only; no hardware evidence"
+      ],
+      "evidence_references": [
+        "benchmarks/suites/fixed-cell-transfer-v1.yaml",
+        "tests/fixtures/fixed_cell_transfer"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    },
+    {
+      "repository": "jcheng-studio",
+      "repository_version": "1.0.0",
+      "git_tag": null,
+      "commit_sha": "fef50a69fa56951d870ef5db6ea368f2736cb3f4",
+      "contract_version": "0.9.0",
+      "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
+      "dependency_constraints": {
+        "interfaces": ">=0.9,<0.10"
+      },
+      "validation_status": "partially_verified",
+      "supported_devices": [
+        "agilex.piper-x"
+      ],
+      "supported_scenarios": [],
+      "known_limitations": [
+        "Not modified in this candidate; studio offline full check pending; operator-path P0 status pending E09"
+      ],
+      "evidence_references": [
+        "evidence/20261216_piper_replay_v013_hardware_acceptance"
+      ],
+      "deployment_readiness": "not_ready",
+      "rollback_reference": null
+    }
+  ],
+  "validation_summary": {
+    "status": "partially_verified",
+    "offline_verified": true,
+    "integration_verified": false,
+    "hardware_verified": false,
+    "notes": [
+      "Draft candidate: commit_sha values bind the open draft PR heads for the five changed repositories",
+      "Offline PiPER fixed-cell mock integration entry passed locally; formal E09/E10/E11 and independent QA pending"
+    ]
+  },
+  "known_limitations": [
+    "This is a review draft bound to open draft PR commits; changes are not merged",
+    "No site admission, stop special test, formal supervised batch or independent QA yet",
+    "jcheng-studio offline check and P0 operator-path decision pending"
+  ],
+  "evidence_references": [
+    {
+      "repository": ".github",
+      "path": "dev/piper-fixed-cell-offline.sh",
+      "kind": "offline"
+    },
+    {
+      "repository": "jcheng-benchmark",
+      "path": "benchmarks/suites/fixed-cell-transfer-v1.yaml",
+      "kind": "mock"
+    }
+  ]
+}

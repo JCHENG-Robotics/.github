@@ -37,6 +37,7 @@ version.
 
 | Ecosystem version | Channel | Date | Status |
 |---|---|---|---|
+| `0.4.0-rc.1` | release-candidate | 2026-12-17 | Candidate scope per summary; every entry partially verified, deployment NOT ready; no tag or GitHub Release |
 | `0.3.0-rc.1` | release-candidate | 2026-12-03 | Partially verified; deployment NOT ready |
 
 There is **no stable ecosystem release** and **no v1.0**. The ecosystem has no
@@ -49,7 +50,7 @@ production claim.
 python3 - <<'PY'
 import json, jsonschema
 schema = json.load(open("releases/schema/ecosystem-release.v1.schema.json"))
-data = json.load(open("releases/ecosystem-0.3.0-rc.1.json"))
+data = json.load(open("releases/ecosystem-0.4.0-rc.1.json"))
 jsonschema.validate(data, schema)
 print("valid")
 PY
@@ -59,7 +60,7 @@ Semantic verification (commit SHA, tag, contract hash, evidence paths) is
 performed by `jcheng-ops`:
 
 ```bash
-python3 -m engineering release verify --manifest releases/ecosystem-0.3.0-rc.1.json
+python3 -m engineering release verify --manifest releases/ecosystem-0.4.0-rc.1.json
 ```
 
 The verifier is read-only. It never creates a tag, a GitHub Release or a push.

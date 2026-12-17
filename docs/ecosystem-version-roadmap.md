@@ -1,17 +1,17 @@
 # Ecosystem version roadmap (candidate)
 
 Status: **candidate**, not a commitment. This revises the 0.1.0–1.0.0 proposal
-against the actual 2026-12-16 evidence. It does not create or back-date any
+against the actual 2026-12-17 evidence. It does not create or back-date any
 historical release.
 
 ## 1. Assessment of the proposed route
 
-| Version | Proposed goal | Actual state (2026-12-16) | Verdict |
+| Version | Proposed goal | Actual state (2026-12-17) | Verdict |
 |---|---|---|---|
 | 0.1.0 | Architecture and module split | Complete: L0–L4 split, repo taxonomy, design record | **Achieved** (no manifest existed) |
 | 0.2.0 | Unified contracts and offline integration | Complete: Baseline 1 offline integration; Baseline 1 froze interfaces `426f3713` at contract 0.2.0, while current main is at 0.9.0 (tagged) | **Achieved** (recorded as Baseline 1) |
-| 0.3.0 | Initial hardware integration and data loop | Partial: single-trial PiPER pick/place, five SERVO sessions, one fused run; data loop mock only | **In progress → `0.3.0-rc.1`** |
-| 0.4.0 | Reproducible real-machine task loop and cross-repo baseline | Not met: one pass and one failed tray retry; no repeatability; no independent cross-repo QA | **Blocked** |
+| 0.3.0 | Initial hardware integration and data loop | Partial: single-trial PiPER pick/place, five SERVO sessions, one fused run; data loop mock only | **Recorded as `0.3.0-rc.1`** |
+| 0.4.0 | Reproducible real-machine task loop and cross-repo baseline | Candidate `0.4.0-rc.1` recorded: E08 mock integration, E09 site admission, E10 stop test, E11 10/10 single-session supervised batch; no independent metrology/QA, no multi-session repeatability, deployment not ready | **Candidate recorded; not stable** |
 | 0.5.0 | Multi-device, multi-scenario adaptation | Not met: 3 declared scenarios, 0 scenario results; devices offline | **Planned** |
 | 0.6.0 | Data, learning, training, evaluation, deployment loop | Not met: learning mock only; M2 benchmark inconclusive | **Planned** |
 | 0.7.0 | Mobile manipulation and complex orchestration | Deferred: mobile dormant, P7 | **Deferred** |
@@ -58,6 +58,25 @@ records the gap instead of fabricating history.
   fixture diagnostic, System HTTP holder binding, Learning row/session mapping
   provenance, and Simulation doc sync) adds no hardware or motion result and
   does not change the `0.3.0-rc.1` candidate or its exit criteria.
+
+### 0.4.0-rc.1 — Candidate recorded (2026-12-17)
+
+- Manifest: [`releases/ecosystem-0.4.0-rc.1.json`](../releases/ecosystem-0.4.0-rc.1.json);
+  channel `release-candidate`; eight repository entries bound to merged
+  default-branch commits; interfaces v0.9.0. The summary declares offline,
+  integration and hardware verification for the candidate scope, but every
+  entry is `partially_verified` and `deployment_readiness: not_ready`
+  (`jcheng-interfaces`: `not_applicable`). There is no stable release, tag or
+  GitHub Release; reviewer sign-off is pending.
+- Evidence scope: E08 mock-only offline entry; E09 site admission
+  (provisional identifiers/tolerances; hand-eye 1.1 mm / 0.23 deg; table plane
+  RMS 2.05 mm); E10 stop test (N=10, max 30.66 ms / p95 29.81 ms vs 100 ms
+  bound, post-stop displacement <=0.03 deg); E11 formal supervised batch
+  (10/10 slot->tape, DexHand camera second view). E09–E11 are single-session
+  L5 site results with settle override 0.8 deg, 0 N touch force, no independent
+  metrology and no certified e-stop/brake/self-collision model.
+- Offline progress through 2026-12-16 remains recorded above and does not change
+  the candidate.
 
 ### 0.4.0 — Reproducible task loop
 
@@ -110,8 +129,11 @@ records the gap instead of fabricating history.
 
 ## 4. Current recommendation
 
-- Record `0.3.0-rc.1` now as a **release candidate** with partial validation.
+- Keep `0.3.0-rc.1` as the first candidate record and `0.4.0-rc.1` as the
+  current **release-candidate** record with candidate-scope evidence.
 - Do **not** record 0.2.0 retroactively.
-- Do **not** promote to `stable` until 0.4.0 exit criteria are met.
+- Do **not** promote to `stable` until 0.4.0 exit criteria are met, including
+  independent QA/metrology and multi-session repeatability; deployment remains
+  not ready.
 - Keep repository versions independent; the next repository bumps are listed in
   the REVR-01 version plan, not forced by the ecosystem version.

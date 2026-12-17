@@ -1,6 +1,6 @@
 # Evidence and status
 
-> Status: **v1.3** as of 2026-12-06. English canonical.
+> Status: **v1.4** as of 2026-12-17. English canonical.
 > This document defines how claims in the organization profile are read. It does
 > not replace a repository-level `ACCEPTANCE.md`, a signed tag or an evidence
 > bundle. Where this summary and an evidence bundle disagree, the bundle wins.
@@ -367,12 +367,28 @@ These records are offline or read-only; none adds hardware or motion evidence.
 | System HTTP holder binding | Missing holder bound from `lease_id`; explicit mismatch rejected | L1 offline; no hardware/DDS run |
 | Learning row mapping / session mapping | Source rows, PTS, provenance preserved; pinned session mapping verified | L1 offline; no training or physical-timing claim |
 
+### 6.9 2026-12-17 progress: 0.4.0-rc.1 candidate and PiPER fixed-cell site evidence
+
+- **Candidate manifest.** [`releases/ecosystem-0.4.0-rc.1.json`](../releases/ecosystem-0.4.0-rc.1.json) records a release-candidate combination of eight repositories bound to merged default-branch commits with `jcheng-interfaces` v0.9.0 (`0dc7f73`, contract hash `sha256:e2688e93…`). Its `validation_summary` declares offline, integration and hardware verification for the candidate scope, but every repository entry is `validation_status: partially_verified` and `deployment_readiness: not_ready` (`jcheng-interfaces`: `not_applicable`). There is no stable release, tag or GitHub Release for `0.4.0-rc.1`; reviewer sign-off is pending.
+- **E08 offline entry.** [`dev/piper-fixed-cell-offline.sh`](../dev/piper-fixed-cell-offline.sh) is a mock-only offline acceptance entry that validates candidate SHAs, contract hash and mode before running Devices, Scenarios, Applications and Benchmark offline. It refuses hardware-looking environments.
+- **E09 site admission.** Site arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); hand-eye spread 1.1 mm / 0.23 deg, D435i base extrinsic and table plane RMS 2.05 mm. Identifiers, tolerances and uncertainty are owner/QA-signed on 2026-12-17 and provisional; formal reference measurement remains pending. DexHand021 S-T is not in the candidate devices commit and is outside the 0.9.0 gateway contract (site CAN FD bridge).
+- **E10 stop special test.** N=10 supervised trials; `ui_to_physical_stop` max 30.66 ms / p95 29.81 ms against a 100 ms bound; post-stop displacement <=0.03 deg. Single-session site evidence; no certified e-stop, brake or self-collision model.
+- **E11 formal supervised batch.** N=10, 10/10 success (slot->tape), `edge_only`/`slipped`/`unknown`/`safety_abort` = 0; second view DexHand camera (not Studio); settle tolerance override 0.8 deg; touch force stayed 0 N so the 2.5 N touch loop was unavailable (deep grasp + stall hold used). Adjudication is single-session and not an independent metrology reference. The draft `jcheng-applications` recipe was not used on hardware.
+
+| Item | Result | Level / reading |
+|---|---|---|
+| 0.4.0-rc.1 candidate manifest | 8 repositories; release-candidate; entry status partially verified; deployment not ready; no stable release | L0 record; not a signed acceptance |
+| E08 fixed-cell offline entry | Mock-only validation of SHAs, contract hash and mode; offline CLI chain | L0–L2; no device, DDS or motion |
+| E09 site admission | Provisional identifiers, calibration and tolerances | L5 supervised site; formal reference measurement pending |
+| E10 stop special test | N=10; max 30.66 ms / p95 29.81 ms vs 100 ms; drift <=0.03 deg | L5, single session; no certified safety stop |
+| E11 formal batch | N=10; 10/10 slot->tape; zero failure taxonomy outcomes; DexHand camera second view | L5, single session; provisional tolerances; not independent metrology |
+
 ## 7. Capability evidence levels
 
 | Repository | Version | Strongest evidence | Status |
 |---|---|---|---|
 | `jcheng-manipulation` | 1.0.0 | L5 full G8; paired trials; frozen | Frozen baseline |
-| `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run); 20 Hz servo stream offline | Experimental; scoped hardware |
+| `jcheng-system` | 0.3.0 | L5 M4/M5.2/S13/S17 on ArmPi; PiPER P2 read-only + supervised P3 evidence (one pick/place pass, failed tray retry, 10/10 hovers, five `SERVO` sessions, one fused run); 2026-12-17 single-session site E10 stop test and E11 batch; 20 Hz servo stream offline | Experimental; scoped hardware |
 | `jcheng-interfaces` | 0.9.0 | v0.9.0 tagged (skill consumer data contract), after v0.8.0 (safety generations/stop kinds); system/studio/applications/teleop/skills pin it; v0.2.0 signed ArmPi pin | Verified contract; migration |
 | `jcheng-perception` | 0.2.0 | One dual-view run; depth target; pose tracker and 10 Hz shadow run; wrist j4 extension; offline tray benchmark (P1 not met) | Experimental; partial |
 | `jcheng-mobile` | 0.2.0 | Static `/scan`, `/odom`, `/map`, Nav2 lifecycle and planner-only on the Orin; Jazzy Nav2 migration; measured mount/footprint; collision_monitor self-occluded | Experimental; static only |
@@ -382,7 +398,7 @@ These records are offline or read-only; none adds hardware or motion evidence.
 | `jcheng-skills` | 0.1.0 candidate | 6 skills; 1 mock provider; 3 mock bindings; 8 schemas; 145 tests; no runtime edge | Experimental; offline, admission pending |
 | `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline validation; 12-01 task record | Experimental; offline |
 | `jcheng-simulation` | 0.2.0 | Domain 43; mock verified, Gazebo partial; PiPER X MuJoCo pipeline post-tag | Experimental; offline |
-| `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed | Experimental; partial hardware |
+| `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed; offline full check on candidate `fef50a69` | Experimental; partial hardware |
 | `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | Experimental; no hardware |
 | `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | Inconclusive |
 | `jcheng-ops` | 0.1.0 | Guards installed; Engineering Ops M1.2 evidence plane; watchdog never fired | Deployed; legacy |

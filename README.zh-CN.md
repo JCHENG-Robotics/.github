@@ -8,6 +8,16 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-17）
+
+- **0.4.0-rc.1 候选清单。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75)、[#76](https://github.com/JCHENG-Robotics/.github/pull/76) 与 [#77](https://github.com/JCHENG-Robotics/.github/pull/77) 增加 8 个仓库的候选清单 [`releases/ecosystem-0.4.0-rc.1.json`](releases/ecosystem-0.4.0-rc.1.json)（渠道 `release-candidate`，schema 校验通过），绑定已合并的默认分支提交，契约固定为 `jcheng-interfaces` v0.9.0。清单汇总声明候选范围的离线、集成与硬件验证，但每个仓库条目的 `validation_status` 均为 `partially_verified`，`deployment_readiness` 为 `not_ready`（`jcheng-interfaces` 为 `not_applicable`）。它不是稳定发布；没有为其发布标签或 GitHub Release，复审签署仍待完成。
+- **PiPER 固定单元离线入口（E08）。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75) 增加 [`dev/piper-fixed-cell-offline.sh`](dev/piper-fixed-cell-offline.sh)，这是仅 mock 的离线验收入口：先校验候选提交 SHA、契约哈希与 mock 模式，再离线运行 Devices、Scenarios、Applications 与 Benchmark。它会拒绝类硬件环境，不发出运动、设备或 DDS 指令。
+- **E09 现场准入。** [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76) 记录 PiPER 固定单元现场准入：机械臂 H-V1.2-1 / S-V1.9-1，DexHand 固件 27143（board id 1）；手眼离散度 1.1 mm / 0.23 deg、D435i 基座外参、桌面平面 RMS 2.05 mm。标识、容差与不确定度由所有者/QA 于 2026-12-17 临时签署；正式参考测量仍待完成。现场末端 DexHand021 S-T 不在候选 devices 提交中，也不属于 0.9.0 网关契约；通过现场 CAN FD 桥驱动。
+- **E10 停止专项测试与 E11 正式批次。** [.github #77](https://github.com/JCHENG-Robotics/.github/pull/77) 将受监督现场硬件结果绑定到候选：E10 记录 10 次停止试验，`ui_to_physical_stop` 最大 30.66 ms / p95 29.81 ms（界限 100 ms），停止后位移 <=0.03 deg；E11 记录 10/10 成功（slot->tape），`edge_only`/`slipped`/`unknown`/`safety_abort` = 0，第二视角为 DexHand 相机（非 Studio）。这些是单次会话、受监督的 L5 现场结果：判定不是独立计量参考，容差为临时值，settle 容差覆盖为 0.8 deg，接触力保持 0 N，因此 2.5 N 接触闭环不可用（改用深抓 + 堵转保持），且不存在经认证的急停、抱闸或自碰撞模型。`jcheng-applications` 草案配方仍为占位目标，未用于硬件。
+- **Studio 离线检查。** Studio 离线完整检查在候选提交 `fef50a69` 上通过（OFFLINE VERIFICATION OK，8 步；日志 sha256 `d32096be…`）；仅为离线验证。候选清单为 Studio 记录 `fef50a69`。
+
+部署仍为 **未就绪**，无稳定生态版本；契约固定版本与 2026-12-11 相同（interfaces v0.9.0；system/studio/applications/teleop/skills 为 `>=0.9,<0.10`；mobile v0.8.0；learning v0.5.0；devices/scenarios/simulation v0.3.0；ArmPi 签名固定 v0.2.0）。复审签署仍待完成；按日期的机器可读快照为 `acceptance/ecosystem-2026-12-17.json`。
+
 ## 主线进展（2026-12-16）
 
 - **Studio v0.13.0 与受监督回放。** [Studio v0.13.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v0.13.0) 已于 2026-12-16 发布。首次预检失败后，[Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) 在 v0.9.0 网关上记录了一次 PiPER X 单从臂受监督会话。一次 8 秒回放完成并经总线确认，另一次运行由软件停止中止。物理急停、夹爪或负载及 UNKNOWN 恢复仍待验证，生态生产部署仍未就绪。
@@ -60,7 +70,7 @@
 
 技能消费数据契约 v1 已获接受，接口 [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) 已打附注标签（0dc7f73，sha256:e2688e93…）。System、Studio、Applications、Teleop 和 Skills 主线已固定到该版本。Mobile 的 [#13](https://github.com/JCHENG-Robotics/jcheng-mobile/pull/13) 仅改动变更日志，清单仍固定为 v0.8.0（intent_source）。Learning 保持 v0.5.0，Devices、Scenarios 和 Simulation 保持 v0.3.0，Perception 保持豁免。ArmPi 仍使用签名部署契约 v0.2.0。
 
-[OCU 第一代报告](docs/programs/OCU-20261206-G1.md)记录离线证据及其限制。[DTC 报告](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md)记录 MuJoCo 结果与 Isaac Sim 启动阻塞。[托盘盲测报告](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。Skills 主线为未打标签的离线 v0.2.0 候选版。生态候选版 0.3.0-rc.1 仍为部分验证，部署未就绪。
+[OCU 第一代报告](docs/programs/OCU-20261206-G1.md)记录离线证据及其限制。[DTC 报告](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/3940049/docs/DTC-20261206-G1-REPORT.md)记录 MuJoCo 结果与 Isaac Sim 启动阻塞。[托盘盲测报告](https://github.com/JCHENG-Robotics/jcheng-research/blob/bf48214/experiments/20261207-piper-tray-acceptance/result.md)暂无可评分的正式盲测试次。Skills 主线为未打标签的离线 v0.2.0 候选版。截至 2026-12-07 同步，生态候选版 0.3.0-rc.1 仍为部分验证，部署未就绪。
 
 ## 生态进展（2026-12-06）
 
@@ -311,11 +321,16 @@
 | [ROADMAP.md](ROADMAP.md) | 生态里程碑 M0–M8、Baseline 1 与当前状态 |
 | [CHANGELOG.md](CHANGELOG.md) | 生态级变更记录 |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | 生态级验收状态与证据 |
-| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | 生态候选发布清单（机器可读） |
+| [releases/ecosystem-0.4.0-rc.1.json](releases/ecosystem-0.4.0-rc.1.json) | 生态候选发布清单 0.4.0-rc.1（机器可读） |
+| [releases/ecosystem-0.3.0-rc.1.json](releases/ecosystem-0.3.0-rc.1.json) | 上一版生态候选发布清单 0.3.0-rc.1（历史） |
 | [docs/release-management-policy.md](docs/release-management-policy.md) | 仓库发布规则与生态发布登记册 |
 | [docs/ecosystem-version-roadmap.md](docs/ecosystem-version-roadmap.md) | 候选生态 0.2.0–1.0.0 路线 |
 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) | 声明的契约与 system-API 兼容性 |
-| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | 2026-12-06 机器可读验收快照（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-17.json](acceptance/ecosystem-2026-12-17.json) | 2026-12-17 机器可读验收快照（schema v1；reviewer pending） |
+| [acceptance/ecosystem-2026-12-16.json](acceptance/ecosystem-2026-12-16.json) | 上一版机器可读验收（历史） |
+| [acceptance/ecosystem-2026-12-11.json](acceptance/ecosystem-2026-12-11.json) | 上一版机器可读验收（历史） |
+| [acceptance/ecosystem-2026-12-10.json](acceptance/ecosystem-2026-12-10.json) | 上一版机器可读验收（历史） |
+| [acceptance/ecosystem-2026-12-06.json](acceptance/ecosystem-2026-12-06.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-12-03.json](acceptance/ecosystem-2026-12-03.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-12-02.json](acceptance/ecosystem-2026-12-02.json) | 上一版机器可读验收（历史） |
 | [acceptance/ecosystem-2026-11-30.json](acceptance/ecosystem-2026-11-30.json) | 上一版机器可读验收（历史） |

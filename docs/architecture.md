@@ -68,8 +68,10 @@ and skills pin v0.9.0; learning pins v0.5.0; mobile pins v0.8.0; devices, scenar
 simulation remain on v0.3.0 (`8bc92d18…`); perception keeps its waiver. The
 signed v0.2.0 pin (`afca22…`) remains the ArmPi deployment contract. On
 2026-12-03 `pyproject.toml` was reconciled to 0.8.0 (no hash change) and the
-ecosystem recorded candidate `0.3.0-rc.1` plus release-candidate tags; the
-registry records versions, it does not grant runtime authority. A version
+ecosystem recorded candidate `0.3.0-rc.1` plus release-candidate tags; on
+2026-12-17 the current candidate `0.4.0-rc.1` was recorded (eight repositories,
+release-candidate, deployment not ready). The registry records versions; it
+does not grant runtime authority. A version
 declaration is not evidence of P1 completion until the gates and migration
 record are updated.
 
@@ -150,7 +152,7 @@ read-only** and **supervised P3 evidence** (one single-trial pick/place pass, a
 failed tray retry, 10/10 hovers, five `SERVO` sessions and one fused run), but
 **no production motion authority**. AR5 has a read-only xCore joint-state probe
 and an opt-in RT backend with one 1 s hold; it stays behind the identity gate and
-has no motion authority. [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) also records a supervised PiPER X single-arm replay and software stop on December 16. See [`platform-transition.md`](platform-transition.md).
+has no motion authority. [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) also records a supervised PiPER X single-arm replay and software stop on December 16. [.github #77](https://github.com/JCHENG-Robotics/.github/pull/77) binds 2026-12-17 single-session site E10 stop test and E11 formal batch results to the `0.4.0-rc.1` release-candidate manifest; every entry remains partially verified with deployment not ready. See [`platform-transition.md`](platform-transition.md).
 
 ## 6. Planes outside the runtime
 

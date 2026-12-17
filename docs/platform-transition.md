@@ -1,9 +1,24 @@
 # Platform transition — ArmPi Ultra to the fixed PiPER cell
 
-> Status: **approved 2026-11-28; progress note 2026-12-16.** English canonical.
+> Status: **approved 2026-11-28; progress note 2026-12-17.** English canonical.
 > This is a public summary of the approved platform-pivot record and ADR-0007.
 > It records decisions; it does not change controls, contracts, deployment units
 > or evidence. The source record remains authoritative.
+>
+> **Progress note (2026-12-17).** The ecosystem recorded the `0.4.0-rc.1`
+> release-candidate manifest (eight repositories bound to merged commits;
+> every entry partially verified and deployment not ready; no stable release,
+> tag or GitHub Release). It adds the E08 mock-only PiPER fixed-cell offline
+> entry, the E09 site admission (arm H-V1.2-1 / S-V1.9-1, DexHand firmware
+> 27143; hand-eye 1.1 mm / 0.23 deg, D435i base extrinsic, table plane RMS
+> 2.05 mm; provisional identifiers/tolerances), the E10 supervised stop special
+> test (N=10, `ui_to_physical_stop` max 30.66 ms / p95 29.81 ms vs 100 ms bound,
+> post-stop displacement <=0.03 deg) and the E11 formal supervised batch (10/10
+> slot->tape, zero failure outcomes, DexHand camera second view). E09–E11 are
+> single-session L5 site results with provisional tolerances, settle override
+> 0.8 deg, 0 N touch force, no independent metrology and no certified
+> e-stop/brake/self-collision model; DexHand021 S-T is outside the 0.9.0 gateway
+> contract and is driven via the site CAN FD bridge. Deployment is **not ready**.
 >
 > **Progress note (2026-12-16).** Studio #65/#66 brought a browser-based LAN
 > workbench into Studio main and #64 retired desktop package entry points on
@@ -91,7 +106,7 @@ continue to evolve. `jcheng-manipulation` stays `Frozen` at `v1.0.0`.
 | `jcheng-system/deploy/armpi-ultra/` | Frozen banner | Files and image lock retained |
 | `jcheng-ops` ArmPi probes | `legacy` | No new installs |
 | `jcheng-mobile` | `Experimental`, dormant | No chassis work in P0–P6; P7 is deferred |
-| PiPER X | **P2 read-only + supervised P3 evidence** | Two CAN channels; leader read-only; one single-trial pick/place pass, a failed tray retry, 10/10 hovers and a clean `JOINT_STEP` recorded; five `SERVO` sessions and one fused run; 20 Hz servo stream and wrist j4 extension offline only |
+| PiPER X | **P2 read-only + supervised P3 evidence** | Two CAN channels; leader read-only; one single-trial pick/place pass, a failed tray retry, 10/10 hovers and a clean `JOINT_STEP` recorded; five `SERVO` sessions and one fused run; 20 Hz servo stream and wrist j4 extension offline only; 2026-12-17 E09 site admission, E10 stop special test (max 30.66 ms / p95 29.81 ms) and E11 formal batch (10/10) are single-session supervised site results with provisional tolerances; deployment not ready |
 | AR5 | **Read-only xCore probe / identity gate** | No realtime slice, URDF qualification, calibration or motion before P4/P5 |
 
 ## 3. What the ArmPi freeze retains

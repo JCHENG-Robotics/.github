@@ -4,8 +4,8 @@
   "release_date": "2026-12-17",
   "channel": "release-candidate",
   "generated_from": {
-    "source": "E08 draft (eco-v1 execution)",
-    "audited_at": "2026-12-17T03:30:00Z",
+    "source": "E08 offline integration + E09 site binding (eco-v1 execution)",
+    "audited_at": "2026-12-17T06:45:00Z",
     "git_baseline": "remote-default",
     "predecessor": "releases/ecosystem-0.3.0-rc.1.json"
   },
@@ -22,8 +22,8 @@
       "supported_devices": [],
       "supported_scenarios": [],
       "known_limitations": [
-        "Draft 0.4.0 candidate; repository source at origin/main, v0.9.0 tag commit is 0dc7f730924fd0a92d8033868240e20337dced95",
-        "commit_sha resolves v0.9.0 tag; source manifest hash matches current main"
+        "0.4.0 candidate; v0.9.0 tag commit 0dc7f730924fd0a92d8033868240e20337dced95",
+        "contract_hash recomputed from the v0.9.0 tree and manifest verified (no diff) on 2026-12-17"
       ],
       "evidence_references": [
         "interface_manifest.json"
@@ -48,8 +48,8 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Device profile verification unverified; gripper stroke/force and site camera pending E09",
-        "Uncommitted draft deltas in isolated worktrees are not part of this SHA"
+        "Candidate registry declares PiPER X and AGX gripper; the site end effector is DexHand021 S-T (dexrobot.dexhand021s profile recorded on devices branch, not yet in this candidate commit)",
+        "E09 site measured: arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); calibrated hashes are in the E09 site admission record"
       ],
       "evidence_references": [
         "registry/devices/agilex.piper-x.yaml",
@@ -62,17 +62,17 @@
       "repository": "jcheng-scenarios",
       "repository_version": "0.1.1",
       "git_tag": null,
-      "commit_sha": "36598d193e9564b2bb045b94126306afd9091623",
+      "commit_sha": "76f7458b9b8ff6b01a231ff4048fcb7519bc2679",
       "contract_version": null,
       "contract_hash": "sha256:8bc92d18a503ec54db443596eec232b5117f4c6d510f7493d4e107b93a5d3358",
       "dependency_constraints": {},
-      "validation_status": "unverified",
+      "validation_status": "partially_verified",
       "supported_devices": [],
       "supported_scenarios": [
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Site thresholds and identifiers unknown"
+        "Scenario is device-independent and writes no thresholds; E09 site identifiers and provisional tolerances are in the site admission record"
       ],
       "evidence_references": [
         "scenarios/fixed_cell_transfer"
@@ -84,17 +84,17 @@
       "repository": "jcheng-perception",
       "repository_version": "0.2.0",
       "git_tag": null,
-      "commit_sha": "2ad10498c1029f0809492b96bd5a03f93627b372",
+      "commit_sha": "d2964497164312fa0ac03204645f26b3f73ee6ef",
       "contract_version": null,
       "contract_hash": null,
       "dependency_constraints": {},
-      "validation_status": "unverified",
+      "validation_status": "partially_verified",
       "supported_devices": [],
       "supported_scenarios": [
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Site calibration and tolerances pending E09"
+        "E09 site calibration: hand-eye 1.1 mm / 0.23 deg spread, D435i base extrinsic, table plane RMS 2.05 mm; formal reference measurement still pending"
       ],
       "evidence_references": [
         "scripts/seat_witness.py"
@@ -106,7 +106,7 @@
       "repository": "jcheng-system",
       "repository_version": "0.3.0",
       "git_tag": null,
-      "commit_sha": "e60139928706c136e567be364c7cd6826a4469d5",
+      "commit_sha": "4cb8fcf2c2b3964597ad15afcb8afd9159bab47f",
       "contract_version": "0.9.0",
       "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
       "dependency_constraints": {
@@ -121,7 +121,9 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Offline regression only; no hardware stop/acceptance batch in this candidate"
+        "E09 deployed interfaces 0.9.0 PiPER gateway on 127.0.0.1:8769 from this commit (contract e2688e93, DISARMED)",
+        "0.9.0 gateway serves the PiPER arm only; DexHand021 S-T is not exposed by the gateway contract",
+        "Offline regression + E09 field calibration only; formal stop special test and supervised batch pending E10/E11"
       ],
       "evidence_references": [
         "scripts/stop_measurement.py",
@@ -134,7 +136,7 @@
       "repository": "jcheng-applications",
       "repository_version": "0.2.0",
       "git_tag": null,
-      "commit_sha": "1429b50a97509116ffac93487bc0f9257f659ad1",
+      "commit_sha": "a0d461a481f938e69612c136bd4642c139d994af",
       "contract_version": "0.9.0",
       "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
       "dependency_constraints": {
@@ -146,7 +148,7 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Mock gateway only; no hardware run"
+        "Mock gateway only; no formal hardware batch in this candidate"
       ],
       "evidence_references": [
         "recipes/piper-fixed-cell-transfer.yaml"
@@ -158,7 +160,7 @@
       "repository": "jcheng-benchmark",
       "repository_version": "0.2.0",
       "git_tag": null,
-      "commit_sha": "e1b487aa4c0cda132adf55c8228e751afbaa4d17",
+      "commit_sha": "cc1876b1c0e54e55a41e69d438c8f41deb17e7d5",
       "contract_version": null,
       "contract_hash": "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f",
       "dependency_constraints": {},
@@ -168,7 +170,8 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Offline mock classification/counting only; no hardware evidence"
+        "Offline mock classification/counting only; no hardware batch evidence",
+        "Performance bound 0.9 (N=10, min_success=9) signed provisionally in the E09 site admission record"
       ],
       "evidence_references": [
         "benchmarks/suites/fixed-cell-transfer-v1.yaml",
@@ -193,7 +196,8 @@
       ],
       "supported_scenarios": [],
       "known_limitations": [
-        "Not modified in this candidate; studio offline full check pending; operator-path P0 status pending E09"
+        "Studio offline full check passed on this commit on 2026-12-17 (OFFLINE VERIFICATION OK, 8 steps; log sha256 d32096be...)",
+        "Owner confirmed Studio is not the sole operator observation path; no P0 escalation"
       ],
       "evidence_references": [
         "evidence/20261216_piper_replay_v013_hardware_acceptance"
@@ -205,17 +209,20 @@
   "validation_summary": {
     "status": "partially_verified",
     "offline_verified": true,
-    "integration_verified": false,
+    "integration_verified": true,
     "hardware_verified": false,
     "notes": [
-      "Draft candidate: commit_sha values bind the open draft PR heads for the five changed repositories",
-      "Offline PiPER fixed-cell mock integration entry passed locally; formal E09/E10/E11 and independent QA pending"
+      "Candidate commit_sha values bind the merged default-branch commits after PRs #16/#30/#92/#171/#40/#75 (2026-12-17)",
+      "E08 cross-repository mock integration passed; E09 site admission filled 2026-12-17 (tolerances/identifiers provisional per owner instruction)",
+      "jcheng-studio offline full check passed on candidate commit fef50a6",
+      "No E10 stop special test, supervised batch or production acceptance yet"
     ]
   },
   "known_limitations": [
-    "This is a review draft bound to open draft PR commits; changes are not merged",
-    "No site admission, stop special test, formal supervised batch or independent QA yet",
-    "jcheng-studio offline check and P0 operator-path decision pending"
+    "Formal stop special test (E10), pilot and supervised batch (E11) are not run",
+    "E09 tolerances, measurement uncertainty and task identifiers are provisional and signed by owner/QA on 2026-12-17",
+    "DexHand021 S-T end effector is not part of the 0.9.0 gateway contract; gateway covers the PiPER arm only",
+    "jcheng-devices candidate commit does not include the DexHand021 S-T profile update"
   ],
   "evidence_references": [
     {

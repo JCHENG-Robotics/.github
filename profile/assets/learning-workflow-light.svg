@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc"><title id="title">Data collection and robot learning workflow</title><desc id="desc">Teach capture, dataset contract, LeRobot import/export with optional offline dataset QC, offline training, policy artifact and a system-gated intent. No policy has run on hardware.</desc><style>text{font-family:Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;} .mono{font-family:"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc"><title id="title">Data collection and robot learning workflow</title><desc id="desc">Teach capture, dataset contract, LeRobot import/export with pinned PiPER session mapping and pending training admission, offline training, policy artifact and a system-gated intent. No policy has run on hardware.</desc><style>text{font-family:Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;} .mono{font-family:"JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;}</style>
 <rect x="0" y="0" width="1600" height="760" rx="8" fill="#FFFFFF" opacity="1.0"/>
 <line x1="0" y1="0" x2="0" y2="760" stroke="#E7ECF2" stroke-width="1" opacity="0.14"/>
 <line x1="80" y1="0" x2="80" y2="760" stroke="#E7ECF2" stroke-width="1" opacity="0.14"/>
@@ -105,7 +105,7 @@
 <text x="506" y="444" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">public data, read-only adapters</text>
 <text x="506" y="464" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">PushT 206 eps / 25,650 frames</text>
 <text x="506" y="480" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">SO-101 50 eps / 11,939 frames</text>
-<text x="506" y="496" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Optional QC: export approved episodes</text>
+<text x="506" y="496" font-size="9" fill="#5A6675" font-weight="400" text-anchor="start" class="mono" opacity="1.0">PiPER v3: pinned session mapping</text>
 <rect x="774" y="416" width="73" height="18" rx="9.0" fill="#E6F4EA" opacity="1.0"/>
 <text x="782" y="428.06" font-size="8.5" fill="#1A7F37" font-weight="600" text-anchor="start" class="mono" letter-spacing="0.4" opacity="1.0">M1 VERIFIED</text>
 <rect x="1184" y="402" width="352" height="150" rx="10" fill="#E8F0FF" stroke="#1F5FE0" stroke-width="1.6" opacity="1.0"/>
@@ -116,10 +116,11 @@
 <text x="1200" y="497.11" font-size="9.3" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">stop latch remain the only path to the</text>
 <text x="1200" y="509.665" font-size="9.3" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">bridge.</text>
 <text x="1200" y="530" font-size="9" fill="#1F5FE0" font-weight="400" text-anchor="start" class="mono" opacity="1.0">jcheng-system  ·  ExecuteMotion</text>
-<rect x="64" y="580" width="1472" height="90" rx="10" fill="#FDE8E6" stroke="#B42318" stroke-width="1.2" opacity="1.0"/>
-<text x="84" y="606" font-size="10" fill="#B42318" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">CURRENT REALITY</text>
+<rect x="64" y="580" width="1472" height="112" rx="10" fill="#FDE8E6" stroke="#B42318" stroke-width="1.2" opacity="1.0"/>
+<text x="84" y="606" font-size="10" fill="#B42318" font-weight="700" text-anchor="start" class="mono" letter-spacing="1.4" opacity="1.0">EVIDENCE AND TRAINING STATUS</text>
 <text x="84" y="632" font-size="12" fill="#0F1720" font-weight="600" text-anchor="start" opacity="1.0">Own-real PiPER dataset 51 eps / 25,541 frames  ·  M2 SmolVLA checkpoint 008000  ·  benchmark inconclusive</text>
 <text x="84" y="652" font-size="9.5" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">No policy-quality claim; no policy has run on hardware. M3 intent is mock/local; real-robot generalisation is unverified.</text>
+<text x="84" y="675" font-size="9.5" fill="#5A6675" font-weight="400" text-anchor="start" opacity="1.0">Dec 15 offline reimport: 179 historical episodes / 115,989 source rows. Formal training admission remains pending.</text>
 <line x1="48" y1="718" x2="1552" y2="718" stroke="#D5DDE6" stroke-width="1" opacity="1.0"/>
 <text x="48" y="736" font-size="10" fill="#8B97A6" font-weight="400" text-anchor="start" class="mono" opacity="1.0">Sources: jcheng-learning ACCEPTANCE and data inventory · jcheng-teleop capture core · ADR-0007 (leader read-only).</text>
 <text x="1552" y="736" font-size="10" fill="#8B97A6" font-weight="400" text-anchor="end" class="mono" opacity="1.0">JCHENG ROBOTICS  /  LEARNING</text>

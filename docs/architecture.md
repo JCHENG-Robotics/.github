@@ -122,6 +122,8 @@ jcheng-system
         │ measured state (bus / CAN read-back)
 ```
 
+This diagram specifies the approved ecosystem path. [Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69) records a separate local bench workstation. Its authority integration remains under review and is a deployment blocker.
+
 Design consequences:
 
 - **A lease, not a UI session, grants control.** Leases carry scope, priority,
@@ -148,7 +150,7 @@ read-only** and **supervised P3 evidence** (one single-trial pick/place pass, a
 failed tray retry, 10/10 hovers, five `SERVO` sessions and one fused run), but
 **no production motion authority**. AR5 has a read-only xCore joint-state probe
 and an opt-in RT backend with one 1 s hold; it stays behind the identity gate and
-has no motion authority. See [`platform-transition.md`](platform-transition.md).
+has no motion authority. [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) also records a supervised PiPER X single-arm replay and software stop on December 16. See [`platform-transition.md`](platform-transition.md).
 
 ## 6. Planes outside the runtime
 

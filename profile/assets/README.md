@@ -1,6 +1,6 @@
 # Organization profile assets
 
-> Updated 2026-12-13. Architecture, dependencies and roadmap diagrams reflect
+> Updated 2026-12-16. Architecture, dependencies and roadmap diagrams reflect
 > the current contract and platform status. The roadmap records the offline
 > RGB-D replay and the continuing OCM C5 block. The learning diagram includes
 > optional dataset quality review before an approved LeRobot export, with the
@@ -11,6 +11,8 @@
 > scripts, no external fonts and no third-party service. Photographs are either
 > committed with provenance or linked from an owner repository (see §3.1).
 
+The December 16 replay note in the motion and roadmap figures comes from [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81). The learning workflow distinguishes the existing dataset evidence from the later offline reimport in [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78). Historical evidence figures retain their original scope.
+
 ## 1. File map
 
 | File | Size | Purpose |
@@ -19,7 +21,7 @@
 | `banner-zh-light.svg` / `banner-zh-dark.svg` | 1600×460 | Chinese hero |
 | `architecture-light.svg` / `architecture-dark.svg` | 1600×1020 | Five layers, side planes and hardware plane |
 | `dependencies-light.svg` / `dependencies-dark.svg` | 1600×900 | Responsibility clusters, allowed and forbidden edges |
-| `motion-path-light.svg` / `motion-path-dark.svg` | 1600×780 | Single motion authorization path |
+| `motion-path-light.svg` / `motion-path-dark.svg` | 1600×780 | Approved motion path and scoped replay evidence |
 | `evidence-light.svg` / `evidence-dark.svg` | 1080×840 | Frozen-baseline evidence |
 | `learning-workflow-light.svg` / `learning-workflow-dark.svg` | 1600×760 | Data collection and robot learning |
 | `roadmap-light.svg` / `roadmap-dark.svg` | 1600×900 | P0–P7 platform and S0–S8 ore-sorting stages |

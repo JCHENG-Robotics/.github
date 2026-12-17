@@ -34,15 +34,18 @@ Two rules have not changed:
 
 | | |
 |---|---|
-| **One motion authority.** `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
+| **Approved motion authority.** On the ecosystem path, `jcheng-system` owns the lease, safety veto, arbitration, execution and the only hardware publisher. MoveIt plans; the arbiter executes. | **Contract-first.** Interfaces v0.9.0 adds the accepted skill-consumer data contract. The signed ArmPi deployment pin remains v0.2.0. |
 | **Evidence before claims.** The baseline reports its failed 6 mm error-budget bound next to the 3.080 mm empirical mean — a different statistic, not a pass. | **Measured, not assumed.** 14-pose hand–eye calibration (2.94 mm / 0.39°), 0.449 mm RMS repeatability, 1.117 mm backlash, bus-verified motion. |
 | **Platform transition.** ArmPi Ultra was frozen on 2026-11-28. The successor is a fixed-cell PiPER X; the 2026-12-02 supervised evidence includes one single-trial pick/place pass, a failed tray retry, 10/10 hover repeats, a clean `JOINT_STEP`, five `SERVO` sessions and one two-view fused servo run; AR5 has a read-only xCore probe and an opt-in RT backend, and remains gated on six identity facts; mobile is deferred. | **Offline by default.** Devices, scenarios, simulation, learning, benchmark and research declare or measure; they never execute. |
 
 ## Main progress (2026-12-16)
 
-- **Studio LAN workbench clarified.** [.github #72](https://github.com/JCHENG-Robotics/.github/pull/72) records [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) and [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) as a browser-based device, capture and review workbench with a Thor review bridge; the Studio gateway keeps device authority, and [Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) retired desktop package entry points on the historical packaging branch. The lab run issued no physical motion, new recording, conversion or review writes; physical replay and deployment remain unverified.
+- **Studio v0.13.0 and supervised replay.** [Studio v0.13.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v0.13.0) was published on 2026-12-16. [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81) records one supervised PiPER X follower-arm session on the v0.9.0 gateway after the failed preflight. One eight-second replay completed with bus verification. A separate run aborted on the software stop. Physical e-stop, gripper or payload and UNKNOWN recovery remain outside the verified scope. Ecosystem production deployment remains blocked.
+- **Separate bench workstation.** [Studio #69](https://github.com/JCHENG-Robotics/jcheng-studio/pull/69) records PiPER X and DexHand021 S motion on one bench on December 14. Its local motion path remains under ecosystem authority review. [Studio #71](https://github.com/JCHENG-Robotics/jcheng-studio/pull/71) records manual feedback recovery and offline tests of the automatic recovery patch.
+- **Offline PiPER data replay.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) records a same-platform offline reimport of 179 historical episodes. It preserved 115,989 source rows and recovered 4,345 rows. Formal training admission remains pending independent review, calibration binding and action acknowledgement.
+- **Studio LAN workbench clarified.** [.github #72](https://github.com/JCHENG-Robotics/.github/pull/72) records [Studio #65](https://github.com/JCHENG-Robotics/jcheng-studio/pull/65) and [#66](https://github.com/JCHENG-Robotics/jcheng-studio/pull/66) as a browser-based device, capture and review workbench with a Thor review bridge; the Studio gateway keeps device authority, and [Studio #64](https://github.com/JCHENG-Robotics/jcheng-studio/pull/64) retired desktop package entry points on the historical packaging branch. The lab run issued no physical motion, new recording, conversion or review writes; that LAN lab run did not verify physical replay or deployment.
 - **Profile, QC and OCM evidence synced.** [.github #68](https://github.com/JCHENG-Robotics/.github/pull/68) aligns the profile with offline dataset QC and the [RGB-D reserve stress test and fixture-depth diagnostic](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/d050e1e5b023cff7efec913f6e9fb2fcbd78fd41/docs/OCM-C5-FIXTURE-DEPTH-CHECK.md): 520 offline replay combinations, all 13 previously observed reserve exceedances flagged, 40 clean frames passed. C5 stays blocked; physical camera calibration and insertion remain unverified.
-- **System HTTP holder binding.** [System #168](https://github.com/JCHENG-Robotics/jcheng-system/pull/168) binds a missing HTTP motion `holder` from `lease_id` before validation, matching the DDS runtime node and the v0.9 `MotionCommand` schema; explicit mismatches still fail `NOT_LEASE_HOLDER`. Offline only; full offline suite **699 passed** (2026-12-16), repository gate OK, `LOCK OK`. Real-robot safety remains unverified.
+- **System HTTP holder binding.** [System #168](https://github.com/JCHENG-Robotics/jcheng-system/pull/168) binds a missing HTTP motion `holder` from `lease_id` before validation, matching the DDS runtime node and the v0.9 `MotionCommand` schema; explicit mismatches still fail `NOT_LEASE_HOLDER`. System repository checks used offline fixtures. The full offline suite **699 passed** (2026-12-16), repository gate OK, `LOCK OK`. The separate Studio acceptance above covers one supervised follower-arm session.
 - **Learning dataset provenance and session mapping.** [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78) preserves selected LeRobot source rows, exact video PTS, timing and transformation history, rejects copied bus evidence and leaves state-derived records unverified for training. [Learning #79](https://github.com/JCHENG-Robotics/jcheng-learning/pull/79) requires a pinned PiPER session mapping (`jcheng.piper.session-mapping.v1`) and verifies its lineage. Offline only; repository gate **477 passed, 16 skipped**; no physical timing, export or training approval follows.
 - **Simulation record.** [Simulation #49](https://github.com/JCHENG-Robotics/jcheng-simulation/pull/49) records the merged RGB-D fixture diagnostic in its five-document set; repository gate **272 passed, 9 skipped**. Offline MuJoCo only; C5 remains blocked.
 
@@ -162,10 +165,10 @@ remains **NOT READY**.
 ## Ecosystem Architecture
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="JCHENG ecosystem architecture: L0 governance, L1 contracts, L2 system authority, L3 capabilities including the offline Skills library, L4 applications, side planes and a hardware plane" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg#gh-light-mode-only" alt="Ecosystem layers and approved motion authority, with the separate bench path under review" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-dark.svg#gh-dark-mode-only" alt="Ecosystem layers and approved motion authority, with the separate bench path under review" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">Open full-size architecture</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/architecture-light.svg">Open full-size architecture</a> · The separate bench path remains under motion-authority review.</sub></p>
 
 The architecture separates **declarations**, **contracts**, **privileged execution**, **capabilities** and **applications**. Only L2 publishes motion.
 
@@ -181,20 +184,20 @@ The architecture separates **declarations**, **contracts**, **privileged executi
 **Dependency rule:** L4 → L2 API; L3 → L1 + L2 client; L2 → L1; L0 → all (CI only). Declaration repositories are outside the runtime graph. A declaration never overrides the system safety envelope; a mismatch is a release blocker, not a preference.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Dependency graph: declaration, contracts, system authority, intent, advisory, operations, offline work including Skills and hardware. Forbidden bypass edges are marked" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg#gh-light-mode-only" alt="Ecosystem layers and approved motion authority, with the separate bench path under review" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-dark.svg#gh-dark-mode-only" alt="Ecosystem layers and approved motion authority, with the separate bench path under review" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">Open full-size dependency graph</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/dependencies-light.svg">Open full-size dependency graph</a> · The separate bench path remains under motion-authority review.</sub></p>
 
 ### The single motion path
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="Single motion path: intent, gateway, lease, ExecuteMotion, safety veto, arbiter and the only hardware publisher, with measured state returning from the bus" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="Single motion path: intent, gateway, lease, ExecuteMotion, safety veto, arbiter and the only hardware publisher, with measured state returning from the bus" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg#gh-light-mode-only" alt="Approved system motion path with supervised single-arm replay and software-stop evidence" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-dark.svg#gh-dark-mode-only" alt="Approved system motion path with supervised single-arm replay and software-stop evidence" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">Open full-size motion path</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/motion-path-light.svg">Open full-size motion path</a> · December 16 supervised replay and software stop on one follower arm</sub></p>
 
-Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/WS, the lease names one holder, `ExecuteMotion` checks the contract and idempotency, the safety supervisor vetoes, the arbiter executes, and the hardware bridge is the only publisher. Bus read-back — not cached `/joint_states` — is the completion authority. A stop request latches and rejects new commands; it is a software stop, not a safety-rated stop.
+On the approved ecosystem path, intent becomes a command inside `jcheng-system`: the gateway accepts HTTP/WS, the lease names one holder, `ExecuteMotion` checks the contract and idempotency, the safety supervisor vetoes, the arbiter executes, and the hardware bridge is the only publisher. Bus read-back — not cached `/joint_states` — is the completion authority. A stop request latches and rejects new commands; it is a software stop, not a safety-rated stop.
 
 <details>
 <summary><strong>Repository index</strong> — 17 repositories, their role and current state (the `0.3.0-rc.1` manifest lists 16; `jcheng-skills` was admitted after it)</summary>
@@ -211,7 +214,7 @@ Intent becomes a command only inside `jcheng-system`: the gateway accepts HTTP/W
 | [`jcheng-teleop`](https://github.com/JCHENG-Robotics/jcheng-teleop) | L3 | Operator input to bounded, lease-gated intent | v0.4.0; M0/M1 + mock intake; abnormal-exit fixes; no hardware |
 | [`jcheng-devices`](https://github.com/JCHENG-Robotics/jcheng-devices) | L3 | Declarative device and capability profiles | v0.2.0; 10 profiles / 7 capabilities; protocol-aware v2; JCR identity v0.2.0; offline |
 | [`jcheng-skills`](https://github.com/JCHENG-Robotics/jcheng-skills) | L3 | Single-skill semantics, providers, bindings and mock results | untagged v0.2.0 candidate; 10 skills; 11 repository-local schemas; offline mock and replay |
-| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.11.0 candidate; device-first workspaces; M4 supervised step passed; v0.9.0 on main |
+| [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio) | L4 | Operator console, sessions, replay, intent forwarding | v0.13.0 published; supervised single-arm replay and software stop verified |
 | [`jcheng-applications`](https://github.com/JCHENG-Robotics/jcheng-applications) | L4 | Recipe validation, deterministic planning, fail-closed intent | v0.2.0 candidate; v0.9.0 on main, offline reference and 8-case mock task; no hardware |
 | [`jcheng-simulation`](https://github.com/JCHENG-Robotics/jcheng-simulation) | SIM | Multi-robot plant on domain 43 | v0.2.0; mock verified, Gazebo partial; PiPER X MuJoCo pipeline absorbed post-tag |
 | [`jcheng-scenarios`](https://github.com/JCHENG-Robotics/jcheng-scenarios) | SCEN | Declarative scenario catalog and validation | v0.1.1; 3 scenarios; 8 schemas; offline only |
@@ -240,7 +243,7 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 | Skill library | `jcheng-skills` | 0.1.0 candidate | 6 reference skills; 1 deterministic mock provider; 3 mock bindings; 8 schemas; no hardware | **Experimental · offline** |
 | Scenario catalog | `jcheng-scenarios` | 0.1.1 | 3 scenarios; 8 schemas; offline only; 12-01 task record | **Experimental · offline** |
 | Simulation | `jcheng-simulation` | 0.2.0 | Domain 43; mock verified, Gazebo partial; PiPER X MuJoCo pipeline (post-tag) | **Experimental · offline** |
-| Operator console | `jcheng-studio` | 0.11.0 | Device-first workspaces; M4 supervised `JOINT_STEP` passed; fail-closed switching; preview relay removed | **Experimental · partial hardware** |
+| Operator console | `jcheng-studio` | 0.13.0 | Supervised single-arm replay and software stop verified | **Experimental · partial hardware** |
 | Task orchestration | `jcheng-applications` | 0.2.0 | v0.8.0 contract; offline ArmPi reference; 8-case mock task; 218+5 tests | **Experimental · no hardware** |
 | Benchmark | `jcheng-benchmark` | 0.2.0 | Synthetic self-test; one migrated host snapshot; v2 suite pre-registered | **Inconclusive** |
 | Operations | `jcheng-ops` | 0.1.0 | Guards installed and verified; Engineering Ops M1.2 evidence plane; watchdog never fired | **Deployed · legacy** |
@@ -249,10 +252,10 @@ Status is scoped to the **strongest evidence**, not the intended use. A capabili
 ### Data collection and robot learning
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with Studio LAN status and review checks and mock capture scope" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow from teach capture to offline training and system-gated intent, with Studio LAN status and review checks and mock capture scope" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg#gh-light-mode-only" alt="Learning workflow with pinned session mapping, offline replay and training admission pending" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-dark.svg#gh-dark-mode-only" alt="Learning workflow with pinned session mapping, offline replay and training admission pending" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/learning-workflow-light.svg">Open full-size learning workflow</a> · Offline reimport preserved 115,989 rows. Training admission remains pending.</sub></p>
 
 The path is offline-first: a hand-guided PiPER leader records demonstrations, the teleop capture core seals provenance, `jcheng-learning` validates an immutable dataset and round-trips LeRobot v3, and a policy may only **propose** intent. The own-real PiPER dataset is 51 episodes / 25,541 frames; the formal M2 run produced a hashed SmolVLA checkpoint (`008000`), a seed-0 rerun with bit-identical weights and a held-out teacher-forced evaluation (`action_mae` 0.1680 rad / `action_rmse` 0.2557 rad). The benchmark gate is **inconclusive** (no thresholds), so there is no policy-quality claim; the M3 intent node is mock/local only, and no policy has run on hardware.
 
@@ -333,10 +336,10 @@ These are **PiPER X** results. They do not transfer to ArmPi or AR5 and are not 
 ## Research & Development Roadmap
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. Offline RGB-D replay leaves OCM C5 blocked and deployment is not ready" width="100%">
-  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="P0–P7 platform and S0–S8 ore-sorting roadmap. Offline RGB-D replay leaves OCM C5 blocked and deployment is not ready" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg#gh-light-mode-only" alt="P0–P7 roadmap with scoped hardware replay evidence and deployment pending" width="100%">
+  <img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-dark.svg#gh-dark-mode-only" alt="P0–P7 roadmap with scoped hardware replay evidence and deployment pending" width="100%">
 </p>
-<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">Open full-size roadmap</a></sub></p>
+<p align="center"><sub><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/main/profile/assets/roadmap-light.svg">Open full-size roadmap</a> · Single-arm replay recorded. Ecosystem deployment remains pending.</sub></p>
 
 The approved 2026-11-28 pivot freezes ArmPi Ultra and moves the platform to a **fixed cell**: PiPER X as the production execution arm, AR5 as a gated dual-arm successor, and mobile manipulation deferred to a separate P7 project.
 

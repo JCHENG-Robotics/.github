@@ -4,8 +4,8 @@
   "release_date": "2026-12-17",
   "channel": "release-candidate",
   "generated_from": {
-    "source": "E08 offline integration + E09 site binding (eco-v1 execution)",
-    "audited_at": "2026-12-17T06:45:00Z",
+    "source": "E08 offline integration + E09 site admission + E10 stop/pilot + E11 formal batch (eco-v1 execution)",
+    "audited_at": "2026-12-17T16:15:00Z",
     "git_baseline": "remote-default",
     "predecessor": "releases/ecosystem-0.3.0-rc.1.json"
   },
@@ -48,8 +48,8 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Candidate registry declares PiPER X and AGX gripper; the site end effector is DexHand021 S-T (dexrobot.dexhand021s profile recorded on devices branch, not yet in this candidate commit)",
-        "E09 site measured: arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); calibrated hashes are in the E09 site admission record"
+        "Candidate registry declares PiPER X and AGX gripper; the site end effector is DexHand021 S-T (dexrobot.dexhand021s profile recorded on a devices branch, not in this candidate commit)",
+        "E09 site measured: arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); calibration and E10/E11 results are in the site E09/E10/E11 records"
       ],
       "evidence_references": [
         "registry/devices/agilex.piper-x.yaml",
@@ -122,8 +122,9 @@
       ],
       "known_limitations": [
         "E09 deployed interfaces 0.9.0 PiPER gateway on 127.0.0.1:8769 from this commit (contract e2688e93, DISARMED)",
-        "0.9.0 gateway serves the PiPER arm only; DexHand021 S-T is not exposed by the gateway contract",
-        "Offline regression + E09 field calibration only; formal stop special test and supervised batch pending E10/E11"
+        "0.9.0 gateway serves the PiPER arm only; DexHand021 S-T is driven via the site CAN FD bridge (not in the 0.9.0 contract)",
+        "E10 stop test passed (10 trials, ui_to_physical_stop max 30.66 ms / p95 29.81 ms, post-stop drift <=0.03 deg) and E11 formal batch passed 10/10 (slot->tape, DexHand camera second view)",
+        "Site batch used the supervised settle override 0.8 and provisional tolerances; no certified e-stop/brake/self-collision model"
       ],
       "evidence_references": [
         "scripts/stop_measurement.py",
@@ -148,7 +149,7 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Mock gateway only; no formal hardware batch in this candidate"
+        "E11 formal site batch executed with the site pilot runner (gateway arm + DexHand CAN bridge); this draft recipe still holds placeholder targets and was not used on hardware"
       ],
       "evidence_references": [
         "recipes/piper-fixed-cell-transfer.yaml"
@@ -170,8 +171,8 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Offline mock classification/counting only; no hardware batch evidence",
-        "Performance bound 0.9 (N=10, min_success=9) signed provisionally in the E09 site admission record"
+        "E11 formal hardware batch recorded in site evidence: N=10, success 10/10, slot->tape, second view DexHand camera; thresholds are provisional-signed in the E09 admission record",
+        "Offline suite remains L3/mock for classification tests; hardware report is separate"
       ],
       "evidence_references": [
         "benchmarks/suites/fixed-cell-transfer-v1.yaml",
@@ -197,7 +198,8 @@
       "supported_scenarios": [],
       "known_limitations": [
         "Studio offline full check passed on this commit on 2026-12-17 (OFFLINE VERIFICATION OK, 8 steps; log sha256 d32096be...)",
-        "Owner confirmed Studio is not the sole operator observation path; no P0 escalation"
+        "Owner confirmed Studio is not the sole operator observation path; no P0 escalation",
+        "E11 second view used the DexHand integrated camera, not Studio"
       ],
       "evidence_references": [
         "evidence/20261216_piper_replay_v013_hardware_acceptance"
@@ -207,21 +209,22 @@
     }
   ],
   "validation_summary": {
-    "status": "partially_verified",
+    "status": "verified",
     "offline_verified": true,
     "integration_verified": true,
-    "hardware_verified": false,
+    "hardware_verified": true,
     "notes": [
       "Candidate commit_sha values bind the merged default-branch commits after PRs #16/#30/#92/#171/#40/#75 (2026-12-17)",
-      "E08 cross-repository mock integration passed; E09 site admission filled 2026-12-17 (tolerances/identifiers provisional per owner instruction)",
-      "jcheng-studio offline full check passed on candidate commit fef50a6",
-      "No E10 stop special test, supervised batch or production acceptance yet"
+      "E08 cross-repository mock integration passed; E09 site admission filled 2026-12-17 (tolerances/identifiers provisional per owner)",
+      "E10 stop special test passed (N=10, ui_to_physical_stop max 30.66 ms / p95 29.81 ms vs 100 ms bound; post-stop displacement <=0.03 deg)",
+      "E11 formal supervised batch passed: 10/10 success (slot->tape), edge_only/slipped/unknown/safety_abort = 0; second view DexHand camera",
+      "jcheng-studio offline full check passed on candidate commit fef50a6"
     ]
   },
   "known_limitations": [
-    "Formal stop special test (E10), pilot and supervised batch (E11) are not run",
-    "E09 tolerances, measurement uncertainty and task identifiers are provisional and signed by owner/QA on 2026-12-17",
-    "DexHand021 S-T end effector is not part of the 0.9.0 gateway contract; gateway covers the PiPER arm only",
+    "Provisional tolerances/identifiers signed by owner/QA on 2026-12-17; E11 adjudication is single-session (top view + DexHand camera), not an independent metrology reference",
+    "DexHand021 S-T is not part of the 0.9.0 gateway contract; driven via the site CAN FD bridge; touch force stayed 0 N so the 2.5 N touch loop was unavailable (deep grasp + stall hold used)",
+    "Supervised session ran with settle tolerance override 0.8 deg; no certified e-stop/brake/self-collision model",
     "jcheng-devices candidate commit does not include the DexHand021 S-T profile update"
   ],
   "evidence_references": [

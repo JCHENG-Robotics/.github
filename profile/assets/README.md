@@ -1,6 +1,6 @@
 # Organization profile assets
 
-> Updated 2026-12-16. Architecture, dependencies and roadmap diagrams reflect
+> Updated 2026-12-17. Architecture, dependencies and roadmap diagrams reflect
 > the current contract and platform status. The roadmap records the offline
 > RGB-D replay and the continuing OCM C5 block. The learning diagram includes
 > optional dataset quality review before an approved LeRobot export, with the
@@ -12,6 +12,8 @@
 > committed with provenance or linked from an owner repository (see §3.1).
 
 The December 16 replay note in the motion and roadmap figures comes from [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81). The learning workflow distinguishes the existing dataset evidence from the later offline reimport in [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78). Historical evidence figures retain their original scope.
+
+The December 17 roadmap and motion notes are scoped to the PiPER fixed-cell site. The candidate manifest records provisional E09 admission and single-session E10/E11 evidence. The architecture shows the tagged Studio component version.
 
 ## 1. File map
 

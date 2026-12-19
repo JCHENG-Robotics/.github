@@ -8,6 +8,10 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-19）
+
+[Scenarios #17](https://github.com/JCHENG-Robotics/jcheng-scenarios/pull/17) 已合并 `fixed_cell_transfer` 0.1.0 草案的进度文档与验收报告。12 月 17 日离线目录门禁记录四个登记场景（三个已准入、一个草案）、24 个 profile、零错误。站点标识仍待确认，场景参数与阈值仍待验证。
+
 ## 主线进展（2026-12-17）
 
 - **Studio 组件发布。** [Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) 已于 2026-12-17 从指向 `fef50a69` 的附注标签发布，生态候选清单也固定该提交。ST-15、ST-16、ST-22 在 Studio 侧离线与 Mock 验证范围内关闭。该版本的 Studio 实机证据为 12 月 16 日的单臂受监督回放。生态部署仍未就绪。

@@ -40,9 +40,9 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 
 ## 主线进展（2026-12-17）
 
-- **0.4.0-rc.1 候选清单。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75)、[#76](https://github.com/JCHENG-Robotics/.github/pull/76) 与 [#77](https://github.com/JCHENG-Robotics/.github/pull/77) 记录 [`releases/ecosystem-0.4.0-rc.1.json`](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json)：渠道 `release-candidate`，8 个仓库条目绑定已合并默认分支提交，接口 v0.9.0。汇总声明候选范围的离线、集成与硬件验证，但每个条目均为 `partially_verified`，`deployment_readiness: not_ready`（`jcheng-interfaces`: `not_applicable`）。没有稳定发布、标签或 GitHub Release；复审签署仍待完成。
+- **0.4.0-rc.1 候选清单。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75)、[#76](https://github.com/JCHENG-Robotics/.github/pull/76) 与 [#77](https://github.com/JCHENG-Robotics/.github/pull/77) 记录 [`releases/ecosystem-0.4.0-rc.1.json`](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json)：渠道 `release-candidate`，8 个仓库条目绑定已合并默认分支提交，接口 v0.9.0。（**2026-12-19 已更正**）：汇总为 `partially_verified`——仅离线已验证，集成与硬件**未验证**（无 E09-E11 原始记录或签署）；每个条目均为 `partially_verified`，`deployment_readiness: not_ready`（`jcheng-interfaces`: `not_applicable`）。原过度声明保留在 `releases/corrections/`。没有稳定发布、标签或 GitHub Release；复审签署仍待完成。
 - **PiPER 固定单元离线入口（E08）。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75) 增加仅 mock 的离线验收入口：校验候选 SHA、契约哈希与模式后离线运行 Devices、Scenarios、Applications 与 Benchmark。
-- **E09 现场准入、E10 停止测试与 E11 正式批次。** [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76) 记录现场准入（机械臂 H-V1.2-1 / S-V1.9-1，DexHand 固件 27143；手眼 1.1 mm / 0.23 deg、D435i 基座外参、桌面平面 RMS 2.05 mm）。[.github #77](https://github.com/JCHENG-Robotics/.github/pull/77) 将 E10（停止测试：N=10，`ui_to_physical_stop` 最大 30.66 ms / p95 29.81 ms，界限 100 ms，停止后位移 <=0.03 deg）与 E11（正式批次：10/10 slot->tape，edge_only/slipped/unknown/safety_abort 为 0，DexHand 相机第二视角）绑定到候选。两者均为受监督单次会话 L5 现场结果：容差为临时值，settle 覆盖 0.8 deg，接触力 0 N（2.5 N 接触闭环不可用），无独立计量参考，且无经认证的急停/抱闸/自碰撞模型。DexHand021 S-T 不属于 0.9.0 网关契约，通过现场 CAN FD 桥驱动。Studio 离线完整检查在候选提交 `fef50a69` 上通过。
+- **E09/E10/E11 现场声明（未验证的文字声明，2026-12-19 更正）。** 原 [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76)/[#77](https://github.com/JCHENG-Robotics/.github/pull/77) 声明 E09 现场准入、E10 停止数值与 E11 10/10 批次，但没有 E09/E10/E11 原始记录、已签署协议/阈值、试验数据、执行者或报告引用；固定的基准套件是草案 L3/mock，未在硬件运行。更正后的清单将其标为未验证。DexHand021 S-T 不属于 0.9.0 网关契约。Studio 离线完整检查通过仅为离线声明。
 
 部署仍为 **未就绪**，无稳定生态版本，契约固定版本与 2026-12-11 相同。
 
@@ -107,7 +107,7 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | **契约** | Interfaces [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0)；System、Studio、Applications、Teleop 和 Skills 主线已固定。Mobile v0.8.0；Learning v0.5.0；Devices、Scenarios 与 Simulation v0.3.0。 | ArmPi 保持签名契约 v0.2.0；Perception 保持豁免；契约 CI 通过。 |
 | **运行时** | `jcheng-system 0.3.0` —— ArmPi M4/M5.2/S13/S17 已验证；PiPER P2 只读与受监督 P3 证据（含 2026-12-17 现场 E10 停止测试与 E11 正式批次）；2026-12-02 代际租约、CAN 健康、观察掩码、补料与可选 ROKAE RT 后端；2026-12-03 ROS-free 20 Hz `ServoStream` 核心与可选网关内宿主；R3 与 20 Hz 流均仅离线 | 既有的单次/重复性证据加单次会话 E10/E11 现场结果；无 20 Hz 硬件流运行；无生产部署。[系统仓](https://github.com/JCHENG-Robotics/jcheng-system) |
 | **能力** | 感知、移动、学习、遥操作、设备、场景、仿真、操作台、任务编排 —— **实验性** | 每个仓库的最强证据见[能力矩阵](#核心能力)。 |
-| **部署** | **未就绪** —— E10/E11 为单次会话受监督现场结果，容差为临时值且无独立计量参考；无多次会话重复性或生产验收，底盘桥与基于证书的 DDS 权威亦缺失 | 这不是生产系统。 |
+| **部署** | **未就绪** —— E09/E10/E11 为未验证文字声明，无原始记录或签署；无多次会话重复性或生产验收，底盘桥与基于证书的 DDS 权威亦缺失 | 这不是生产系统。 |
 | **安全** | **未认证。** 无急停、抱闸、独立编码器、力矩感知或自碰撞模型 | 软件停止是保持 / 零指令，不是安全等级停止。 |
 
 **状态词表：** `Frozen` · `Hardware verified` · `Offline verified` · `Experimental` · `Planned` · `Dormant` · `Conditional` · `Not ready`。定义与证据等级见 [docs/evidence.md](https://github.com/JCHENG-Robotics/.github/blob/main/docs/evidence.md#2-status-vocabulary)。
@@ -120,11 +120,11 @@ JCHENG Robotics 构建的机器人操作系统，要求每一项结论都能追�
 | 项目 | 当前值 |
 |---|---|
 | 稳定生态发布 | **无** |
-| 候选发布 | `0.4.0-rc.1`（2026-12-17）—— 清单汇总声明候选范围已验证；每条目部分验证，部署未就绪 |
+| 候选发布 | `0.4.0-rc.1`（2026-12-17，2026-12-19 更正）—— `partially_verified`，仅离线；集成/硬件未验证；每条目部分验证，部署未就绪 |
 | 开发基线 | 候选清单中记录的 `origin/main` SHA |
 | 契约 | `jcheng-interfaces 0.9.0` · `sha256:e2688e93…` |
 | 兼容性矩阵 | [跨仓兼容性](https://github.com/JCHENG-Robotics/.github/blob/main/docs/compatibility-matrix.md) |
-| 硬件范围 | ArmPi Ultra（冻结）与 PiPER X（单会话受监督现场 E09/E10/E11）；AR5 只读 |
+| 硬件范围 | ArmPi Ultra（冻结）与 PiPER X（E09/E10/E11 现场声明未验证）；AR5 只读 |
 | 已知限制 | [0.4.0-rc.1 候选限制](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json) |
 | 发布政策 | [Release Management Policy](https://github.com/JCHENG-Robotics/.github/blob/main/docs/release-management-policy.md) |
 
@@ -211,7 +211,7 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | 能力 | 仓库 | 版本 | 最强证据 | 状态 |
 |---|---|---|---|---|
 | 操作基线 | `jcheng-manipulation` | 1.0.0 | ArmPi 上 L5 完整 G8；两组配对试验干预均为 24/24 | **冻结基线** |
-| 系统运行时 | `jcheng-system` | 0.3.0 | ArmPi 上 L5 M4/M5.2/S13/S17；PiPER P2 只读与受监督 P3（一次抓放通过、托盘重试失败、10/10 悬停、干净 `JOINT_STEP`、五次 `SERVO` 会话与一次融合运行）；2026-12-17 单次会话现场 E10 停止测试（最大 30.66 ms / p95 29.81 ms，界限 100 ms）与 E11 10/10 批次；20 Hz 伺服流离线 | **实验性 · 范围硬件验证** |
+| 系统运行时 | `jcheng-system` | 0.3.0 | ArmPi 上 L5 M4/M5.2/S13/S17；PiPER P2 只读与受监督 P3（一次抓放通过、托盘重试失败、10/10 悬停、干净 `JOINT_STEP`、五次 `SERVO` 会话与一次融合运行）；2026-12-17 E09/E10/E11 声明已更正为未验证文字（无原始记录/签署）；20 Hz 伺服流离线 | **实验性 · 范围硬件验证** |
 | 契约 | jcheng-interfaces | 0.9.0 | v0.9.0 已打标签；技能消费数据契约；ArmPi 保留签名 v0.2.0 | **契约已验证 · 迁移中** |
 | 感知 | `jcheng-perception` | 0.2.0 | 单次双视图；深度目标；位姿跟踪与 10 Hz 影子运行；腕部 j4 扩展；离线托盘基准（P1 未达成） | **实验性 · 部分** |
 | 移动底盘 | `jcheng-mobile` | 0.2.0 | Orin 上静态 `/scan`、`/odom`、`/map`、Nav2 生命周期与仅规划器路径；Jazzy Nav2 迁移；collision_monitor 自遮挡 | **实验性 · 仅静态** |
@@ -222,8 +222,8 @@ j4 运动学扩展与预览服务退役、devices 的 JCR 身份标准 v0.2.0、
 | 场景库 | `jcheng-scenarios` | 0.1.1 | 3 个场景；8 个 Schema；仅离线；12-01 任务记录 | **实验性 · 离线** |
 | 仿真 | `jcheng-simulation` | 0.2.0 | 域 43；Mock 已验证，Gazebo 部分；PiPER X MuJoCo 管线（标签后） | **实验性 · 离线** |
 | 操作台 | `jcheng-studio` | 0.13.0（候选 1.0.0） | 单臂受监督回放和软件停止已验证；离线完整检查在候选 `fef50a69` 上通过 | **实验性 · 部分硬件** |
-| 任务编排 | `jcheng-applications` | 0.2.0 | v0.9.0 候选固定；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试；E11 现场批次使用现场 pilot runner，草案配方未用于硬件 | **实验性 · 无硬件** |
-| 基准 | `jcheng-benchmark` | 0.2.0 | 合成自测；一次迁移的主机快照；v2 suite 已预注册；E11 现场批次单独记录（离线套件仍为 L3/mock） | **结论不确定** |
+| 任务编排 | `jcheng-applications` | 0.2.0 | v0.9.0 候选固定；离线 ArmPi 参考；8 用例 Mock 任务；218+5 项测试；E11 现场 pilot runner 为未验证文字声明（无原始记录）；草案配方未用于硬件 | **实验性 · 无硬件** |
+| 基准 | `jcheng-benchmark` | 0.2.0 | 合成自测；一次迁移的主机快照；v2 suite 已预注册；E11 现场声明已更正为未验证（固定套件仍为草案 L3/mock，无硬件运行） | **结论不确定** |
 | 运维 | `jcheng-ops` | 0.1.0 | 守护已安装并验证；Engineering Ops M1.2 证据面；看门狗从未真实触发 | **已部署 · legacy** |
 | 调研 | `jcheng-research` | 0.1.0 | 20 份草案；13 份实验记录；nanoAstra、K27 历史与回放；含 5090/RLT/Thor 源记录；均未评审 | **实验性 · 无产品结论** |
 

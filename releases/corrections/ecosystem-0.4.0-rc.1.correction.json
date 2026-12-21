@@ -1,0 +1,120 @@
+{
+  "schema": "jcheng.ecosystem-release-correction.v1",
+  "ecosystem_version": "0.4.0-rc.1",
+  "recorded_date": "2026-12-19",
+  "reason": "Audit V2 P0 findings F2-0002 and F2-0003: the release candidate overstated validation_summary.status/hardware_verified and asserted E09/E10/E11 site evidence plus benchmark E11 hardware and provisional-signed thresholds without primary records or sign-off.",
+  "original": {
+    "path": "releases/corrections/ecosystem-0.4.0-rc.1.original.json",
+    "sha256": "2cbb9c1b70972ed618274f44f97ca09ecd44457cfecff8e989e117e367a54458",
+    "preserved": "Byte-identical copy of releases/ecosystem-0.4.0-rc.1.json before correction; kept as historical evidence and used as the verifier negative case.",
+    "claimed_validation_summary": {
+      "status": "verified",
+      "offline_verified": true,
+      "integration_verified": true,
+      "hardware_verified": true
+    }
+  },
+  "corrected": {
+    "path": "releases/ecosystem-0.4.0-rc.1.json",
+    "sha256": "d5c41dfaaaef1fa11ca91592de5351297b1967bba68e0703d2824f41932121e6",
+    "validation_summary": {
+      "status": "partially_verified",
+      "offline_verified": true,
+      "integration_verified": false,
+      "hardware_verified": false
+    }
+  },
+  "downgrades": [
+    {
+      "claim": "validation_summary.status = verified",
+      "corrected": "partially_verified",
+      "reason": "Every repository entry is partially_verified and deployment_readiness is not_ready; reviewer sign-off is pending and the acceptance record is inconclusive. The validator derives status from repository entries, evidence references and reviewer approval."
+    },
+    {
+      "claim": "validation_summary.hardware_verified = true",
+      "corrected": false,
+      "reason": "No top-level hardware evidence reference or primary E09/E10/E11 raw record exists in any frozen tree; per-repo evidence references are code/config paths (scripts/stop_measurement.py, configs/robots/piper_x/profile.yaml), not raw site records."
+    },
+    {
+      "claim": "validation_summary.integration_verified = true",
+      "corrected": false,
+      "reason": "No top-level integration evidence reference is present; E08 is an offline mock-only entry (kind=offline), so it is retained as offline evidence only."
+    },
+    {
+      "claim": "E09 site admission and owner/QA-signed provisional tolerances",
+      "corrected": "unverified prose claim; no signed admission artifact, raw record, commit or hash",
+      "reason": "The claimed E09 record is not present in any frozen tree; the only cited evidence is the manifest itself."
+    },
+    {
+      "claim": "E10 stop test passed (N=10; max 30.66 ms / p95 29.81 ms; drift <=0.03 deg)",
+      "corrected": "unverified prose claim; no primary E10 raw record/report reference",
+      "reason": "No raw E10 session file or checkable report reference exists; scripts/stop_measurement.py is an offline parser, not the site record."
+    },
+    {
+      "claim": "E11 formal supervised batch passed 10/10 and site pilot runner executed it",
+      "corrected": "unverified prose claim; no raw trials, report reference or site pilot runner path",
+      "reason": "No raw E11 trials file, report reference or site pilot runner exists in any frozen tree."
+    },
+    {
+      "claim": "jcheng-benchmark E11 hardware batch recorded and thresholds provisional-signed in the E09 admission record",
+      "corrected": "withdrawn for the pinned benchmark commit",
+      "reason": "The pinned jcheng-benchmark repository records fixed-cell-transfer-v1 as a draft L3/mock suite: no suite has run on hardware and thresholds are proposed defaults pending owner/QA sign-off; fixtures are explicitly mock."
+    }
+  ],
+  "missing_evidence": [
+    {
+      "item": "E09 site admission",
+      "status": "missing",
+      "missing": [
+        "primary E09 site admission record with repo path, commit and SHA-256",
+        "signed protocol and thresholds with effective time",
+        "owner and independent-QA sign-off artifact",
+        "formal reference measurement"
+      ]
+    },
+    {
+      "item": "E10 stop special test",
+      "status": "missing",
+      "missing": [
+        "raw E10 session records (10 trials)",
+        "measurement report reference with path, commit and SHA-256",
+        "executor identity and effective time"
+      ]
+    },
+    {
+      "item": "E11 formal supervised batch",
+      "status": "missing",
+      "missing": [
+        "raw per-trial E11 dataset with path, commit and SHA-256",
+        "report reference",
+        "signed protocol/thresholds and effective time",
+        "executor identity",
+        "site pilot runner path",
+        "owner and independent-QA sign-off"
+      ]
+    }
+  ],
+  "benchmark_separation": {
+    "offline_suite": "jcheng-benchmark fixed-cell-transfer-v1 is L3/mock and draft; positive fixture formal_mock.jsonl (9/10) is labelled mock and is not hardware or formal acceptance.",
+    "site_trials": "unverified; no hardware run and no signed protocol/threshold record exists in the pinned benchmark commit.",
+    "formal_gate": "jcheng-benchmark unified --formal --signoff refuses a pass verdict when signed protocol/thresholds, effective time, raw trials, executor, report reference or owner/QA sign-off is missing, thresholds changed after signing, or only a summary exists."
+  },
+  "reviewer": {
+    "status": "pending",
+    "evidence": "acceptance/ecosystem-2026-12-17.json: reviewer=pending, result=inconclusive",
+    "note": "No reviewer approval is claimed or implied by this correction."
+  },
+  "reupgrade_requirements": [
+    "Bind immutable primary E09, E10 and E11 records with repository path, commit and SHA-256 in evidence_references with kind=hardware.",
+    "Provide a signed protocol/threshold admission with effective time, raw trials, executor identity and report reference; benchmark thresholds must not change after signing.",
+    "Record independent reviewer approval in the acceptance record (reviewer not pending, result=pass) and list any remaining limitations.",
+    "Every repository entry must be verified and deployment readiness separately justified before validation_summary.status can return to verified.",
+    "scripts/check_release_manifests.sh must accept the corrected manifest and reject the preserved original; derived summary must match the declared summary."
+  ],
+  "verification": {
+    "validator": "scripts/check_release_manifests.sh",
+    "negative_case": "bash scripts/check_release_manifests.sh --manifest releases/corrections/ecosystem-0.4.0-rc.1.original.json (must fail)",
+    "positive_case": "bash scripts/check_release_manifests.sh --manifest releases/ecosystem-0.4.0-rc.1.json (must pass)",
+    "derived_summary": "bash scripts/check_release_manifests.sh --derive-summary --manifest releases/ecosystem-0.4.0-rc.1.json"
+  }
+}

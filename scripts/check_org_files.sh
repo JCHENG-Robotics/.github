@@ -50,7 +50,9 @@ for f in \
   scripts/check_boundaries.py \
   scripts/test_check_boundaries.py \
   scripts/check_python_policy.sh \
-  scripts/test_python_policy.sh
+  scripts/test_python_policy.sh \
+  scripts/check_release_manifests.sh \
+  scripts/test_check_release_manifests.sh
 do
   require_file "$f"
 done
@@ -67,6 +69,15 @@ fi
 
 # Python is product code here, with a two-file governance allowlist.
 if ! bash scripts/check_python_policy.sh .; then
+  fail=1
+fi
+
+# Release manifest summaries are derived from evidence; the preserved original
+# 0.4.0-rc.1 manifest is the negative case and the corrected manifest is positive.
+if ! bash scripts/check_release_manifests.sh; then
+  fail=1
+fi
+if ! bash scripts/test_check_release_manifests.sh; then
   fail=1
 fi
 

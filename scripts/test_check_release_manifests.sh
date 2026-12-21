@@ -70,7 +70,7 @@ for path in \
   "$legacy_ws/jcheng-perception/evidence/servo_fusion_20261202/report.json" \
   "$legacy_ws/jcheng-learning/evidence/20261130_m3-closed-loop/report.json" \
   "$legacy_ws/jcheng-studio/evidence/20261201_piper_m4/report.json"; do
-  echo '{"fixture":true}' >"$path"
+  echo '{"trial_id":"trial-001","success":true}' >"$path"
 done
 set +e
 bash "$CHECK" --manifest "$ROOT/releases/ecosystem-0.3.0-rc.1.json" \
@@ -242,6 +242,61 @@ if [[ "$code" -ne 0 ]] && grep -q "SUMMARY-OVERCLAIM-HARDWARE_VERIFIED" "$tmp/ex
 else
   echo "FAIL: unchecked external hardware reference accepted (exit $code)"
   sed 's/^/  /' "$tmp/external-hardware.out"
+  fail=$((fail + 1))
+fi
+
+# 10. A non-primary script path cannot satisfy hardware evidence, and the
+#     default release selection follows semantic version ordering.
+python3 - "$CORRECTED" "$tmp/script-hardware.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+data["validation_summary"]["hardware_verified"] = True
+data["evidence_references"].append(
+    {"repository": ".github", "path": "dev/piper-fixed-cell-offline.sh", "kind": "hardware"}
+)
+json.dump(data, open(sys.argv[2], "w"), indent=2)
+PY
+set +e
+bash "$CHECK" --manifest "$tmp/script-hardware.json" --root "$pending_root" >"$tmp/script-hardware.out" 2>&1
+code=$?
+set -e
+if [[ "$code" -ne 0 ]] && grep -q "HARDWARE-EVIDENCE-NOT-PRIMARY" "$tmp/script-hardware.out" \
+    && grep -q "SUMMARY-OVERCLAIM-HARDWARE_VERIFIED" "$tmp/script-hardware.out"; then
+  echo "PASS: script evidence rejected as non-primary hardware evidence"
+  pass=$((pass + 1))
+else
+  echo "FAIL: script evidence accepted as hardware evidence (exit $code)"
+  sed 's/^/  /' "$tmp/script-hardware.out"
+  fail=$((fail + 1))
+fi
+
+sem_root="$tmp/semver-root"
+mkdir -p "$sem_root/releases/corrections" "$sem_root/releases/schema" "$sem_root/dev" "$sem_root/acceptance"
+cp "$pending_root/dev/piper-fixed-cell-offline.sh" "$sem_root/dev/"
+cp "$pending_root/releases/corrections/"*.json "$sem_root/releases/corrections/"
+cp "$pending_root/releases/schema/"* "$sem_root/releases/schema/"
+cp "$pending_root/acceptance/ecosystem-2026-12-17.json" "$sem_root/acceptance/"
+cp "$CORRECTED" "$sem_root/releases/ecosystem-0.4.0-rc.1.json"
+python3 - "$CORRECTED" "$sem_root/releases/ecosystem-0.10.0-rc.9.json" \
+  "$sem_root/releases/ecosystem-0.10.0-rc.10.json" <<'PY'
+import json, sys
+base = json.load(open(sys.argv[1]))
+json.dump(base, open(sys.argv[2], "w"), indent=2)
+bad = json.loads(json.dumps(base))
+bad["validation_summary"]["hardware_verified"] = True
+json.dump(bad, open(sys.argv[3], "w"), indent=2)
+PY
+set +e
+bash "$CHECK" --root "$sem_root" >"$tmp/semver.out" 2>&1
+code=$?
+set -e
+if [[ "$code" -ne 0 ]] && grep -q "ecosystem-0.10.0-rc.10.json" "$tmp/semver.out" \
+    && grep -q "SUMMARY-OVERCLAIM-HARDWARE_VERIFIED" "$tmp/semver.out"; then
+  echo "PASS: default validator selects highest semantic version numerically"
+  pass=$((pass + 1))
+else
+  echo "FAIL: semantic version selection failed (exit $code)"
+  sed 's/^/  /' "$tmp/semver.out"
   fail=$((fail + 1))
 fi
 

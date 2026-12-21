@@ -165,6 +165,67 @@ def evidence_ready(resolved: dict) -> bool:
     return path_has_content(resolved["resolved"])
 
 
+NON_PRIMARY_SUFFIXES = {
+    ".sh", ".py", ".js", ".ts", ".tsx", ".jsx", ".yaml", ".yml",
+    ".toml", ".ini", ".cfg", ".conf", ".md",
+}
+PRIMARY_DATA_SUFFIXES = {".jsonl", ".csv", ".tsv", ".json", ".parquet", ".bag", ".mcap", ".log", ".txt"}
+
+
+def _primary_hardware_file(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size <= 0:
+        return False
+    suffix = path.suffix.lower()
+    if suffix in NON_PRIMARY_SUFFIXES or suffix not in PRIMARY_DATA_SUFFIXES:
+        return False
+    try:
+        if suffix == ".jsonl":
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            return bool(rows) and all(isinstance(row, dict) for row in rows) and any(
+                isinstance(row.get("trial_id") or row.get("trial"), str)
+                and (row.get("trial_id") or row.get("trial")).strip()
+                for row in rows
+            )
+        if suffix == ".json":
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(payload, dict):
+                if isinstance(payload.get("trial_id") or payload.get("trial"), str):
+                    return True
+                return bool(payload.get("trials"))
+            return isinstance(payload, list) and bool(payload) and all(isinstance(row, dict) for row in payload)
+        if suffix in {".csv", ".tsv"}:
+            lines = path.read_text(encoding="utf-8").splitlines()
+            if not lines:
+                return False
+            delimiter = "," if suffix == ".csv" else "\t"
+            return any("trial" in column.lower() for column in lines[0].split(delimiter))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return False
+    return True
+
+
+def primary_hardware_ready(resolved: dict) -> bool:
+    """Hardware evidence must be a checkable primary data/record artifact."""
+    if not evidence_ready(resolved):
+        return False
+    path = Path(resolved["resolved"])
+    if path.is_dir():
+        return any(_primary_hardware_file(item) for item in path.rglob("*") if item.is_file())
+    return _primary_hardware_file(path)
+
+
+def release_sort_key(path: Path):
+    match = re.match(
+        r"^ecosystem-(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)\.?(\d+))?\.json$", path.name
+    )
+    if not match:
+        return None
+    major, minor, patch = (int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    pre = match.group(4)
+    pre_number = int(match.group(5) or 0)
+    return (major, minor, patch, 1 if pre is None else 0, pre or "", pre_number)
+
+
 def reviewer_state(root: Path, release_date) -> dict:
     info = {"path": None, "exists": False, "reviewer": None, "result": None, "approved": False}
     if not isinstance(release_date, str) or not release_date:
@@ -228,8 +289,14 @@ def evaluate(manifest: dict, manifest_path: Path, root: Path, workspace: Path | 
             integration_supported = True
         if kind == "hardware":
             hardware_refs.append((ref, resolved))
+            if evidence_ready(resolved) and not primary_hardware_ready(resolved):
+                error(
+                    "HARDWARE-EVIDENCE-NOT-PRIMARY",
+                    f"hardware evidence {resolved['repository']}:{resolved['path']} "
+                    "is not a primary hardware record artifact",
+                )
 
-    hardware_supported = any(evidence_ready(item) for _, item in hardware_refs)
+    hardware_supported = any(primary_hardware_ready(item) for _, item in hardware_refs)
     repositories = manifest.get("repositories") if isinstance(manifest.get("repositories"), list) else []
     all_repos_verified = bool(repositories) and all(
         isinstance(item, dict) and item.get("validation_status") == "verified"
@@ -353,13 +420,18 @@ def main(argv: list[str]) -> int:
     if args.manifest:
         paths = [Path(item).resolve() for item in args.manifest]
     else:
-        paths = sorted((root / "releases").glob("ecosystem-*.json"))
-        if not paths:
+        candidates = sorted((root / "releases").glob("ecosystem-*.json"))
+        if not candidates:
             print(f"ERROR no release manifests found under {root / 'releases'}", file=sys.stderr)
             return 1
-        # Default gate checks the current release; historical manifests must
-        # be named explicitly (with --workspace when external refs are used).
-        paths = [paths[-1]]
+        ranked = [(release_sort_key(path), path) for path in candidates]
+        ranked = [(key, path) for key, path in ranked if key is not None]
+        if not ranked:
+            print(f"ERROR no semver release manifests under {root / 'releases'}", file=sys.stderr)
+            return 1
+        # Default gate checks the current release by semantic version; historical
+        # manifests must be named explicitly (with --workspace when external refs are used).
+        paths = [max(ranked, key=lambda item: item[0])[1]]
     schema_path = root / "releases" / "schema" / "ecosystem-release.v1.schema.json"
     failed = False
     for path in paths:

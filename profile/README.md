@@ -1,51 +1,50 @@
 # JCHENG Robotics
 
-**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md)<br>
-[Hardware](#tray-handling-with-piper-x) · [Workflow](#how-it-works) · [Repositories](#repositories) · [Simulation](#mujoco-simulation)
+**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md) · [Design](#how-it-works) · [Capabilities](#capabilities-in-practice) · [Repositories](#repository-guide)
 
-JCHENG Robotics builds ROS 2 tools for robot manipulation. We use a fixed PiPER X workcell to study perception, pick-and-place tasks and learning from demonstrations.
+**JCHENG Robotics is a modular ROS 2 ecosystem for perception, robot control and learning from demonstrations.** Its architecture separates how a task is planned, who can move the robot and how the outcome is measured. That lets developers test a new planner or sensor while keeping the same motion controls and evaluation criteria.
 
-## Tray handling with PiPER X
+Creator and architect · [Kewei (Jericho) Cheng](https://jerichocheng.github.io/en/about/) · [Research](https://jerichocheng.github.io/en/research/) · [CV & contact](https://jerichocheng.github.io/en/cv/)
 
-**Hardware recording** · [Download the full video (34 s, real time, silent MP4)](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4)
+<p align="center">
+  <a href="https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/armpi-first-grasp.jpg" alt="ArmPi Ultra grasping a wooden cube" width="22.5%"></a>
+  <a href="https://jerichocheng.github.io/en/datasets/#batch-review"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/jcheng-studio-data-review.webp" alt="Studio reviewing a synthetic dataset" width="45%"></a>
+  <a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-preview.webp" alt="PiPER X transferring a tray at 2× speed" width="28.6%"></a>
+</p>
 
-[![PiPER X on the workbench. The gripper closes on the tray, lifts it over the black fixture and withdraws after release.](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-stages.webp)](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4)
-
-<details>
-<summary>Watch the grasp, transfer and release at 2× speed</summary>
-
-<p align="center"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-preview.webp" width="462" alt="Hardware footage from 10.5 to 31.5 seconds. The gripper moves the tray from the table to the fixture and withdraws."></p>
-
-</details>
-
-The tray stays on the black fixture after release. The camera angle obscures the bottom of the tray, so full seating cannot be confirmed. The recording’s session ID is unknown.
-
-**Hardware records from 2026-12-01** · In [one supervised trial](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place), the operator supplied the tray pose and the arm picked up, transferred, seated and released the tray. [On a later retry](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place), all placement commands returned `COMPLETED`, but the operator confirmed the tray had not seated.
-
-> **Development freeze · 2026-12-21**<br>
-> [Automated verification](https://github.com/JCHENG-Robotics/.github/blob/main/releases/corrections/ecosystem-0.4.0-rc.1.owner-attestation-20261221.json) of the [`0.4.0-rc.1` ecosystem candidate](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json) confirms offline checks only. Integration and hardware acceptance still lack primary records and independent sign-off. The ecosystem has no stable release and is not ready for deployment.
+*ArmPi Ultra grasping a cube · Studio reviewing synthetic data · PiPER X transferring a tray (2×)*
 
 ## How it works
 
-For a tray transfer, **Devices** describes what the arm and gripper can do, **Scenarios** defines a successful placement, and **Applications** plans the grasp, transfer and release. The [fixed-cell script](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh) runs a mock transfer offline.
+**Define the task.** Device profiles describe what each robot can do. Skills define individual actions, and scenarios specify the conditions for success. The Interfaces repository holds the shared ROS 2 messages and API schemas.
 
-**Interfaces** defines shared messages and APIs. **Perception** estimates object poses, and applications submit motion requests through the gateway. In the [approved hardware path](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md), only **System** can execute motion. It routes commands through `ExecuteMotion` and the hardware bridge.
+**Use one motion gateway.** Perception supplies object poses to planners. Applications, Studio and Teleop submit requests. On the standard execution path, System alone can command the robot. It checks control ownership and motion limits, then resolves competing requests before dispatch.
 
 ```mermaid
 flowchart TD
-    A["Applications · Task plan"] --> G["System · Gateway"]
-    S["Studio · Replay"] --> G
-    G --> C["Lease · Safety · Arbitration"]
-    C -->|Hardware bridge| P["PiPER X"]
-    P -.->|Bus feedback| G
+    A["Applications · Teleop"] --> G["System · Gateway"]
+    S["Studio"] --> G
+    S -->|Demonstrations| L["Review · Learning"]
+    G -->|Checked motion| H["Robot"]
+    H -.->|Feedback| G
+    G -->|Run logs| B["Benchmark"]
+    M["Simulation"] -->|Offline traces| B
 ```
 
-- **Verifying placement** · System uses [bus feedback](https://github.com/JCHENG-Robotics/jcheng-studio/tree/main/evidence/20261216_piper_replay_v013_hardware_acceptance) to confirm the arm’s final position. Seating requires a separate observation. Benchmark scores the recorded trials against the scenario criteria.
-- **Reusing demonstrations** · After the independent [Studio v1.0.0 release](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0), Studio added [batch review snapshots](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86) on its main branch. Learning reads the snapshots and [maps each exported LeRobot frame to its source row](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83).
+**Check the outcome.** Joint feedback tells us where the arm stopped. Checking whether an object moved requires another observation. Benchmark scores recorded observations against task criteria and identifies which data came from hardware or simulation.
 
-Each hardware session requires explicit operator authorization and on-site supervision. A software stop cannot replace a hardware emergency stop.
+[Architecture and interfaces](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [Follow a mock task from device selection to scoring](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh)
 
-## Repositories
+## Capabilities in practice
+
+- **Multi-camera perception.** The system aligns detections, depth and camera poses by capture time. Two cameras tracked a tag for 60 seconds in [one run](https://github.com/JCHENG-Robotics/jcheng-perception/blob/beae633f41a3a72b114544dfc710405c08fbf83d/ACCEPTANCE.md#L105-L106). The wrist depth stream stalled during the repeat.
+- **Visual manipulation.** On [ArmPi Ultra](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md), correcting the target at a low grasp pose raised cube grasp success from 12/24 to 24/24 in a paired hardware experiment.
+- **Supervised control.** In [one PiPER X session](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance), Studio replayed an eight-second trajectory with bus feedback and tested a software stop during a separate move.
+- **Data and learning.** Studio records [batch reviews](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86). Learning [exports selected episodes](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/docs/DATASET-QC.md), [maps LeRobot frames to source rows](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83) and supports [offline SmolVLA training](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/README.md).
+- **Robot simulation.** A [shared launcher](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/MULTI_ROBOT.md) builds mock or Gazebo environments from three robot profiles. [MuJoCo replays](https://jerichocheng.github.io/en/evidence/tray-replays/) and [paired experiments](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/GSH-C5-SEATING-REVIEW.md) explore grip, contact and feedback.
+- **Task evaluation.** The PiPER X [tray study](https://jerichocheng.github.io/en/projects/piper-x-manipulation/) documents [one supervised placement](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place) and [a retry](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place) where all placement commands completed but the tray failed to seat. [Stills](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-stages.webp) · [34 s recording](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4). The side view cannot confirm seating or identify the trial.
+
+## Repository guide
 
 | Area | Repositories and responsibilities |
 | --- | --- |
@@ -57,10 +56,9 @@ Each hardware session requires explicit operator authorization and on-site super
 | **Tools** | [jcheng-ops](https://github.com/JCHENG-Robotics/jcheng-ops) · Service monitoring, recovery and activity tracking<br>[jcheng-agent-harness](https://github.com/JCHENG-Robotics/jcheng-agent-harness) · Offline checks for engineering tasks and review evidence<br>[.github](https://github.com/JCHENG-Robotics/.github) · Policies, shared CI workflows and release manifests |
 | **Research** | [jcheng-research](https://github.com/JCHENG-Robotics/jcheng-research) · Research reports and experiment design<br>[jcheng-manipulation](https://github.com/JCHENG-Robotics/jcheng-manipulation) · Frozen ArmPi Ultra v1.0.0 baseline and experiment records |
 
-## MuJoCo simulation
+Hardware trials require individual authorization and on-site supervision. A software stop cannot replace a hardware emergency stop.
 
-[![MuJoCo comparison. One tray corner catches on the rim on the left. The tray lines up with the opening on the right.](https://jerichocheng.github.io/media/projects/piper-tray/dock-poster.webp)](https://jerichocheng.github.io/en/evidence/tray-replays/#dock)
+**Development freeze · 21 December 2026**<br>
+[Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) is a component release. The ecosystem candidate [`0.4.0-rc.1`](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json) has passed offline checks only. [Integration and hardware acceptance](https://github.com/JCHENG-Robotics/.github/blob/main/releases/corrections/ecosystem-0.4.0-rc.1.owner-attestation-20261221.json) still require primary records and independent review. Deployment remains on hold.
 
-On the left, the hand keeps its grip when the tray hits the rim. On the right, the controller adjusts the tray’s position using the gap around it, then releases it on contact with the bottom. [Watch all five simulations](https://jerichocheng.github.io/en/evidence/tray-replays/) · [Read the seating study](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/main/docs/GSH-C5-SEATING-REVIEW.md)
-
-[Architecture layers](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [Repository boundaries](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md) · [ArmPi baseline evidence](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/v1.0.0/evidence) · [Roadmap](https://github.com/JCHENG-Robotics/.github/blob/main/ROADMAP.md) · [Changelog](https://github.com/JCHENG-Robotics/.github/blob/main/CHANGELOG.md) · [Contributing](https://github.com/JCHENG-Robotics/.github/blob/main/CONTRIBUTING.md) · [Report a vulnerability](https://github.com/JCHENG-Robotics/.github/blob/main/SECURITY.md)
+[Repository boundaries](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md) · [ArmPi baseline evidence](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/v1.0.0/evidence) · [Roadmap](https://github.com/JCHENG-Robotics/.github/blob/main/ROADMAP.md) · [Changelog](https://github.com/JCHENG-Robotics/.github/blob/main/CHANGELOG.md) · [Contributing](https://github.com/JCHENG-Robotics/.github/blob/main/CONTRIBUTING.md) · [Report a vulnerability](https://github.com/JCHENG-Robotics/.github/blob/main/SECURITY.md)

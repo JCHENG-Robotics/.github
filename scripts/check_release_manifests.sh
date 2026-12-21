@@ -158,6 +158,13 @@ def path_has_content(resolved: str) -> bool:
     return False
 
 
+def evidence_ready(resolved: dict) -> bool:
+    """Only a checkable existing non-empty artifact can derive a verified flag."""
+    if not (resolved.get("checkable") and resolved.get("exists") and resolved.get("resolved")):
+        return False
+    return path_has_content(resolved["resolved"])
+
+
 def reviewer_state(root: Path, release_date) -> dict:
     info = {"path": None, "exists": False, "reviewer": None, "result": None, "approved": False}
     if not isinstance(release_date, str) or not release_date:
@@ -215,14 +222,14 @@ def evaluate(manifest: dict, manifest_path: Path, root: Path, workspace: Path | 
                 f"{resolved['repository']}:{resolved['path']} not checked without --workspace",
             )
         kind = resolved["kind"]
-        if kind in OFFLINE_KINDS:
+        if evidence_ready(resolved) and kind in OFFLINE_KINDS:
             offline_supported = True
-        if kind == "integration":
+        if evidence_ready(resolved) and kind == "integration":
             integration_supported = True
         if kind == "hardware":
             hardware_refs.append((ref, resolved))
 
-    hardware_supported = bool(hardware_refs)
+    hardware_supported = any(evidence_ready(item) for _, item in hardware_refs)
     repositories = manifest.get("repositories") if isinstance(manifest.get("repositories"), list) else []
     all_repos_verified = bool(repositories) and all(
         isinstance(item, dict) and item.get("validation_status") == "verified"
@@ -350,6 +357,9 @@ def main(argv: list[str]) -> int:
         if not paths:
             print(f"ERROR no release manifests found under {root / 'releases'}", file=sys.stderr)
             return 1
+        # Default gate checks the current release; historical manifests must
+        # be named explicitly (with --workspace when external refs are used).
+        paths = [paths[-1]]
     schema_path = root / "releases" / "schema" / "ecosystem-release.v1.schema.json"
     failed = False
     for path in paths:

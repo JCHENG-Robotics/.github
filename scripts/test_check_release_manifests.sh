@@ -14,12 +14,22 @@ CORRECTION="$ROOT/releases/corrections/ecosystem-0.4.0-rc.1.correction.json"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
+# Pending-review root isolates tests from the live acceptance record.
+pending_root="$tmp/pending-root"
+mkdir -p "$pending_root/acceptance" "$pending_root/dev" \
+  "$pending_root/releases/corrections" "$pending_root/releases/schema"
+cp "$ROOT/dev/piper-fixed-cell-offline.sh" "$pending_root/dev/"
+cp "$ROOT/releases/corrections/"*.json "$pending_root/releases/corrections/"
+cp "$ROOT/releases/schema/"* "$pending_root/releases/schema/"
+printf '{"reviewer":"pending","result":"inconclusive"}\n' >"$pending_root/acceptance/ecosystem-2026-12-17.json"
+printf '{"reviewer":"pending","result":"inconclusive"}\n' >"$pending_root/acceptance/ecosystem-2026-12-03.json"
+
 pass=0
 fail=0
 
 # 1. Corrected manifest is accepted.
 set +e
-bash "$CHECK" --manifest "$CORRECTED" >"$tmp/corrected.out" 2>&1
+bash "$CHECK" --manifest "$CORRECTED" --root "$pending_root" >"$tmp/corrected.out" 2>&1
 code=$?
 set -e
 if [[ "$code" -eq 0 ]] && grep -q "status=partially_verified" "$tmp/corrected.out"; then
@@ -33,7 +43,7 @@ fi
 
 # 2. Preserved original contradictory manifest is rejected.
 set +e
-bash "$CHECK" --manifest "$ORIGINAL" >"$tmp/original.out" 2>&1
+bash "$CHECK" --manifest "$ORIGINAL" --root "$pending_root" >"$tmp/original.out" 2>&1
 code=$?
 set -e
 if [[ "$code" -ne 0 ]] && grep -q "SUMMARY-OVERCLAIM-STATUS" "$tmp/original.out" \
@@ -48,9 +58,23 @@ else
   fail=$((fail + 1))
 fi
 
-# 3. Previous 0.3.0-rc.1 manifest remains accepted.
+# 3. Previous 0.3.0-rc.1 manifest remains accepted when its external
+#    hardware/integration/mock references are checkable in a workspace.
+legacy_ws="$tmp/legacy-workspace"
+mkdir -p "$legacy_ws/jcheng-system/deploy/piper-cell/evidence/20261201_pick_place" \
+  "$legacy_ws/jcheng-perception/evidence/servo_fusion_20261202" \
+  "$legacy_ws/jcheng-learning/evidence/20261130_m3-closed-loop" \
+  "$legacy_ws/jcheng-studio/evidence/20261201_piper_m4"
+for path in \
+  "$legacy_ws/jcheng-system/deploy/piper-cell/evidence/20261201_pick_place/trial.jsonl" \
+  "$legacy_ws/jcheng-perception/evidence/servo_fusion_20261202/report.json" \
+  "$legacy_ws/jcheng-learning/evidence/20261130_m3-closed-loop/report.json" \
+  "$legacy_ws/jcheng-studio/evidence/20261201_piper_m4/report.json"; do
+  echo '{"fixture":true}' >"$path"
+done
 set +e
-bash "$CHECK" --manifest "$ROOT/releases/ecosystem-0.3.0-rc.1.json" >"$tmp/legacy.out" 2>&1
+bash "$CHECK" --manifest "$ROOT/releases/ecosystem-0.3.0-rc.1.json" \
+  --root "$ROOT" --workspace "$legacy_ws" >"$tmp/legacy.out" 2>&1
 code=$?
 set -e
 if [[ "$code" -eq 0 ]]; then
@@ -63,7 +87,7 @@ else
 fi
 
 # 4. Derivation reports the unverified scope for the corrected manifest.
-bash "$CHECK" --derive-summary --manifest "$CORRECTED" >"$tmp/derived.json" 2>&1
+bash "$CHECK" --derive-summary --manifest "$CORRECTED" --root "$pending_root" >"$tmp/derived.json" 2>&1
 set +e
 python3 - "$tmp/derived.json" <<'PY'
 import json, sys
@@ -131,7 +155,7 @@ for repo in data["repositories"]:
 json.dump(data, open(sys.argv[2], "w"), indent=2)
 PY
 set +e
-bash "$CHECK" --manifest "$tmp/overclaim.json" --root "$ROOT" >"$tmp/overclaim.out" 2>&1
+bash "$CHECK" --manifest "$tmp/overclaim.json" --root "$pending_root" >"$tmp/overclaim.out" 2>&1
 code=$?
 set -e
 if [[ "$code" -ne 0 ]] && grep -q "SUMMARY-VERIFIED-NO-HARDWARE-EVIDENCE" "$tmp/overclaim.out" \
@@ -195,6 +219,29 @@ if [[ "$code" -ne 0 ]] && grep -q "EVIDENCE-PATH-MISSING" "$tmp/upgraded-missing
 else
   echo "FAIL: missing hardware record not rejected (exit $code)"
   sed 's/^/  /' "$tmp/upgraded-missing.out"
+  fail=$((fail + 1))
+fi
+
+# 9. An external unchecked hardware reference must not derive hardware_verified.
+python3 - "$CORRECTED" "$tmp/external-hardware.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+data["validation_summary"]["hardware_verified"] = True
+data["evidence_references"].append(
+    {"repository": "jcheng-system", "path": "nonexistent-e11.jsonl", "kind": "hardware"}
+)
+json.dump(data, open(sys.argv[2], "w"), indent=2)
+PY
+set +e
+bash "$CHECK" --manifest "$tmp/external-hardware.json" --root "$pending_root" >"$tmp/external-hardware.out" 2>&1
+code=$?
+set -e
+if [[ "$code" -ne 0 ]] && grep -q "SUMMARY-OVERCLAIM-HARDWARE_VERIFIED" "$tmp/external-hardware.out"; then
+  echo "PASS: unchecked external hardware reference cannot derive hardware_verified"
+  pass=$((pass + 1))
+else
+  echo "FAIL: unchecked external hardware reference accepted (exit $code)"
+  sed 's/^/  /' "$tmp/external-hardware.out"
   fail=$((fail + 1))
 fi
 

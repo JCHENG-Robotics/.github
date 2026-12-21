@@ -1,8 +1,9 @@
 # Organization profile assets
 
-> Updated 2026-12-17. Architecture, dependencies and roadmap diagrams reflect
-> the current contract and platform status. The roadmap records the offline
-> RGB-D replay and the continuing OCM C5 block. The learning diagram includes
+> Updated 2026-12-21. The PiPER X hardware clip and previews are documented
+> in §3.1. The earlier diagrams reflect the 2026-12-16 snapshot. The roadmap
+> records the offline RGB-D replay and the continuing OCM C5 block.
+> The learning diagram includes
 > optional dataset quality review before an approved LeRobot export, with the
 > capture core in mock scope and the read-only Studio LAN status and review
 > checks.
@@ -12,8 +13,6 @@
 > committed with provenance or linked from an owner repository (see §3.1).
 
 The December 16 replay note in the motion and roadmap figures comes from [Studio #81](https://github.com/JCHENG-Robotics/jcheng-studio/pull/81). The learning workflow distinguishes the existing dataset evidence from the later offline reimport in [Learning #78](https://github.com/JCHENG-Robotics/jcheng-learning/pull/78). Historical evidence figures retain their original scope.
-
-The December 17 roadmap and motion notes are scoped to the PiPER fixed-cell site. The candidate manifest records provisional E09 admission and single-session E10/E11 evidence. The architecture shows the tagged Studio component version.
 
 ## 1. File map
 
@@ -31,7 +30,9 @@ The December 17 roadmap and motion notes are scoped to the PiPER fixed-cell site
 | `photos/jcheng-studio-data-review.webp` | 1440×960 | JCHENG Studio review workbench with synthetic sample data |
 | `photos/armpi-debug-studio.jpg` | 1100×825 | Frozen baseline operator console |
 | `photos/ore-s1-public-overlay.jpg` | 1100×825 | Offline ore S1 overlay on public data |
-| *(external)* PiPER X tray image | 900×600 | Linked from `jcheng-system` evidence; not copied (see §3.1) |
+| [Full PiPER X hardware video](video/piper-x-tray-hardware.mp4) | 720×1280 | 34 s, original speed, silent H.264 |
+| [Tray sequence](video/piper-x-tray-stages.webp) | 1672×632 | Grip, transfer and withdrawal |
+| [Motion preview](video/piper-x-tray-preview.webp) | 462×484 | Cropped excerpt at twice the recorded speed |
 
 ## 2. Light / dark convention
 
@@ -66,15 +67,26 @@ The legacy 8-week Panda simulation (`jcheng-manipulation/docs/demo.gif`) is
 **not** stored here. It is linked from the Hardware section as archived work and
 is explicitly **not** ArmPi hardware.
 
-### 3.1 Cross-repo evidence image (linked, not copied)
+### 3.1 PiPER X hardware footage
 
-| Image | Source | License | Use |
-|---|---|---|---|
-| PiPER X tray-seat attempt | `jcheng-system/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png` | `jcheng-system` has no `LICENSE`; the review is pending | Linked by raw URL from the Hardware section. It is the owner's supervised evidence, not a third-party asset. The caption states one pass, a failed tray retry and no production path. |
+The owner supplied the side-view recording and authorized public display of
+the silent video and previews on 2026-12-21. That date refers to publication
+approval. The recording date and session ID are unknown.
 
-A PiPER X evidence image is now linked from `jcheng-system` (§3.1). No AR5
-photograph exists. Do not substitute a render, a vendor image or a different
-platform.
+The MP4 retains all 1,021 frames, their presentation timestamps and the full
+camera view. The export removes the audio track and source metadata. The
+three-panel image uses crops at approximately 13.8, 18.0 and 30.8 seconds.
+The animated WebP shows 10.5–31.5 seconds at 2× speed.
+
+The side view shows the gripper lifting the tray, moving it over the black
+fixture and releasing it. The contact between the tray and fixture is obscured.
+The [initial trial](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place)
+and [later retry](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place)
+are separate records from 2026-12-01. Neither has been matched to this clip.
+
+The older [retry photograph](https://github.com/JCHENG-Robotics/jcheng-system/blob/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png)
+remains in `jcheng-system`. It shows the unsuccessful retry. Keep platform
+and trial labels with each image. No AR5 photograph is available here.
 
 ## 4. SVG construction
 

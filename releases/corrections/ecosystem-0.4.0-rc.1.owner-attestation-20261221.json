@@ -1,0 +1,25 @@
+{
+  "schema": "jcheng.owner-attestation.v1",
+  "ecosystem_version": "0.4.0-rc.1",
+  "recorded_date": "2026-12-21",
+  "owner": "JerichoCheng",
+  "scope": [
+    "E09 site admission",
+    "E10 stop test",
+    "E11 formal supervised batch"
+  ],
+  "owner_position": "The owner designates E09-E11 evidence and sign-off as verified and hardware verified for business tracking, and authorizes remaining project 01 and audit V2 work on that basis.",
+  "evidence_status": "No primary E09/E10/E11 raw records or named independent-QA sign-off were provided with this attestation; it records the owner's decision, not newly discovered primary evidence.",
+  "machine_verification": {
+    "validation_summary.status": "partially_verified",
+    "offline_verified": true,
+    "integration_verified": false,
+    "hardware_verified": false,
+    "reason": "The release manifest remains evidence-derived. An owner attestation is not accepted as a primary hardware artifact by scripts/check_release_manifests.sh."
+  },
+  "effect": "The corrected 0.4.0-rc.1 manifest and verifier result are unchanged by this record. Raising machine-derived status to verified still requires checkable primary records with repository path, commit and SHA-256 plus owner and independent-QA approval.",
+  "related": [
+    "releases/corrections/ecosystem-0.4.0-rc.1.correction.json",
+    "releases/corrections/ecosystem-0.4.0-rc.1.original.json"
+  ]
+}

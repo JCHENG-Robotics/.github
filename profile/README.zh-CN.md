@@ -1,11 +1,13 @@
 # JCHENG Robotics
 
-**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md)<br>
-[实机录像](#piper-x-托盘抓放) · [生态如何运作](#生态如何运作) · [仓库导航](#仓库导航) · [仿真对照](#mujoco-仿真对照)
+**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md) · [研究方向](https://jerichocheng.github.io/research/) · [简历与联系](https://jerichocheng.github.io/cv/)<br>
+[实机录像](#piper-x-实机抓放) · [仿真实验](#mujoco-入槽对照实验) · [生态如何运作](#生态如何运作) · [仓库导航](#仓库导航)
 
-JCHENG Robotics 基于 ROS 2 开发机械臂操作工具。我们在 PiPER X 固定工位上研究机器人的感知、抓放与示教学习。
+**机械臂到位了，托盘也入槽了吗？**
 
-## PiPER X 托盘抓放
+我是[程科玮（Jericho Cheng）](https://jerichocheng.github.io/about/)。JCHENG Robotics 是我创建的机器人操作研究项目。我基于 ROS 2 设计了系统架构，开发了 Studio 操作台，并集成了 PiPER X 运动控制。
+
+## PiPER X 实机抓放
 
 **实机录像** · [下载完整视频（34 秒，原速，静音 MP4）](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4)
 
@@ -18,18 +20,39 @@ JCHENG Robotics 基于 ROS 2 开发机械臂操作工具。我们在 PiPER X 固
 
 </details>
 
-松爪后，托盘留在黑色定位框上。侧拍角度看不清底部是否完全入槽，录像对应的试验场次也未确认。
+*侧拍可见抓取、搬运和松爪，无法确认托盘底部是否完全入槽，也无法确定对应场次。*
 
-**2026-12-01 实机记录** · 在[一次受监督的试验](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place)中，操作员提供托盘位姿，机械臂完成了抓取、搬运、入框和松爪。[后续复测](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place)的放置指令均返回 `COMPLETED`，但操作员确认托盘未入槽。
+2026 年 12 月 1 日，我用操作员提供的托盘位姿测试了开环放置。[一次受监督的试验](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place)中，托盘顺利入槽。[后续复测](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place)中，所有放置指令都返回了 `COMPLETED`，现场观察却发现托盘没有对准槽口。
 
-> **开发冻结中 · 2026-12-21**<br>
-> 生态候选版 [`0.4.0-rc.1`](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json) 的[自动校验结果](https://github.com/JCHENG-Robotics/.github/blob/main/releases/corrections/ecosystem-0.4.0-rc.1.owner-attestation-20261221.json)仅确认离线检查通过。集成与实机验收仍缺原始记录和独立评审签署。生态尚无稳定版，未达到部署条件。
+我将**动作执行结果**与**托盘实际位置**分开记录，还[修正了工位到机械臂基座的坐标变换](https://github.com/JCHENG-Robotics/jcheng-system/pull/75)，并让[任务在动作未完成时停止](https://github.com/JCHENG-Robotics/jcheng-system/pull/88)。[查看工程案例](https://jerichocheng.github.io/projects/piper-x-manipulation/)
+
+## MuJoCo 入槽对照实验
+
+我在已有的位置与俯仰反馈基础上，加入了绕世界坐标系 X 轴的滚转反馈。在每档观测偏差下，两种控制器都测试[同一组 24 个抓取点沿 X 轴负向偏移的工况](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/evidence/20261208_gsh_c5_roll_review/negative-edge.json)。松爪前和夹爪撤离后，托盘都要接触槽底且位置对准，才算通过。
+
+| X 轴观测偏差 | 基线 | 加入滚转反馈 |
+| --- | ---: | ---: |
+| 0 mm | 18/24 | **24/24** |
+| +0.010 mm | 14/24 | **24/24** |
+
+抓取点居中或沿 X 轴正向偏移时，两种控制器均通过全部工况。加入滚转反馈后，最接近 0.40 mm 横向误差上限的一例只剩 **0.013 mm** 余量。改善仅见于上述仿真条件，实机效果仍待验证。
+
+[复现步骤与完整结果](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/GSH-C5-SEATING-REVIEW.md) · [控制器与入槽判据](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/scripts/gsh_c5.py#L361-L389)
+
+<details>
+<summary>另看五段 MuJoCo 仿真演示</summary>
+
+[![MuJoCo 仿真对照。左侧托盘一角碰到槽沿，右侧托盘对准槽口。](https://jerichocheng.github.io/media/projects/piper-tray/dock-poster.webp)](https://jerichocheng.github.io/evidence/tray-replays/#dock)
+
+这组演示中，左侧托盘一角卡在槽沿，右侧控制器根据托盘周围的间隙微调位置。[观看五段仿真回放](https://jerichocheng.github.io/evidence/tray-replays/)
+
+</details>
+
+**下一步研究** · 松爪后，相机能否识别搭在槽沿上的托盘？我计划让评审者在看不到运动指令返回值的情况下独立标注，再统计视觉系统将未入槽误判为成功的次数。[研究计划](https://jerichocheng.github.io/research/)
 
 ## 生态如何运作
 
-以搬运托盘为例，**Devices** 描述机械臂和夹爪的能力，**Scenarios** 定义托盘怎样才算放好，**Applications** 将抓取、搬运和放置编排成计划。可以先用[固定工位脚本](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh)离线跑一遍模拟任务。
-
-**Interfaces** 定义各模块共用的消息和接口。**Perception** 提供物体的位姿估计，应用通过网关提交运动请求。在[获准的实机路径](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md)上，只有 **System** 能执行运动。指令经 `ExecuteMotion` 校验后，由硬件桥下发给机械臂。
+**Devices** 描述设备能力，**Scenarios** 定义成功条件，**Perception** 估计物体位姿，**Applications** 编排任务步骤。在[这套架构](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md)中，Studio 和 Applications 通过网关提交请求，只有 **System** 能经由 `ExecuteMotion` 向机械臂下发指令。
 
 ```mermaid
 flowchart TD
@@ -40,10 +63,10 @@ flowchart TD
     P -.->|总线反馈| G
 ```
 
-- **验证放置结果** · System 用[总线反馈](https://github.com/JCHENG-Robotics/jcheng-studio/tree/main/evidence/20261216_piper_replay_v013_hardware_acceptance)确认机械臂是否到位。托盘是否入槽还要单独观测。Benchmark 按场景定义的成功条件评测每次试验。
-- **复用示教数据** · [Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) 独立发布后，Studio 主线增加了[批次复核快照](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86)。Learning 读取快照，导出 LeRobot 数据时保留[每帧到源数据的映射](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83)。
+- **执行与评估** · [总线反馈](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance)用于确认机械臂的最终位置。Benchmark 根据任务判据评估记录中的观测结果。[离线查看模拟搬运流程](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh)
+- **示教数据** · Studio 主线为每个批次保存[复核快照](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86)。Learning 将[导出的 LeRobot 数据逐帧映射回源记录](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83)，便于追溯每条训练样本。
 
-每次实机试验都需要操作员单独授权并现场监督。软件停止不能替代硬件急停。
+实机试验需要逐次授权和现场监督。软件停止不能替代硬件急停。
 
 ## 仓库导航
 
@@ -57,10 +80,7 @@ flowchart TD
 | **工程** | [jcheng-ops](https://github.com/JCHENG-Robotics/jcheng-ops) · 服务监控、故障恢复与活动登记<br>[jcheng-agent-harness](https://github.com/JCHENG-Robotics/jcheng-agent-harness) · 离线校验工程任务与评审证据<br>[.github](https://github.com/JCHENG-Robotics/.github) · 组织规范、共享 CI 工作流与版本清单 |
 | **研究** | [jcheng-research](https://github.com/JCHENG-Robotics/jcheng-research) · 技术调研、实验设计与分析报告<br>[jcheng-manipulation](https://github.com/JCHENG-Robotics/jcheng-manipulation) · ArmPi Ultra v1.0.0 冻结基线与实验记录 |
 
-## MuJoCo 仿真对照
+**开发冻结中 · 2026 年 12 月 21 日**<br>
+[Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) 为独立组件版本。生态候选版 [`0.4.0-rc.1`](https://github.com/JCHENG-Robotics/.github/blob/main/releases/ecosystem-0.4.0-rc.1.json) 仅通过离线检查。[集成与实机验收](https://github.com/JCHENG-Robotics/.github/blob/main/releases/corrections/ecosystem-0.4.0-rc.1.owner-attestation-20261221.json)仍需原始记录及独立评审，部署暂缓。
 
-[![MuJoCo 仿真对照。左侧托盘一角碰到槽沿，右侧托盘对准槽口。](https://jerichocheng.github.io/media/projects/piper-tray/dock-poster.webp)](https://jerichocheng.github.io/evidence/tray-replays/#dock)
-
-左侧托盘碰到槽沿，机械手保持夹持。右侧控制器根据间隙微调位置，待托盘触底后松手。[观看五段仿真回放](https://jerichocheng.github.io/evidence/tray-replays/) · [查看入槽对照实验](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/main/docs/GSH-C5-SEATING-REVIEW.md)
-
-[分层架构](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [仓库职责边界](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md) · [ArmPi 基线证据](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/v1.0.0/evidence) · [路线图](https://github.com/JCHENG-Robotics/.github/blob/main/ROADMAP.md) · [变更记录](https://github.com/JCHENG-Robotics/.github/blob/main/CHANGELOG.md) · [贡献指南](https://github.com/JCHENG-Robotics/.github/blob/main/CONTRIBUTING.md) · [报告安全问题](https://github.com/JCHENG-Robotics/.github/blob/main/SECURITY.md)
+[仓库职责边界](https://github.com/JCHENG-Robotics/.github/blob/main/docs/repo-boundaries.md) · [ArmPi 基线证据](https://github.com/JCHENG-Robotics/jcheng-manipulation/tree/v1.0.0/evidence) · [路线图](https://github.com/JCHENG-Robotics/.github/blob/main/ROADMAP.md) · [变更记录](https://github.com/JCHENG-Robotics/.github/blob/main/CHANGELOG.md) · [贡献指南](https://github.com/JCHENG-Robotics/.github/blob/main/CONTRIBUTING.md) · [报告安全问题](https://github.com/JCHENG-Robotics/.github/blob/main/SECURITY.md)

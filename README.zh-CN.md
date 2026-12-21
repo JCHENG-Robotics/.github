@@ -8,8 +8,13 @@
 
 组织主页：[profile/README.md](profile/README.md) | [profile/README.zh-CN.md](profile/README.zh-CN.md)
 
+## 主线进展（2026-12-19）
+
+[Scenarios #17](https://github.com/JCHENG-Robotics/jcheng-scenarios/pull/17) 已合并 `fixed_cell_transfer` 0.1.0 草案的进度文档与验收报告。12 月 17 日离线目录门禁记录四个登记场景（三个已准入、一个草案）、24 个 profile、零错误。站点标识仍待确认，场景参数与阈值仍待验证。
+
 ## 主线进展（2026-12-17）
 
+- **Studio 组件发布。** [Studio v1.0.0](https://github.com/JCHENG-Robotics/jcheng-studio/releases/tag/v1.0.0) 已于 2026-12-17 从指向 `fef50a69` 的附注标签发布，生态候选清单也固定该提交。ST-15、ST-16、ST-22 在 Studio 侧离线与 Mock 验证范围内关闭。该版本的 Studio 实机证据为 12 月 16 日的单臂受监督回放。生态部署仍未就绪。
 - **0.4.0-rc.1 候选清单。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75)、[#76](https://github.com/JCHENG-Robotics/.github/pull/76) 与 [#77](https://github.com/JCHENG-Robotics/.github/pull/77) 增加 8 个仓库的候选清单 [`releases/ecosystem-0.4.0-rc.1.json`](releases/ecosystem-0.4.0-rc.1.json)（渠道 `release-candidate`，schema 校验通过），绑定已合并的默认分支提交，契约固定为 `jcheng-interfaces` v0.9.0。（**2026-12-19 已更正**，审计 V2 F2-0002/F2-0003）：清单汇总改为 `partially_verified`——仅离线已验证，集成与硬件**未验证**（无 E09-E11 原始记录或签署）；每个仓库条目的 `validation_status` 均为 `partially_verified`，`deployment_readiness` 为 `not_ready`（`jcheng-interfaces` 为 `not_applicable`）。原过度声明保留在 `releases/corrections/ecosystem-0.4.0-rc.1.original.json` 并附更正记录，`scripts/check_release_manifests.sh` 拒绝原清单。它不是稳定发布；没有为其发布标签或 GitHub Release，复审签署仍待完成。
 - **PiPER 固定单元离线入口（E08）。** [.github #75](https://github.com/JCHENG-Robotics/.github/pull/75) 增加 [`dev/piper-fixed-cell-offline.sh`](dev/piper-fixed-cell-offline.sh)，这是仅 mock 的离线验收入口：先校验候选提交 SHA、契约哈希与 mock 模式，再离线运行 Devices、Scenarios、Applications 与 Benchmark。它会拒绝类硬件环境，不发出运动、设备或 DDS 指令。
 - **E09 现场准入（未验证的文字声明，2026-12-19 更正）。** 原 [.github #76](https://github.com/JCHENG-Robotics/.github/pull/76) 声明（机械臂 H-V1.2-1 / S-V1.9-1、DexHand 固件 27143、手眼 1.1 mm / 0.23 deg、所有者/QA 临时签署容差）在任何冻结树中都没有原始记录或签署文件，已标记为未验证。DexHand021 S-T 不在候选 devices 提交中，也不属于 0.9.0 网关契约。

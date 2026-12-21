@@ -4,7 +4,7 @@
   "release_date": "2026-12-17",
   "channel": "release-candidate",
   "generated_from": {
-    "source": "E08 offline integration + E09 site admission + E10 stop/pilot + E11 formal batch (eco-v1 execution)",
+    "source": "E08 mock-only offline integration; E09/E10/E11 site claims recorded only as unverified prose (Audit V2 F2-0002/F2-0003 correction; original preserved at releases/corrections/ecosystem-0.4.0-rc.1.original.json)",
     "audited_at": "2026-12-17T16:15:00Z",
     "git_baseline": "remote-default",
     "predecessor": "releases/ecosystem-0.3.0-rc.1.json"
@@ -49,7 +49,7 @@
       ],
       "known_limitations": [
         "Candidate registry declares PiPER X and AGX gripper; the site end effector is DexHand021 S-T (dexrobot.dexhand021s profile recorded on a devices branch, not in this candidate commit)",
-        "E09 site measured: arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143 (board id 1); calibration and E10/E11 results are in the site E09/E10/E11 records"
+        "E09 site identifiers/calibration (arm H-V1.2-1 / S-V1.9-1, DexHand firmware 27143) are unverified prose claims; no primary E09 admission record, raw file, commit or hash is bound in this manifest"
       ],
       "evidence_references": [
         "registry/devices/agilex.piper-x.yaml",
@@ -72,7 +72,8 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "Scenario is device-independent and writes no thresholds; E09 site identifiers and provisional tolerances are in the site admission record"
+        "Scenario is device-independent and writes no thresholds",
+        "E09 site identifiers and provisional tolerances are unverified prose claims; no primary E09 admission record, raw file, commit or hash is bound in this manifest"
       ],
       "evidence_references": [
         "scenarios/fixed_cell_transfer"
@@ -94,7 +95,7 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "E09 site calibration: hand-eye 1.1 mm / 0.23 deg spread, D435i base extrinsic, table plane RMS 2.05 mm; formal reference measurement still pending"
+        "E09 site calibration values (hand-eye 1.1 mm / 0.23 deg spread, D435i base extrinsic, table plane RMS 2.05 mm) are unverified prose claims; no primary E09 record is bound and formal reference measurement remains pending"
       ],
       "evidence_references": [
         "scripts/seat_witness.py"
@@ -121,10 +122,10 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "E09 deployed interfaces 0.9.0 PiPER gateway on 127.0.0.1:8769 from this commit (contract e2688e93, DISARMED)",
+        "E09 deployed interfaces 0.9.0 PiPER gateway on 127.0.0.1:8769 from this commit (contract e2688e93, DISARMED) is an unverified prose claim; no primary E09 record is bound",
         "0.9.0 gateway serves the PiPER arm only; DexHand021 S-T is driven via the site CAN FD bridge (not in the 0.9.0 contract)",
-        "E10 stop test passed (10 trials, ui_to_physical_stop max 30.66 ms / p95 29.81 ms, post-stop drift <=0.03 deg) and E11 formal batch passed 10/10 (slot->tape, DexHand camera second view)",
-        "Site batch used the supervised settle override 0.8 and provisional tolerances; no certified e-stop/brake/self-collision model"
+        "E10 stop test (claimed N=10, ui_to_physical_stop max 30.66 ms / p95 29.81 ms, post-stop drift <=0.03 deg) and E11 10/10 batch are unverified prose claims; no primary raw E10/E11 records, report references, commits or hashes are bound",
+        "Claimed site conditions (settle override 0.8, provisional tolerances, no certified e-stop/brake/self-collision model) are unverified prose; no signed record is bound"
       ],
       "evidence_references": [
         "scripts/stop_measurement.py",
@@ -149,7 +150,7 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "E11 formal site batch executed with the site pilot runner (gateway arm + DexHand CAN bridge); this draft recipe still holds placeholder targets and was not used on hardware"
+        "E11 formal site batch and the claimed site pilot runner are unverified: no primary E11 record or runner path is present in this candidate; this draft recipe still holds placeholder targets and was not used on hardware"
       ],
       "evidence_references": [
         "recipes/piper-fixed-cell-transfer.yaml"
@@ -171,12 +172,14 @@
         "fixed_cell_transfer"
       ],
       "known_limitations": [
-        "E11 formal hardware batch recorded in site evidence: N=10, success 10/10, slot->tape, second view DexHand camera; thresholds are provisional-signed in the E09 admission record",
-        "Offline suite remains L3/mock for classification tests; hardware report is separate"
+        "Pinned jcheng-benchmark commit records fixed-cell-transfer-v1 as a draft L3/mock suite: no suite has run on hardware and the proposed thresholds await owner/QA sign-off; the original E11 hardware batch and provisional-signed threshold claims are withdrawn",
+        "Offline fixtures (formal_mock.jsonl positive 9/10) are explicitly mock classification/counting checks, not hardware or formal site-trial acceptance; site trials are unverified per benchmarks/admissions/fixed-cell-transfer-v1.json"
       ],
       "evidence_references": [
         "benchmarks/suites/fixed-cell-transfer-v1.yaml",
-        "tests/fixtures/fixed_cell_transfer"
+        "benchmarks/admissions/fixed-cell-transfer-v1.json",
+        "tests/fixtures/fixed_cell_transfer",
+        "ACCEPTANCE.md"
       ],
       "deployment_readiness": "not_ready",
       "rollback_reference": null
@@ -197,9 +200,9 @@
       ],
       "supported_scenarios": [],
       "known_limitations": [
-        "Studio offline full check passed on this commit on 2026-12-17 (OFFLINE VERIFICATION OK, 8 steps; log sha256 d32096be...)",
+        "Studio offline full check passed on this commit on 2026-12-17 (OFFLINE VERIFICATION OK, 8 steps; log sha256 d32096be...) is an offline claim only; primary log not bound in this manifest",
         "Owner confirmed Studio is not the sole operator observation path; no P0 escalation",
-        "E11 second view used the DexHand integrated camera, not Studio"
+        "E11 second-view claim (DexHand integrated camera, not Studio) is unverified prose; no primary E11 record is bound"
       ],
       "evidence_references": [
         "evidence/20261216_piper_replay_v013_hardware_acceptance"
@@ -209,23 +212,27 @@
     }
   ],
   "validation_summary": {
-    "status": "verified",
+    "status": "partially_verified",
     "offline_verified": true,
-    "integration_verified": true,
-    "hardware_verified": true,
+    "integration_verified": false,
+    "hardware_verified": false,
     "notes": [
+      "Corrected 2026-12-19 for Audit V2 P0 findings F2-0002/F2-0003; original contradictory manifest preserved at releases/corrections/ecosystem-0.4.0-rc.1.original.json",
       "Candidate commit_sha values bind the merged default-branch commits after PRs #16/#30/#92/#171/#40/#75 (2026-12-17)",
-      "E08 cross-repository mock integration passed; E09 site admission filled 2026-12-17 (tolerances/identifiers provisional per owner)",
-      "E10 stop special test passed (N=10, ui_to_physical_stop max 30.66 ms / p95 29.81 ms vs 100 ms bound; post-stop displacement <=0.03 deg)",
-      "E11 formal supervised batch passed: 10/10 success (slot->tape), edge_only/slipped/unknown/safety_abort = 0; second view DexHand camera",
-      "jcheng-studio offline full check passed on candidate commit fef50a6"
+      "Offline only: E08 mock-only offline entry dev/piper-fixed-cell-offline.sh and the pinned jcheng-benchmark L3/mock fixed-cell-transfer-v1 draft suite/fixtures; mock fixtures are not hardware acceptance",
+      "Not verified: E09 site admission, E10 stop test and E11 formal batch have no primary raw records, commits, hashes, signed protocol/thresholds, effective time, trials, executor identity, report reference or site pilot runner in any frozen tree",
+      "Not verified: jcheng-benchmark records no hardware run and thresholds pending owner/QA sign-off (draft suite), contradicting the original E11 hardware and provisional-signed threshold claim",
+      "E08 offline evidence is recorded as offline only; no signed integration verification or acceptance reviewer approval is bound",
+      "Reviewer sign-off status: pending (acceptance/ecosystem-2026-12-17.json reviewer=pending, result=inconclusive); this is not a signed acceptance or deployment authorization"
     ]
   },
   "known_limitations": [
-    "Provisional tolerances/identifiers signed by owner/QA on 2026-12-17; E11 adjudication is single-session (top view + DexHand camera), not an independent metrology reference",
-    "DexHand021 S-T is not part of the 0.9.0 gateway contract; driven via the site CAN FD bridge; touch force stayed 0 N so the 2.5 N touch loop was unavailable (deep grasp + stall hold used)",
-    "Supervised session ran with settle tolerance override 0.8 deg; no certified e-stop/brake/self-collision model",
-    "jcheng-devices candidate commit does not include the DexHand021 S-T profile update"
+    "E09 site admission, E10 stop test and E11 formal batch are unverified prose claims: no raw E09/E10/E11 records, signed protocol/thresholds, effective time, trial dataset, executor identity, report reference or site pilot runner is bound in this manifest",
+    "Provisional tolerances/identifiers claimed as owner/QA-signed on 2026-12-17 have no sign-off artifact in the frozen tree; reviewer sign-off status is pending (acceptance/ecosystem-2026-12-17.json reviewer=pending, result=inconclusive)",
+    "DexHand021 S-T is not part of the 0.9.0 gateway contract; the original claim that it was driven via a site CAN FD bridge and that touch force stayed 0 N with the 2.5 N touch loop unavailable is unverified prose until primary records exist",
+    "The claimed supervised session conditions (settle tolerance override 0.8 deg, no certified e-stop/brake/self-collision model, single-session adjudication) are unverified prose claims until primary records exist",
+    "jcheng-devices candidate commit does not include the DexHand021 S-T profile update",
+    "Correction record: releases/corrections/ecosystem-0.4.0-rc.1.correction.json; original contradictory manifest preserved at releases/corrections/ecosystem-0.4.0-rc.1.original.json"
   ],
   "evidence_references": [
     {
@@ -237,6 +244,21 @@
       "repository": "jcheng-benchmark",
       "path": "benchmarks/suites/fixed-cell-transfer-v1.yaml",
       "kind": "mock"
+    },
+    {
+      "repository": ".github",
+      "path": "acceptance/ecosystem-2026-12-17.json",
+      "kind": "report"
+    },
+    {
+      "repository": ".github",
+      "path": "releases/corrections/ecosystem-0.4.0-rc.1.correction.json",
+      "kind": "report"
+    },
+    {
+      "repository": ".github",
+      "path": "releases/corrections/ecosystem-0.4.0-rc.1.original.json",
+      "kind": "report"
     }
   ]
 }

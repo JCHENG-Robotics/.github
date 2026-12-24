@@ -1,7 +1,7 @@
 # Organization profile assets
 
-> Updated 2026-12-21. The PiPER X hardware clip and previews are documented
-> in §3.1. The earlier diagrams reflect the 2026-12-16 snapshot. The roadmap
+> Updated 2026-12-24. The current PyRUA videos are documented in §3.2.
+> The earlier PiPER X footage remains in §3.1. The earlier diagrams reflect the 2026-12-16 snapshot. The roadmap
 > records the offline RGB-D replay and the continuing OCM C5 block.
 > The learning diagram includes
 > optional dataset quality review before an approved LeRobot export, with the
@@ -30,6 +30,8 @@ The December 16 replay note in the motion and roadmap figures comes from [Studio
 | `photos/jcheng-studio-data-review.webp` | 1440×960 | JCHENG Studio review workbench with synthetic sample data |
 | `photos/armpi-debug-studio.jpg` | 1100×825 | Frozen baseline operator console |
 | `photos/ore-s1-public-overlay.jpg` | 1100×825 | Offline ore S1 overlay on public data |
+| [PyRUA-PiPER-X](video/pyrua-piper-x.mp4) · [Preview](video/pyrua-piper-x.webp) | 588×392 · 420×280 | Green-on-red stacking, real time and 2× excerpt |
+| [PyRUA-LabTray](video/pyrua-labtray.mp4) · [Preview](video/pyrua-labtray.webp) | 420×336 · 420×280 | B2 tray placement, real time and 2× excerpt |
 | [Full PiPER X hardware video](video/piper-x-tray-hardware.mp4) | 720×1280 | 34 s, original speed, silent H.264 |
 | [Tray sequence](video/piper-x-tray-stages.webp) | 1672×632 | Grip, transfer and withdrawal |
 | [Motion preview](video/piper-x-tray-preview.webp) | 462×484 | Cropped excerpt at twice the recorded speed |
@@ -87,6 +89,24 @@ are separate records from 2026-12-01. Neither has been matched to this clip.
 The older [retry photograph](https://github.com/JCHENG-Robotics/jcheng-system/blob/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place/tray_after_place1_crop_1201.png)
 remains in `jcheng-system`. It shows the unsuccessful retry. Keep platform
 and trial labels with each image. No AR5 photograph is available here.
+
+### 3.2 PyRUA physical demonstrations
+
+The two owner-provided recordings were prepared for the profile on 2026-12-24.
+Each MP4 retains the original sequence and frame timestamps. The exports
+crop to the workbench to exclude bystanders’ faces, remove the audio and
+source metadata, and use H.264. Each looping WebP is a 2× excerpt at 15 fps.
+
+- **PyRUA-PiPER-X** · The 752-frame clip (25.05 s) matches the
+  [archived green-on-red source](https://github.com/JCHENG-Robotics/jcheng-research/blob/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x/logs/video.sha256)
+  before processing. The preview covers 3.5–23.5 s. The clip shows one stack.
+  [Six saved verifier outputs](https://github.com/JCHENG-Robotics/jcheng-research/blob/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x/result.md)
+  have no shared trial identifier with this video.
+- **PyRUA-LabTray** · The 891-frame clip (29.70 s) comes from the frozen
+  2026-12-23 B2 hardware report. The preview covers 5.7–29.7 s. The
+  [38-record review](https://github.com/JCHENG-Robotics/jcheng-research/blob/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261224-pyrua-labtray/result.md)
+  separates 35 full runs from three continuations. The B2 window was selected
+  and the A2 runs span revisions. The video does not add another trial.
 
 ## 4. SVG construction
 

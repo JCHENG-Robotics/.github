@@ -1,17 +1,17 @@
 # JCHENG Robotics
 
-**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md) · [PyRUA](#pyrua-hardware-demos) · [Design](#how-it-works) · [Capabilities](#capabilities) · [Repositories](#repository-guide)
+**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md) · [Demos](#hardware-demos) · [Design](#how-it-works) · [Capabilities](#capabilities) · [Repositories](#repository-guide)
 
 **JCHENG Robotics is a modular ROS 2 ecosystem for perception, robot control and learning from demonstrations.** It separates planning, execution and evaluation so developers can test new sensors or planners with the same motion controls and success criteria.
 
 Creator and architect · [Kewei (Jericho) Cheng](https://jerichocheng.github.io/en/about/) · [Research](https://jerichocheng.github.io/en/research/) · [CV & contact](https://jerichocheng.github.io/en/cv/)
 
-## PyRUA hardware demos
+## Hardware demos
 
 <table>
   <tr>
-    <th width="50%">PyRUA-PiPER-X<br>Cube stacking</th>
-    <th width="50%">PyRUA-LabTray<br>Transparent tray placement</th>
+    <th width="50%">PiPER-X<br>Cube stacking</th>
+    <th width="50%">LabTray<br>Transparent tray placement</th>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.webp" alt="PiPER X puts a green cube on a red cube and withdraws the gripper."></a></td>

@@ -1,17 +1,17 @@
 # JCHENG Robotics
 
-**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md) · [PyRUA](#pyrua-实机演示) · [生态设计](#生态如何运作) · [生态能力](#生态能力) · [仓库导航](#仓库导航)
+**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md) · [实机演示](#实机演示) · [生态设计](#生态如何运作) · [生态能力](#生态能力) · [仓库导航](#仓库导航)
 
 **JCHENG Robotics 是一套基于 ROS 2 的模块化机器人生态，涵盖感知、控制与示教学习。** 系统将任务规划、实机执行和结果评测分开。更换传感器或尝试新的规划算法时，开发者可以沿用同一套运动控制和评测标准。
 
 由[程科玮（Jericho Cheng）](https://jerichocheng.github.io/about/)创建并设计架构 · [研究方向](https://jerichocheng.github.io/research/) · [简历与联系](https://jerichocheng.github.io/cv/)
 
-## PyRUA 实机演示
+## 实机演示
 
 <table>
   <tr>
-    <th width="50%">PyRUA-PiPER-X<br>彩色木块叠放</th>
-    <th width="50%">PyRUA-LabTray<br>透明托盘入槽</th>
+    <th width="50%">PiPER-X<br>彩色木块叠放</th>
+    <th width="50%">LabTray<br>透明托盘入槽</th>
   </tr>
   <tr>
     <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.webp" alt="PiPER X 把绿块叠到红块上，松爪后撤离。"></a></td>

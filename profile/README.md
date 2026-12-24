@@ -1,18 +1,33 @@
 # JCHENG Robotics
 
-**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md) · [Design](#how-it-works) · [Capabilities](#capabilities-in-practice) · [Repositories](#repository-guide)
+**English** · [简体中文](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.zh-CN.md) · [Demos](#hardware-demos) · [Design](#how-it-works) · [Capabilities](#capabilities) · [Repositories](#repository-guide)
 
-**JCHENG Robotics is a modular ROS 2 ecosystem for perception, robot control and learning from demonstrations.** Its architecture separates how a task is planned, who can move the robot and how the outcome is measured. That lets developers test a new planner or sensor while keeping the same motion controls and evaluation criteria.
+**JCHENG Robotics is a modular ROS 2 ecosystem for perception, robot control and learning from demonstrations.** It separates planning, execution and evaluation so developers can test new sensors or planners with the same motion controls and success criteria.
 
 Creator and architect · [Kewei (Jericho) Cheng](https://jerichocheng.github.io/en/about/) · [Research](https://jerichocheng.github.io/en/research/) · [CV & contact](https://jerichocheng.github.io/en/cv/)
 
-<p align="center">
-  <a href="https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/armpi-first-grasp.jpg" alt="ArmPi Ultra grasping a wooden cube" width="22.5%"></a>
-  <a href="https://jerichocheng.github.io/en/datasets/#batch-review"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/jcheng-studio-data-review.webp" alt="Studio reviewing a synthetic dataset" width="45%"></a>
-  <a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-preview.webp" alt="PiPER X transferring a tray at 2× speed" width="28.6%"></a>
-</p>
+## Hardware demos
 
-*ArmPi Ultra grasping a cube · Studio reviewing synthetic data · PiPER X transferring a tray (2×)*
+<table>
+  <tr>
+    <th width="50%">PiPER-X<br>Cube stacking</th>
+    <th width="50%">LabTray<br>Transparent tray placement</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.webp" alt="PiPER X puts a green cube on a red cube and withdraws the gripper."></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.webp" alt="The gripper lifts a transparent tray and lowers it into the B2 slot."></a></td>
+  </tr>
+  <tr>
+    <td valign="top">PiPER X stacks green on red and leaves blue in place. Six separate checks record success, failure or uncertainty.</td>
+    <td valign="top">Of 38 records, 35 cover full runs. B2 passed 21/21 in a selected window. A2 passed 8/14 across revisions.</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4">25 s MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x">Experiment</a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 s MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261224-pyrua-labtray">Experiment</a></td>
+  </tr>
+</table>
+
+*Two research prototypes. Click a 2× preview to download the silent recording at original speed.*
 
 ## How it works
 
@@ -35,14 +50,12 @@ flowchart TD
 
 [Architecture and interfaces](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [Follow a mock task from device selection to scoring](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh)
 
-## Capabilities in practice
+## Capabilities
 
-- **Multi-camera perception.** The system aligns detections, depth and camera poses by capture time. Two cameras tracked a tag for 60 seconds in [one run](https://github.com/JCHENG-Robotics/jcheng-perception/blob/beae633f41a3a72b114544dfc710405c08fbf83d/ACCEPTANCE.md#L105-L106). The wrist depth stream stalled during the repeat.
-- **Visual manipulation.** On [ArmPi Ultra](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md), correcting the target at a low grasp pose raised cube grasp success from 12/24 to 24/24 in a paired hardware experiment.
-- **Supervised control.** In [one PiPER X session](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance), Studio replayed an eight-second trajectory with bus feedback and tested a software stop during a separate move.
-- **Data and learning.** Studio records [batch reviews](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86). Learning [exports selected episodes](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/docs/DATASET-QC.md), [maps LeRobot frames to source rows](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83) and supports [offline SmolVLA training](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/README.md).
-- **Robot simulation.** A [shared launcher](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/MULTI_ROBOT.md) builds mock or Gazebo environments from three robot profiles. [MuJoCo replays](https://jerichocheng.github.io/en/evidence/tray-replays/) and [paired experiments](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/GSH-C5-SEATING-REVIEW.md) explore grip, contact and feedback.
-- **Task evaluation.** The PiPER X [tray study](https://jerichocheng.github.io/en/projects/piper-x-manipulation/) documents [one supervised placement](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place) and [a retry](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place) where all placement commands completed but the tray failed to seat. [Stills](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-stages.webp) · [34 s recording](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4). The side view cannot confirm seating or identify the trial.
+- **Perception and planning.** [Multi-camera perception](https://github.com/JCHENG-Robotics/jcheng-perception/blob/beae633f41a3a72b114544dfc710405c08fbf83d/ACCEPTANCE.md#L105-L106) aligns detections with depth and camera poses at capture time. The planner in Applications turns task recipes into execution steps.
+- **Operator tools.** Studio supports demonstration capture, [supervised replay and software stop](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance). Teleop translates operator input into bounded requests.
+- **Data and learning.** Studio stores [batch reviews](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86). Learning [exports selected episodes](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/docs/DATASET-QC.md), [traces LeRobot frames to their source](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83) and supports [offline SmolVLA training](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/README.md).
+- **Simulation and evaluation.** One [launcher](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/MULTI_ROBOT.md) supports mock and Gazebo environments. MuJoCo models contact, and Benchmark compares recorded trials against the same criteria.
 
 ## Repository guide
 

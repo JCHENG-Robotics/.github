@@ -1,18 +1,33 @@
 # JCHENG Robotics
 
-**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md) · [生态设计](#生态如何运作) · [能力与案例](#能力与案例) · [仓库导航](#仓库导航)
+**简体中文** · [English](https://github.com/JCHENG-Robotics/.github/blob/main/profile/README.md) · [实机演示](#实机演示) · [生态设计](#生态如何运作) · [生态能力](#生态能力) · [仓库导航](#仓库导航)
 
 **JCHENG Robotics 是一套基于 ROS 2 的模块化机器人生态，涵盖感知、控制与示教学习。** 系统将任务规划、实机执行和结果评测分开。更换传感器或尝试新的规划算法时，开发者可以沿用同一套运动控制和评测标准。
 
 由[程科玮（Jericho Cheng）](https://jerichocheng.github.io/about/)创建并设计架构 · [研究方向](https://jerichocheng.github.io/research/) · [简历与联系](https://jerichocheng.github.io/cv/)
 
-<p align="center">
-  <a href="https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/armpi-first-grasp.jpg" alt="ArmPi Ultra 实机抓取木块" width="22.5%"></a>
-  <a href="https://jerichocheng.github.io/datasets/#batch-review"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/85881c8e416e37fb56a8472668189f392171696f/profile/assets/photos/jcheng-studio-data-review.webp" alt="Studio 使用合成数据演示批次复核" width="45%"></a>
-  <a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4"><img src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-preview.webp" alt="PiPER X 实机搬运托盘，2 倍速节选" width="28.6%"></a>
-</p>
+## 实机演示
 
-*ArmPi Ultra 实机抓取木块 · Studio 复核合成数据 · PiPER X 实机搬运托盘（2 倍速）*
+<table>
+  <tr>
+    <th width="50%">PiPER-X<br>彩色木块叠放</th>
+    <th width="50%">LabTray<br>透明托盘入槽</th>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.webp" alt="PiPER X 把绿块叠到红块上，松爪后撤离。"></a></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4"><img width="100%" src="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.webp" alt="夹爪提起透明托盘，将其放入 B2 槽位。"></a></td>
+  </tr>
+  <tr>
+    <td valign="top">PiPER X 将绿块叠在红块上，蓝块留在原位。另存的 6 条判定记录涵盖成功、失败和不确定三种结果。</td>
+    <td valign="top">多视角引导托盘入槽。38 条记录含 35 次全程任务，B2 选定时段通过 21/21，A2 跨版本通过 8/14。</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4">25 秒 MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x">实验记录</a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 秒 MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261224-pyrua-labtray">实验记录</a></td>
+  </tr>
+</table>
+
+*两项独立研究原型，动图为 2 倍速节选。点击预览可下载原速静音录像。*
 
 ## 生态如何运作
 
@@ -35,14 +50,12 @@ flowchart TD
 
 [分层架构与接口](https://github.com/JCHENG-Robotics/.github/blob/main/docs/architecture.md) · [从选择设备到评测，查看一次离线模拟任务](https://github.com/JCHENG-Robotics/.github/blob/main/dev/piper-fixed-cell-offline.sh)
 
-## 能力与案例
+## 生态能力
 
-- **多相机感知。** 系统按采集时间对齐检测结果、深度和相机位姿。[一次双视角试验](https://github.com/JCHENG-Robotics/jcheng-perception/blob/beae633f41a3a72b114544dfc710405c08fbf83d/ACCEPTANCE.md#L105-L106)连续观测标记 60 秒，复测时深度数据流中断。
-- **视觉抓取。** 在 [ArmPi Ultra](https://github.com/JCHENG-Robotics/jcheng-manipulation/blob/v1.0.0/README.md) 的 24 组实机配对试验中，修正低位抓取的目标偏差后，木块抓取成功次数从 12 次提高到 24 次。
-- **实机控制。** 在[一次受监督的 PiPER X 试验](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance)中，Studio 回放了 8 秒轨迹，通过总线反馈确认到位，并在另一次运动中测试了软件停止。
+- **感知与规划。** [多相机感知](https://github.com/JCHENG-Robotics/jcheng-perception/blob/beae633f41a3a72b114544dfc710405c08fbf83d/ACCEPTANCE.md#L105-L106)按采集时间对齐检测结果、深度与相机位姿，Applications 将任务配方编排为执行计划。
+- **操作与控制。** Studio 支持示教采集、[受监督的轨迹回放和软件停止](https://github.com/JCHENG-Robotics/jcheng-studio/tree/9afbffcc8592531225573ff5f09906bb7c967188/evidence/20261216_piper_replay_v013_hardware_acceptance)。Teleop 将操作员输入转为受限的运动请求。
 - **数据与学习。** Studio 保存[批次复核结果](https://github.com/JCHENG-Robotics/jcheng-studio/pull/86)。Learning 支持[选择性导出](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/docs/DATASET-QC.md)、[逐帧追溯 LeRobot 样本来源](https://github.com/JCHENG-Robotics/jcheng-learning/pull/83)和[离线训练 SmolVLA](https://github.com/JCHENG-Robotics/jcheng-learning/blob/4e8420830d2f56a58cfbbbc169b6d2db3eb6eb75/README.md)。
-- **机器人仿真。** [同一套启动程序](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/MULTI_ROBOT.md)可读取三种机器人配置，构建模拟设备或 Gazebo 环境。[MuJoCo 回放](https://jerichocheng.github.io/evidence/tray-replays/)与[配对实验](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/GSH-C5-SEATING-REVIEW.md)展示了接触过程和控制方法对放置结果的影响。
-- **任务评估。** PiPER X [托盘抓放](https://jerichocheng.github.io/projects/piper-x-manipulation/)曾在[一次试验](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_pick_place)中成功入槽。[复测](https://github.com/JCHENG-Robotics/jcheng-system/tree/e5f1fffa5aa7fb85465fc0aadd177f9744ccded5/deploy/piper-cell/evidence/20261201_tray_retry_pick_place)时指令全部完成，托盘却未入槽。[关键帧](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-stages.webp) · [34 秒实机录像](https://raw.githubusercontent.com/JCHENG-Robotics/.github/9c948b753ba184f5b8c25d6564db6c992d076da5/profile/assets/video/piper-x-tray-hardware.mp4)（侧拍无法确认入槽或场次）。
+- **仿真与评测。** [同一套启动程序](https://github.com/JCHENG-Robotics/jcheng-simulation/blob/e0aa2a479d441507695a625bae31586ae3d8bfb1/docs/MULTI_ROBOT.md)支持模拟设备和 Gazebo 环境。MuJoCo 用于模拟接触过程，Benchmark 按统一判据比较试验记录。
 
 ## 仓库导航
 

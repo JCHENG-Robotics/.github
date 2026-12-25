@@ -19,11 +19,11 @@
   </tr>
   <tr>
     <td valign="top">PiPER X 将绿块叠在红块上，蓝块留在原位。另存的 6 条判定记录涵盖成功、失败和不确定三种结果。</td>
-    <td valign="top">多视角引导托盘入槽。38 条记录含 35 次全程任务，B2 选定时段通过 21/21，A2 跨版本通过 8/14。</td>
+    <td valign="top">四槽固定策略 120 轮压测（A1–B2）：112/120 通过，114/115 下降现场核验落座，0 假阳（另披露 2 次相机干扰作废）。</td>
   </tr>
   <tr>
     <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4">25 秒 MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x">实验记录</a></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 秒 MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261224-pyrua-labtray">实验记录</a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 秒 MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/bb957aa14b79dadef92e3d21b9469ecf0542b74b/experiments/20261225-pyrua-labtray">实验记录</a></td>
   </tr>
 </table>
 

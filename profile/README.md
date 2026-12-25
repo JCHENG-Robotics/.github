@@ -19,11 +19,11 @@ Creator and architect · [Kewei (Jericho) Cheng](https://jerichocheng.github.io/
   </tr>
   <tr>
     <td valign="top">PiPER X stacks green on red and leaves blue in place. Six separate checks record success, failure or uncertainty.</td>
-    <td valign="top">Of 38 records, 35 cover full runs. B2 passed 21/21 in a selected window. A2 passed 8/14 across revisions.</td>
+    <td valign="top">Fixed-policy 4-slot run (A1–B2, 120 attempts): 112/120 pass, 114/115 descents field-seated, 0 FP (plus 2 voided camera faults).</td>
   </tr>
   <tr>
     <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-piper-x.mp4">25 s MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261222-pyrua-piper-x">Experiment</a></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 s MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/7fd82e3bd0530f3a9f8ad6961765956079302060/experiments/20261224-pyrua-labtray">Experiment</a></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/JCHENG-Robotics/.github/7bbcf7a3f054d02da1447965eb080c2e3ae6e6f7/profile/assets/video/pyrua-labtray.mp4">30 s MP4</a> · <a href="https://github.com/JCHENG-Robotics/jcheng-research/tree/bb957aa14b79dadef92e3d21b9469ecf0542b74b/experiments/20261225-pyrua-labtray">Experiment</a></td>
   </tr>
 </table>
 

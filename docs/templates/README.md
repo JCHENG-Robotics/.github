@@ -64,5 +64,5 @@ Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## License
 
-Pending third-party and copyright review; no `LICENSE` file has been added.
-See [LICENSE-REVIEW.md](LICENSE-REVIEW.md).
+MIT; see [LICENSE](LICENSE). Third-party material keeps its own
+licenses; see [LICENSE-REVIEW.md](LICENSE-REVIEW.md).

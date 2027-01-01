@@ -210,29 +210,11 @@ blockers on the fixed-cell path.
 
 ## 8. License status
 
-| Repository | License | Reuse |
-|---|---|---|
-| `jcheng-manipulation` | **MIT** | Yes, under MIT |
-| `jcheng-mobile` | **MIT**, retained pending review | Do not treat as a precedent for other repositories |
-| `.github` | **No `LICENSE`** | No reuse grant until the review closes |
-| `jcheng-interfaces` | **No `LICENSE`** | No reuse grant |
-| `jcheng-system` | **No `LICENSE`** | No reuse grant |
-| `jcheng-perception` | **No `LICENSE`** | No reuse grant |
-| `jcheng-ops` | **No `LICENSE`** | No reuse grant |
-| `jcheng-learning` | **No `LICENSE`** | No reuse grant |
-| `jcheng-teleop` | **No `LICENSE`** | No reuse grant |
-| `jcheng-devices` | **No `LICENSE`** | No reuse grant |
-| `jcheng-scenarios` | **No `LICENSE`** | No reuse grant |
-| `jcheng-simulation` | **No `LICENSE`** | No reuse grant |
-| `jcheng-studio` | **No `LICENSE`** | No reuse grant |
-| `jcheng-applications` | **No `LICENSE`** | No reuse grant |
-| `jcheng-research` | **No `LICENSE`** | No reuse grant |
-| `jcheng-benchmark` | **No `LICENSE`** | No reuse grant |
-
-The third-party dependency and copyright review is pending. Vendor assets are
-not redistributed. `jcheng-mobile` was initialized with MIT; the file is retained
-pending review, not removed retroactively, and is not a precedent. See
-[`license-review.md`](license-review.md).
+Every active repository ships an MIT `LICENSE`, as do the archived
+`jcheng-manipulation` and `jcheng-mobile`. The grant covers original code and
+documentation only. Third-party dependencies, datasets and model weights keep
+their own licenses, and vendor assets are not redistributed. Dependency licenses
+still to verify are listed in [`license-review.md`](license-review.md).
 
 ## 9. Governance
 

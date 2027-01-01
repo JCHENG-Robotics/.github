@@ -1,5 +1,5 @@
 # 许可证审查状态
 
-**pending。** 本仓库在审查完成前不包含 `LICENSE`，也不宣称 MIT。
+**MIT**，见 [LICENSE](LICENSE)。第三方材料保留各自的许可证。
 
-完整清单、依赖许可证与批准流程见 [docs/license-review.md](docs/license-review.md)。
+依赖许可证清单与待核实项见 [docs/license-review.md](docs/license-review.md)。

@@ -363,10 +363,8 @@ promised.
   `README.zh-CN.md`, `ROADMAP.md`, `CHANGELOG.md` and `ACCEPTANCE.md`. The
   language switch is the first line after the H1. See
   [docs/documentation-standard.md](docs/documentation-standard.md).
-- This repository has no `LICENSE`. `jcheng-mobile` was initialized with an MIT
-  `LICENSE`; the other new repositories have none. The third-party and
-  copyright review is pending, and the mobile file is retained pending review
-  rather than removed retroactively. See
+- Every active repository ships an MIT `LICENSE`; third-party dependencies,
+  vendor assets, datasets and model weights keep their own licenses. See
   [docs/license-review.md](docs/license-review.md).
 - The reusable workflows gate M1–M6 in the three original repositories. New
   repositories are admitted under [docs/repo-taxonomy.md](docs/repo-taxonomy.md).
@@ -434,8 +432,7 @@ docs/                             Organization policies, architecture, evidence,
 - Third-party Actions are pinned to a full commit SHA; reusable workflows use
   the organization tag `v1`.
 - Tokens, private keys, real site IPs and robot credentials are never committed.
-- The policy is no `LICENSE` until the review closes. `jcheng-mobile` predates
-  that policy with an MIT `LICENSE`; no further `LICENSE` is added and no MIT
-  grant is claimed for the other repositories.
+- Original code and documentation are MIT. Verify the license and keep the
+  notices before bringing in third-party code or assets.
 - Documents are English-canonical; product repositories carry a Chinese
   `README.zh-CN.md` translation.

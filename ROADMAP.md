@@ -133,7 +133,7 @@ See [`docs/platform-transition.md`](docs/platform-transition.md).
 | Simulation | Experimental; `v0.2.0` tagged | `jcheng-simulation` v0.2.0 (tag `faf7e12`); offline multi-robot plant on domain 43; mock verified, Gazebo partial; post-tag main absorbs the PiPER X MuJoCo replay/RL/DSRL pipeline with provenance and baseline-scene caveats; reproducible analysis-scene replay flag (PR #13); no hardware |
 | Research workspace | Experimental | `jcheng-research` v0.1.0; public; 20 draft reports and 13 experiment records, none independently reviewed; 2026-11-30/12-04 adds nanoAstra, K27 historical experience mining and the reproducible analysis-scene replay, on top of the read-only 5090/RLT/Thor records; no product/hardware claim |
 | Scenario catalog | Experimental; `v0.1.1` tagged | `jcheng-scenarios` v0.1.1 (tag `370b5a5`); 3 admitted scenarios (`ore_sorting`, `reagent_transfer`, `merchandise_organizing`), eight local schemas, offline validation, and a 2026-12-01 cross-repository tray pick/place task record linked to `reagent_transfer` (not a scenario result); no consumer, evaluation or hardware |
-| License | Pending for most repositories | Frozen baseline and `jcheng-mobile` carry MIT (mobile retained pending review); `jcheng-interfaces`, `jcheng-system`, `jcheng-perception`, `jcheng-ops`, `jcheng-learning`, `jcheng-teleop`, `jcheng-devices`, `jcheng-skills`, `jcheng-simulation`, `jcheng-scenarios`, `jcheng-research`, `jcheng-benchmark`, `jcheng-studio`, `jcheng-applications` and `.github` have no `LICENSE` |
+| License | MIT | Every active repository ships an MIT `LICENSE`; third-party items still to verify are listed in `docs/license-review.md` |
 
 ## Milestones
 

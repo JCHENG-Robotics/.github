@@ -64,5 +64,5 @@
 
 ## 许可
 
-许可证审查进行中；本仓库没有 `LICENSE`，默认版权保留。
+MIT，见 [LICENSE](LICENSE)。第三方材料保留各自的许可证，
 详见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。

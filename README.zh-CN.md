@@ -305,9 +305,8 @@
 - 文档标准：所有产品仓库必须有 `README.md`、`README.zh-CN.md`、`ROADMAP.md`、
   `CHANGELOG.md`、`ACCEPTANCE.md`；语言切换固定放在 H1 之后第一行。规范见
   [docs/documentation-standard.md](docs/documentation-standard.md)。
-- 本仓库没有 `LICENSE`；策略是审查完成前不添加 `LICENSE`。`jcheng-mobile` 是初始化时
-  的例外（MIT），保留待审查，其余仓库不添加、不宣称 MIT。许可证审查见
-  [docs/license-review.md](docs/license-review.md)。
+- 所有活跃仓库均附带 MIT `LICENSE`；第三方依赖、厂商资产、数据集与模型权重保留
+  各自的许可证。见 [docs/license-review.md](docs/license-review.md)。
 - 复用工作流已用于三个仓库的 M1–M6 门禁；新增仓库按
   [docs/repo-taxonomy.md](docs/repo-taxonomy.md) 准入。
 
@@ -368,5 +367,5 @@ docs/                             组织级策略、文档标准与模板
 - 任何实机运动必须有单独、明确的授权；本仓库不包含运动代码。
 - 第三方 Action 使用完整 commit SHA；复用工作流用组织标签 `v1`。
 - 不提交令牌、私钥、真实站点 IP、机器人凭据。
-- 许可证审查完成前，不添加 `LICENSE`，不宣称 MIT。
+- 原创代码与文档为 MIT；引入第三方代码或资产前先核实许可证并保留声明。
 - 文档语言：英文为主文档；产品仓库的 `README.zh-CN.md` 为中文对照。

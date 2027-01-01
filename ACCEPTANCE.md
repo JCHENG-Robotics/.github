@@ -305,7 +305,7 @@ verification JSON is in the local staging archive
 | Ecosystem v1.0 acceptance | Not run | No v1.0 release claim |
 | Organization reusable CI breadth | Only `jcheng-interfaces` uses contract-check; security and release are implemented but unused | Adoption is one repository deep; gate logic is still duplicated elsewhere |
 | Perception contract adoption | No runtime imports of `jcheng_interfaces`; explicit waiver recorded | Perception is outside the current v0.8.0 contract by declaration, not by adoption |
-| License review | Pending; `jcheng-mobile` carries MIT from initialization (retained pending review), the other new repositories have no `LICENSE` | No uniform reuse position; the review must confirm or replace the mobile file |
+| Third-party license review | Original code is MIT in every active repository; dependency licenses marked unverified in `docs/license-review.md` are not yet confirmed | No claim about third-party redistribution obligations |
 
 ## 4a. Baseline 1 status and non-claims
 
@@ -364,9 +364,8 @@ acceptance and not a deployment authorization.
 - Learning, simulation, studio, applications, benchmark and research are
   offline/mock/scaffold repositories; none has a hardware or motion acceptance.
 - The ecosystem is not safety-certified and claims no SIL/PL compliance.
-- License status is not uniform: `jcheng-mobile` carries an MIT `LICENSE`,
-  retained pending review, while the other new repositories have no `LICENSE`
-  and grant no reuse until the review closes.
+- Original code is MIT in every active repository; the grant does not extend to
+  third-party dependencies, vendor assets, datasets or model weights.
 - The lockfile pins three modules (teleop, applications, studio) for the ArmPi
   combination; `jcheng-mobile` and `jcheng-perception` are intentionally outside
   it.

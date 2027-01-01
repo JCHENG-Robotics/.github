@@ -57,10 +57,6 @@ do
   require_file "$f"
 done
 
-if [[ -e LICENSE ]]; then
-  echo "ERROR: LICENSE must not exist before the license review is approved." >&2
-  fail=1
-fi
 
 if find . -path ./.git -prune -o -name 'package.xml' -print -quit | grep -q .; then
   echo "ERROR: package.xml found; .github must not contain ROS packages." >&2

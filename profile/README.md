@@ -6,6 +6,8 @@
 
 Creator and architect · [Kewei (Jericho) Cheng](https://jerichocheng.github.io/en/about/) · [Research](https://jerichocheng.github.io/en/research/) · [CV & contact](https://jerichocheng.github.io/en/cv/)
 
+> **Current Hardware Focus (2027-01-01):** Active development targets **AgileX NERO** and **PiPER X**. Other platforms (`ArmPi Ultra`, `Rokae AR5`, `LSLIDAR M10`) and legacy repos (`jcheng-manipulation`, `jcheng-mobile`) are **frozen / archived**.
+
 ## Hardware demos
 
 <table>

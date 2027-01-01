@@ -11,7 +11,7 @@
 ## 分支与提交
 
 - `main` 受保护：禁止直接 push、force-push、删除。
-- 所有改动通过 PR；至少 1 个批准；安全/契约目录需要 CODEOWNERS 批准。
+- 所有改动通过 PR；必需的 CI 检查通过后即可合并，不要求非作者批准。
 - 提交信息使用 `type: summary`，例如：
   `feat(interfaces): add ExecuteMotion action`
   `fix(system): latch UNKNOWN on dispatch timeout`

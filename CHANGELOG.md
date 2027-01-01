@@ -11,6 +11,12 @@ manifests under [`releases/`](releases/README.md) and are not product versions.
 
 ## [Unreleased]
 
+- **2027-01-01.** Governance matches a one-person organization: a pull request
+  needs its required checks, not a second approver. The organization gate drops
+  its file list and the Python allowlist, the never-failing
+  `feature-registry-advisory` workflow and the weekly `org-health` schedule are
+  removed, and `reusable-security` no longer forbids `LICENSE` by default.
+
 - **2026-12-19.** [Scenarios #17](https://github.com/JCHENG-Robotics/jcheng-scenarios/pull/17) merged the progress and acceptance documents for the `fixed_cell_transfer` 0.1.0 draft. The offline catalog gate reported four registered scenarios (three admitted and one draft), 24 profiles and zero errors on December 17. Site identifiers remain unconfirmed, and scenario parameters and thresholds remain unverified.
 
 - **2026-12-19 (Audit V2 P0 correction).** Corrected [`releases/ecosystem-0.4.0-rc.1.json`](releases/ecosystem-0.4.0-rc.1.json) for findings F2-0002/F2-0003: `validation_summary.status` downgraded from `verified` to `partially_verified`, `integration_verified` and `hardware_verified` set to `false` (offline verified only), E09/E10/E11 site claims marked unverified with missing primary records/sign-off listed, and the benchmark E11 hardware/provisional-signed threshold claim withdrawn because the pinned benchmark suite is draft L3/mock with no hardware run. The original overclaim is preserved byte-for-byte at [`releases/corrections/ecosystem-0.4.0-rc.1.original.json`](releases/corrections/ecosystem-0.4.0-rc.1.original.json) with [`releases/corrections/ecosystem-0.4.0-rc.1.correction.json`](releases/corrections/ecosystem-0.4.0-rc.1.correction.json). Added `scripts/check_release_manifests.sh` (+8 tests) which derives the summary from evidence/reviewer status, rejects the original as the negative case, and is run by `scripts/check_org_files.sh`.

@@ -313,9 +313,8 @@ the existing repository labels. It does not reinterpret or upgrade historical
   with an approved ESS-G2 independent-QA review decision that has no review
   `evidence_ref`, and a 90-day maintenance promise), 3 `beta`, 8 `experimental` and 1
   not started. The generated `profile/CAPABILITY-PROFILE.md` is a preview.
-- **Enforcement:** none. The `feature-registry-advisory` workflow and
-  `features/verify.sh` set `continue-on-error`; the `jcheng-ops maturity`
-  auditor is read-only. A `stable` record is not independent verification, not
+- **Enforcement:** none. `features/verify.sh` is a local, advisory check; the
+  `jcheng-ops maturity` auditor is read-only. A `stable` record is not independent verification, not
   a repository acceptance and not a deployment authorization.
 
 On 2026-12-11 the auditor validated the 17 registries with 0 errors and 0

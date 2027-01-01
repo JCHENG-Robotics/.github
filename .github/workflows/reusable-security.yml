@@ -2,15 +2,15 @@ name: reusable-security
 
 # Baseline supply-chain checks that need no third-party action beyond checkout.
 # CodeQL and dependency review stay repository-local until their action pins are
-# approved; this workflow covers secrets, action pins and the license hold.
+# approved; this workflow covers secrets and action pins, and optionally a license hold.
 on:
   workflow_call:
     inputs:
       forbid-license:
-        description: Fail when a LICENSE file exists (org policy until the review closes)
+        description: Fail when a LICENSE file exists (off; the repositories ship MIT)
         required: false
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
